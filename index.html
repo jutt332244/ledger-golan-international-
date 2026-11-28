@@ -6,469 +6,365 @@
   <title>GOLAN INTERNATIONAL — Executive Aviation Ledger</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-page: #050608;
-      --bg-surface: #0c0e13;
-      --bg-elevated: #12151d;
-      --bg-input: #08090d;
-      --gold: #e2be53;
-      --gold-bright: #f8e29b;
-      --gold-dim: #9e7c23;
-      --border-gold: #544318;
-      --border: #202533;
-      --text: #ffffff;
-      --text-soft: #b8c0d2;
-      --text-muted: #7d869c;
-      --green: #18c97e;
-      --amber: #f5b025;
-      --red: #f24b6a;
-    }
-
-    body.theme-ivory {
-      --bg-page: #f5f3ee;
-      --bg-surface: #ffffff;
-      --bg-elevated: #faf8f4;
-      --bg-input: #ffffff;
-      --gold: #a67c1e;
-      --gold-bright: #7d590c;
-      --gold-dim: #c59b35;
-      --border-gold: #d8c28a;
-      --border: #e3ded2;
-      --text: #14161c;
-      --text-soft: #3c4252;
-      --text-muted: #6c7486;
-    }
-
-    body.theme-emerald {
-      --bg-page: #040b09;
-      --bg-surface: #091511;
-      --bg-elevated: #0e201a;
-      --bg-input: #060e0b;
-      --gold: #d9b85b;
-      --gold-bright: #f7e4a6;
-      --border-gold: #3c5236;
-      --border: #183228;
-      --text: #f4faf7;
-      --text-soft: #b7d1c6;
-      --text-muted: #729486;
+      --bg: #f1f5f9;
+      --white: #ffffff;
+      --navy: #0a2463;
+      --navy-dark: #071947;
+      --blue: #1d4ed8;
+      --blue-soft: #eff6ff;
+      --blue-border: #bfdbfe;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+      --green: #059669;
+      --green-bg: #ecfdf5;
+      --amber: #b45309;
+      --amber-bg: #fffbeb;
+      --red: #dc2626;
+      --red-bg: #fef2f2;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
       -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-      text-rendering: optimizeLegibility;
-    }
-    body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      background-color: var(--bg-page);
-      background-image: radial-gradient(ellipse at top center, rgba(226, 190, 83, 0.08) 0%, transparent 55%);
+      background: var(--bg);
       color: var(--text);
+      font-size: 13.5px;
       min-height: 100vh;
-      font-size: 14px;
     }
-    .serif { font-family: 'Cormorant Garamond', Georgia, serif; }
+    .brand-font { font-family: 'Playfair Display', Georgia, serif; }
     .hidden { display: none !important; }
 
-    ::-webkit-scrollbar { width: 8px; height: 8px; }
-    ::-webkit-scrollbar-track { background: var(--bg-page); }
-    ::-webkit-scrollbar-thumb { background: var(--border-gold); border-radius: 4px; }
-    ::-webkit-scrollbar-thumb:hover { background: var(--gold); }
-
-    /* CRISP INPUTS & BUTTONS */
+    /* INPUTS & BUTTONS */
     .input {
       width: 100%;
-      background: var(--bg-input);
+      background: var(--white);
       border: 1px solid var(--border);
       color: var(--text);
-      padding: 10px 13px;
-      border-radius: 8px;
-      font-size: 13.5px;
+      padding: 9px 12px;
+      border-radius: 7px;
+      font-size: 13px;
       font-family: inherit;
       outline: none;
-      transition: border-color 0.18s;
     }
-    .input:focus { border-color: var(--gold); }
-    .input::placeholder { color: var(--text-muted); }
+    .input:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12); }
 
     .label {
       display: block;
       font-size: 11px;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.9px;
-      color: var(--gold);
-      margin-bottom: 6px;
+      letter-spacing: 0.7px;
+      color: var(--navy);
+      margin-bottom: 5px;
     }
 
     .btn {
       border: 1px solid transparent;
       cursor: pointer;
-      border-radius: 8px;
+      border-radius: 7px;
       font-family: inherit;
       font-weight: 600;
-      font-size: 13px;
-      padding: 9px 15px;
+      font-size: 12.5px;
+      padding: 8px 14px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
+      gap: 6px;
       white-space: nowrap;
-      transition: all 0.16s ease;
+      transition: 0.15s;
     }
-    .btn-gold {
-      background: linear-gradient(135deg, #f3da8a 0%, #d4ac3f 55%, #b2871e 100%);
-      color: #0b0c10;
-      font-weight: 700;
-      border-color: #f3da8a;
-    }
-    .btn-gold:hover { filter: brightness(1.07); transform: translateY(-1px); }
-    .btn-outline {
-      background: var(--bg-elevated);
-      border-color: var(--border-gold);
-      color: var(--gold-bright);
-    }
-    .btn-outline:hover { background: rgba(226, 190, 83, 0.12); border-color: var(--gold); }
-    .btn-danger {
-      background: rgba(242, 75, 106, 0.12);
-      border-color: rgba(242, 75, 106, 0.45);
-      color: #ff8ca1;
-    }
-    .btn-danger:hover { background: rgba(242, 75, 106, 0.24); }
-    .btn-xs { padding: 5px 10px; font-size: 12px; border-radius: 6px; }
+    .btn-blue { background: var(--blue); color: #fff; }
+    .btn-blue:hover { background: var(--navy); }
+    .btn-navy { background: var(--navy); color: #fff; }
+    .btn-navy:hover { background: var(--navy-dark); }
+    .btn-outline { background: var(--white); border-color: var(--border); color: var(--navy); }
+    .btn-outline:hover { background: var(--blue-soft); border-color: var(--blue); }
+    .btn-danger { background: var(--red-bg); border-color: #fecaca; color: var(--red); }
+    .btn-danger:hover { background: #fee2e2; }
+    .btn-xs { padding: 4px 9px; font-size: 11.5px; border-radius: 5px; }
 
-    /* ================= CONFIDENTIAL LOGIN SCREEN ================= */
+    /* ================= CONFIDENTIAL LOGIN ================= */
     #authScreen {
       min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 24px;
+      padding: 20px;
+      background: linear-gradient(135deg, #071947 0%, #0f3478 50%, #1d4ed8 100%);
     }
     .auth-card {
       width: 100%;
-      max-width: 420px;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-gold);
-      border-radius: 16px;
-      padding: 38px 32px;
-      box-shadow: 0 28px 80px rgba(0,0,0,0.75);
-      position: relative;
+      max-width: 410px;
+      background: var(--white);
+      border-radius: 14px;
+      padding: 36px 30px;
+      box-shadow: 0 25px 65px rgba(4, 15, 45, 0.45);
+      border-top: 5px solid var(--blue);
     }
-    .auth-card::after {
-      content: "";
-      position: absolute;
-      top: 0; left: 22%; right: 22%; height: 2px;
-      background: linear-gradient(90deg, transparent, var(--gold), transparent);
-    }
-    .logo-center { display: flex; flex-direction: column; align-items: center; text-align: center; margin-bottom: 28px; }
-    .logo-slot img { object-fit: contain; border-radius: 50%; border: 2px solid var(--gold); background: #07080b; }
-
+    .logo-center { display: flex; flex-direction: column; align-items: center; text-align: center; margin-bottom: 24px; }
+    .logo-slot img { object-fit: contain; border-radius: 50%; border: 2px solid var(--blue); background: #fff; }
     .pass-wrap { position: relative; }
     .pass-toggle {
-      position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
-      background: none; border: none; color: var(--text-muted); cursor: pointer; font-size: 11px; font-weight: 700;
+      position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+      background: none; border: none; color: var(--blue); cursor: pointer; font-size: 11px; font-weight: 700;
     }
-    .pass-toggle:hover { color: var(--gold); }
     .auth-err {
-      background: rgba(242, 75, 106, 0.12);
-      border: 1px solid rgba(242, 75, 106, 0.45);
-      color: #ff9eb0;
-      font-size: 12.5px;
-      padding: 10px 12px;
-      border-radius: 8px;
-      margin-bottom: 16px;
+      background: var(--red-bg); border: 1px solid #fecaca; color: var(--red);
+      font-size: 12.5px; padding: 9px 12px; border-radius: 7px; margin-bottom: 14px;
     }
 
-    /* ================= EXECUTIVE HEADER (NO BLUR, NO WRAPPING MESS) ================= */
+    /* ================= TOP HEADER ================= */
     .topbar {
-      background: var(--bg-surface);
-      border-bottom: 1px solid var(--border-gold);
-      padding: 12px 28px;
+      background: var(--navy);
+      color: #fff;
+      padding: 10px 20px;
+      border-bottom: 3px solid var(--blue);
       position: sticky;
       top: 0;
       z-index: 40;
     }
     .topbar-inner {
-      max-width: 1480px;
+      max-width: 1440px;
       margin: 0 auto;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 12px;
       flex-wrap: wrap;
     }
-    .brand-row { display: flex; align-items: center; gap: 14px; }
-    .brand-title {
-      font-size: 23px;
-      font-weight: 700;
-      letter-spacing: 2.5px;
-      color: var(--gold-bright);
-      line-height: 1.1;
+    .brand-row { display: flex; align-items: center; gap: 11px; }
+    .brand-title { font-size: 20px; font-weight: 700; letter-spacing: 1.5px; color: #fff; line-height: 1.1; }
+    .brand-sub { font-size: 10px; letter-spacing: 1.8px; color: #bfdbfe; text-transform: uppercase; margin-top: 2px; }
+    .top-actions { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .user-pill {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 6px 11px; border-radius: 6px;
+      background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.22);
+      font-size: 12px; color: #fff;
     }
-    .brand-sub {
-      font-size: 10.5px;
-      font-weight: 600;
-      letter-spacing: 2.2px;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      margin-top: 2px;
-    }
-    .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .user-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 7px 13px;
-      border-radius: 8px;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-gold);
-      font-size: 12.5px;
-      font-weight: 500;
-      color: var(--gold-bright);
-    }
-    .dot-online { width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
+    .dot-live { width: 7px; height: 7px; border-radius: 50%; background: #34d399; }
 
-    /* MAIN CONTAINER */
-    .container { max-width: 1480px; margin: 0 auto; padding: 24px 28px; }
+    /* ================= MAIN SHEET CONTAINER ================= */
+    .container { max-width: 1440px; margin: 0 auto; padding: 18px 20px; }
 
-    /* 4 SYMMETRICAL KPI CARDS */
-    .kpi-grid {
+    /* COMPACT SUMMARY STRIP */
+    .kpi-strip {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 16px;
-      margin-bottom: 24px;
+      gap: 12px;
+      margin-bottom: 16px;
     }
-    @media (max-width: 960px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    @media (max-width: 540px) { .kpi-grid { grid-template-columns: 1fr; } }
-
-    .kpi-card {
-      background: var(--bg-surface);
+    @media (max-width: 820px) { .kpi-strip { grid-template-columns: repeat(2, 1fr); } }
+    .kpi-box {
+      background: var(--white);
       border: 1px solid var(--border);
-      border-top: 2px solid var(--gold);
-      border-radius: 12px;
-      padding: 18px 20px;
+      border-left: 4px solid var(--blue);
+      border-radius: 10px;
+      padding: 12px 16px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
     }
-    .kpi-label {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 1.1px;
-      text-transform: uppercase;
-      color: var(--text-muted);
-    }
-    .kpi-num {
-      font-size: 27px;
-      font-weight: 700;
-      margin: 7px 0 4px;
-      font-variant-numeric: tabular-nums;
-      color: var(--text);
-    }
-    .kpi-foot { font-size: 12px; color: var(--text-soft); }
+    .kpi-lbl { font-size: 10.5px; font-weight: 700; text-transform: uppercase; color: var(--muted); letter-spacing: 0.7px; }
+    .kpi-val { font-size: 22px; font-weight: 800; color: var(--navy); margin-top: 3px; font-variant-numeric: tabular-nums; }
 
-    /* LEDGER CARDS */
-    .card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-gold);
-      border-radius: 14px;
+    /* UNIFIED PAPER LEDGER SHEET */
+    .sheet-card {
+      background: var(--white);
+      border: 2px solid var(--navy);
+      border-radius: 12px;
       overflow: hidden;
-      margin-bottom: 26px;
+      box-shadow: 0 10px 30px rgba(10, 36, 99, 0.08);
     }
-    .card-head {
-      padding: 16px 22px;
-      background: var(--bg-elevated);
-      border-bottom: 1px solid var(--border);
+
+    .section-bar {
+      background: var(--blue-soft);
+      border-bottom: 2px solid var(--navy);
+      padding: 11px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 10px;
       flex-wrap: wrap;
     }
-    .card-title { font-size: 20px; font-weight: 700; letter-spacing: 1px; color: var(--gold-bright); }
-    .card-sub { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
-    .card-tools { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .section-title { font-size: 15px; font-weight: 800; color: var(--navy); letter-spacing: 0.5px; text-transform: uppercase; }
+    .tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
-    /* QUICK AUTO-ENTRY BAR (100% AUTO FLOW) */
-    .auto-bar {
-      padding: 14px 22px;
-      background: rgba(226, 190, 83, 0.04);
-      border-bottom: 1px solid var(--border-gold);
-      display: grid;
-      grid-template-columns: 65px 1.3fr 1fr 1.2fr 125px 115px 115px 1fr auto;
-      gap: 8px;
-      align-items: end;
-    }
-    @media (max-width: 1200px) {
-      .auto-bar { grid-template-columns: repeat(3, 1fr); }
-    }
-    @media (max-width: 640px) {
-      .auto-bar { grid-template-columns: 1fr; }
-    }
-    .auto-bar .label { font-size: 10px; margin-bottom: 4px; }
-    .auto-bar .input { padding: 8px 10px; font-size: 13px; }
-    .auto-rem-box {
-      padding: 8px 10px;
-      border-radius: 8px;
-      background: var(--bg-input);
-      border: 1px solid var(--border-gold);
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--gold-bright);
-      text-align: center;
-      font-variant-numeric: tabular-nums;
-    }
-
-    /* TABLES */
+    /* RULED LEDGER TABLE (EXACT PAPER FEEL + AUTO INLINE EDITING) */
     .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; min-width: 920px; }
+    table { width: 100%; border-collapse: collapse; min-width: 900px; }
     th {
-      text-align: left;
-      padding: 13px 16px;
-      font-size: 11px;
+      background: var(--navy);
+      color: #ffffff;
+      font-size: 11.5px;
       font-weight: 700;
-      letter-spacing: 1px;
       text-transform: uppercase;
-      color: var(--gold);
-      background: var(--bg-input);
-      border-bottom: 1px solid var(--border-gold);
+      letter-spacing: 0.7px;
+      padding: 11px 10px;
+      border-right: 1px solid rgba(255,255,255,0.18);
+      text-align: left;
       white-space: nowrap;
     }
+    th:last-child { border-right: none; }
     td {
-      padding: 13px 16px;
       border-bottom: 1px solid var(--border);
-      font-size: 13.5px;
-      color: var(--text);
+      border-right: 1px solid var(--border);
+      padding: 5px 6px;
       vertical-align: middle;
+      background: var(--white);
     }
-    tbody tr:hover { background: rgba(226, 190, 83, 0.045); }
-    .num { font-variant-numeric: tabular-nums; font-weight: 600; }
-    .pnr-tag {
-      display: inline-block;
-      padding: 3px 9px;
-      border-radius: 6px;
-      background: rgba(226, 190, 83, 0.12);
-      border: 1px solid var(--border-gold);
-      color: var(--gold-bright);
-      font-weight: 700;
-      font-size: 12px;
-      letter-spacing: 0.7px;
+    td:last-child { border-right: none; }
+    tbody tr:nth-child(even) td { background: #f8fafc; }
+    tbody tr:hover td { background: #eff6ff; }
+
+    /* Inline Seamless Cell Inputs */
+    .cell-inp {
+      width: 100%;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 6px 7px;
+      border-radius: 5px;
+      outline: none;
     }
-    .status-pill {
-      display: inline-block;
-      padding: 4px 10px;
-      border-radius: 6px;
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
+    .cell-inp:hover { border-color: var(--blue-border); background: #fff; }
+    .cell-inp:focus { border-color: var(--blue); background: #fff; box-shadow: 0 0 0 2px rgba(29,78,216,0.12); }
+    .cell-num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+    .cell-pnr { text-transform: uppercase; font-weight: 700; color: var(--navy); letter-spacing: 0.6px; }
+
+    .rem-cell {
+      padding: 6px 10px;
+      font-weight: 800;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
     }
-    .st-paid { background: rgba(24, 201, 126, 0.14); color: var(--green); border: 1px solid rgba(24, 201, 126, 0.35); }
-    .st-part { background: rgba(245, 176, 37, 0.14); color: var(--amber); border: 1px solid rgba(245, 176, 37, 0.35); }
-    .st-unpaid { background: rgba(242, 75, 106, 0.14); color: var(--red); border: 1px solid rgba(242, 75, 106, 0.35); }
-    .empty-msg { text-align: center; padding: 36px 16px; color: var(--text-muted); }
+    .pill {
+      display: inline-block; padding: 3px 8px; border-radius: 99px;
+      font-size: 10.5px; font-weight: 700; text-transform: uppercase;
+    }
+    .p-paid { background: var(--green-bg); color: var(--green); border: 1px solid #a7f3d0; }
+    .p-part { background: var(--amber-bg); color: var(--amber); border: 1px solid #fde68a; }
+    .p-unpaid { background: var(--red-bg); color: var(--red); border: 1px solid #fecaca; }
+
+    /* HORIZONTAL SHEET DIVIDER (JUST LIKE PAPER LINE) */
+    .sheet-divider {
+      border-top: 4px solid var(--navy);
+      background: var(--blue-soft);
+      padding: 11px 16px;
+      border-bottom: 2px solid var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
 
     /* MODALS */
     .modal-bg {
       position: fixed; inset: 0; z-index: 90;
-      background: rgba(0, 0, 0, 0.8);
+      background: rgba(7, 25, 71, 0.65);
       display: flex; align-items: center; justify-content: center; padding: 18px;
     }
     .modal {
-      width: 100%; max-width: 660px;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-gold);
-      border-radius: 14px;
-      padding: 24px;
-      box-shadow: 0 28px 90px rgba(0,0,0,0.85);
+      width: 100%; max-width: 620px;
+      background: var(--white);
+      border-radius: 12px;
+      padding: 22px;
+      border-top: 4px solid var(--blue);
+      box-shadow: 0 25px 70px rgba(0,0,0,0.35);
       max-height: 92vh;
       overflow-y: auto;
     }
     .modal-head {
       display: flex; align-items: center; justify-content: space-between;
-      margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--border);
+      margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border);
     }
-    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
-    @media (max-width: 620px) { .grid-2 { grid-template-columns: 1fr; } }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    @media (max-width: 600px) { .grid-2 { grid-template-columns: 1fr; } }
 
-    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+    .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
     .tab-btn {
-      background: var(--bg-elevated); border: 1px solid var(--border); color: var(--text-soft);
-      padding: 8px 14px; border-radius: 8px; font-size: 12.5px; font-weight: 600; cursor: pointer;
+      background: #f1f5f9; border: 1px solid var(--border); color: var(--muted);
+      padding: 7px 12px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer;
     }
-    .tab-btn.active { background: rgba(226,190,83,0.16); border-color: var(--gold); color: var(--gold-bright); }
+    .tab-btn.active { background: var(--navy); border-color: var(--navy); color: #fff; }
     .gmail-row {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      padding: 10px 12px; border-radius: 8px; background: var(--bg-elevated);
-      border: 1px solid var(--border); margin-bottom: 8px; font-size: 13px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 8px 10px; border-radius: 7px; background: #f8fafc;
+      border: 1px solid var(--border); margin-bottom: 7px; font-size: 13px;
     }
 
     .toast {
-      position: fixed; bottom: 22px; right: 22px; z-index: 120;
-      background: var(--bg-elevated); border: 1px solid var(--gold);
-      color: var(--gold-bright); padding: 12px 18px; border-radius: 10px;
-      font-size: 13px; font-weight: 600; box-shadow: 0 12px 32px rgba(0,0,0,0.6);
+      position: fixed; bottom: 20px; right: 20px; z-index: 120;
+      background: var(--navy); color: #fff; padding: 11px 16px; border-radius: 8px;
+      font-size: 13px; font-weight: 600; border-left: 4px solid #34d399;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.25);
     }
 
     .print-only { display: none; }
     @media print {
-      body { background: #fff !important; color: #111 !important; }
-      .no-print, .topbar, .auto-bar, .btn, th:last-child, td:last-child { display: none !important; }
-      .print-only { display: block !important; margin-bottom: 18px; border-bottom: 2px solid #b2871e; padding-bottom: 12px; }
-      .card, .kpi-card { background: #fff !important; color: #111 !important; border: 1px solid #ccc !important; }
-      th { background: #f6eed8 !important; color: #111 !important; border-bottom: 2px solid #b2871e !important; }
-      td, .kpi-num, .card-title { color: #111 !important; }
-      .pnr-tag { border: 1px solid #666 !important; color: #111 !important; background: #f5f5f5 !important; }
+      body { background: #fff !important; }
+      .no-print, .topbar, .btn, th:last-child, td:last-child { display: none !important; }
+      .print-only { display: block !important; margin-bottom: 14px; border-bottom: 2px solid #0a2463; padding-bottom: 10px; }
+      .sheet-card { box-shadow: none !important; border: 2px solid #0a2463 !important; }
+      .cell-inp { border: none !important; padding: 3px !important; }
     }
   </style>
 </head>
 <body>
 
-  <!-- ================= 1. CONFIDENTIAL LUXURY LOGIN ================= -->
+  <!-- ================= 1. CONFIDENTIAL LOGIN (WHITE & ROYAL BLUE) ================= -->
   <section id="authScreen">
     <div class="auth-card">
       <div class="logo-center">
         <div class="logo-slot" id="loginLogoSlot"></div>
-        <h1 class="serif" id="loginBrandName" style="font-size:30px; letter-spacing:3px; color:var(--gold-bright); margin-top:14px;">GOLAN INTERNATIONAL</h1>
-        <div id="loginBrandSub" style="font-size:10.5px; font-weight:600; letter-spacing:2.5px; color:var(--gold); text-transform:uppercase; margin-top:3px;">Private Aviation &amp; Treasury Ledger</div>
+        <h1 class="brand-font" id="loginBrandName" style="font-size:25px; color:var(--navy); margin-top:10px;">GOLAN INTERNATIONAL</h1>
+        <div id="loginBrandSub" style="font-size:10.5px; font-weight:700; letter-spacing:2px; color:var(--blue); text-transform:uppercase; margin-top:2px;">Executive Aviation Ledger</div>
       </div>
 
       <div id="authError" class="auth-err hidden"></div>
 
       <form id="loginForm" autocomplete="off">
-        <div style="margin-bottom:16px;">
+        <div style="margin-bottom:14px;">
           <label class="label">Authorized Gmail</label>
           <input type="email" id="loginEmail" class="input" placeholder="Enter your authorized Gmail" required />
         </div>
-        <div style="margin-bottom:22px;">
+        <div style="margin-bottom:18px;">
           <label class="label">Security Password</label>
           <div class="pass-wrap">
             <input type="password" id="loginPassword" class="input" placeholder="Enter security password" required />
             <button type="button" class="pass-toggle" onclick="togglePass('loginPassword', this)">SHOW</button>
           </div>
         </div>
-        <button type="submit" class="btn btn-gold" style="width:100%; padding:13px; letter-spacing:1.2px; text-transform:uppercase;">
-          Unlock Executive Ledger
+        <button type="submit" class="btn btn-navy" style="width:100%; padding:12px; letter-spacing:1px; text-transform:uppercase;">
+          Sign In To Ledger
         </button>
       </form>
     </div>
   </section>
 
-  <!-- ================= 2. EXECUTIVE LEDGER DASHBOARD ================= -->
+  <!-- ================= 2. MAIN EXECUTIVE LEDGER (PAPER STRUCTURE) ================= -->
   <section id="appScreen" class="hidden">
     <header class="topbar no-print">
       <div class="topbar-inner">
         <div class="brand-row">
           <div class="logo-slot" id="topLogoSlot"></div>
           <div>
-            <div class="serif brand-title" id="topBrandName">GOLAN INTERNATIONAL</div>
+            <div class="brand-font brand-title" id="topBrandName">GOLAN INTERNATIONAL</div>
             <div class="brand-sub" id="topBrandSub">Private Aviation &amp; Treasury Ledger</div>
           </div>
         </div>
 
         <div class="top-actions">
-          <div class="user-badge">
-            <span class="dot-online"></span>
+          <div class="user-pill">
+            <span class="dot-live"></span>
             <span id="activeUserEmail"></span>
           </div>
           <button class="btn btn-outline" onclick="openSettingsModal()">⚙ Settings</button>
@@ -483,146 +379,92 @@
       <!-- Print Header -->
       <div class="print-only">
         <div style="display:flex; justify-content:space-between; align-items:center;">
-          <div style="display:flex; align-items:center; gap:14px;">
+          <div style="display:flex; align-items:center; gap:12px;">
             <div class="logo-slot" id="printLogoSlot"></div>
             <div>
-              <h1 class="serif" id="printBrandName" style="font-size:24px; letter-spacing:2.5px;">GOLAN INTERNATIONAL</h1>
-              <div id="printBrandSub" style="font-size:12px;">Executive Flight &amp; Bank Receipt Statement</div>
+              <h1 class="brand-font" id="printBrandName" style="font-size:22px; color:#0a2463;">GOLAN INTERNATIONAL</h1>
+              <div id="printBrandSub" style="font-size:11px; color:#1d4ed8;">Executive Flight &amp; Bank Receipt Ledger</div>
             </div>
           </div>
-          <div style="text-align:right; font-size:12px;">
-            <div><strong>Authorized By:</strong> <span id="printUser"></span></div>
-            <div><strong>Statement Date:</strong> <span id="printDate"></span></div>
+          <div style="text-align:right; font-size:11.5px;">
+            <div><strong>Authorized:</strong> <span id="printUser"></span></div>
+            <div><strong>Date:</strong> <span id="printDate"></span></div>
           </div>
         </div>
       </div>
 
-      <!-- 4 KPI SUMMARY CARDS -->
-      <div class="kpi-grid">
-        <div class="kpi-card">
-          <div class="kpi-label">Total Flight Amount</div>
-          <div class="kpi-num" id="kpiTotal">0</div>
-          <div class="kpi-foot" id="kpiEntries">0 Flight Records</div>
+      <!-- COMPACT KPI STRIP -->
+      <div class="kpi-strip">
+        <div class="kpi-box">
+          <div class="kpi-lbl">Total Amount</div>
+          <div class="kpi-val" id="kpiTotal">0</div>
         </div>
-        <div class="kpi-card">
-          <div class="kpi-label">Total Receive Amount</div>
-          <div class="kpi-num" style="color:var(--green);" id="kpiReceived">0</div>
-          <div class="kpi-foot">Auto-Calculated Collections</div>
+        <div class="kpi-box" style="border-left-color:var(--green);">
+          <div class="kpi-lbl">Receive Amount</div>
+          <div class="kpi-val" style="color:var(--green);" id="kpiReceived">0</div>
         </div>
-        <div class="kpi-card">
-          <div class="kpi-label">Total Remaining</div>
-          <div class="kpi-num" style="color:var(--amber);" id="kpiRemaining">0</div>
-          <div class="kpi-foot">Pending Receivables</div>
+        <div class="kpi-box" style="border-left-color:var(--amber);">
+          <div class="kpi-lbl">Remaining Balance</div>
+          <div class="kpi-val" style="color:var(--amber);" id="kpiRemaining">0</div>
         </div>
-        <div class="kpi-card">
-          <div class="kpi-label">Account Receive (Bank)</div>
-          <div class="kpi-num" style="color:var(--gold-bright);" id="kpiBankTotal">0</div>
-          <div class="kpi-foot" id="kpiBankCount">0 Deposit Logs</div>
+        <div class="kpi-box" style="border-left-color:var(--navy);">
+          <div class="kpi-lbl">Account Receive (Bank)</div>
+          <div class="kpi-val" id="kpiBankTotal">0</div>
         </div>
       </div>
 
-      <!-- SECTION 01: FLIGHT & PASSENGER LEDGER + INSTANT AUTO ENTRY BAR -->
-      <div class="card">
-        <div class="card-head">
-          <div>
-            <div class="serif card-title">01. Flight &amp; Passenger Ledger</div>
-            <div class="card-sub">SR No • Name • PNR • Flight Name • Date • Total Amount • Receive Amount • Remaining (100% Auto-Sync)</div>
-          </div>
-          <div class="card-tools no-print">
-            <input type="text" id="searchFlight" class="input" style="width:220px;" placeholder="Search Name, PNR, Flight..." oninput="renderFlights()" />
-            <select id="filterStatus" class="input" style="width:130px;" onchange="renderFlights()">
-              <option value="ALL">All Status</option>
-              <option value="PAID">Paid</option>
-              <option value="PARTIAL">Partial</option>
-              <option value="UNPAID">Unpaid</option>
-            </select>
+      <!-- UNIFIED 2-PART PAPER LEDGER SHEET -->
+      <div class="sheet-card">
+        <!-- PART 1 HEADER -->
+        <div class="section-bar">
+          <div class="section-title">Flight Ledger Register (Direct Auto-Calculate)</div>
+          <div class="tools no-print">
+            <input type="text" id="searchFlight" class="input" style="width:210px; padding:6px 10px;" placeholder="Search Name, PNR, Flight..." oninput="renderFlights()" />
+            <button class="btn btn-blue" onclick="addFlightRow()">+ Add New Row</button>
           </div>
         </div>
 
-        <!-- 1-LINE QUICK AUTO-LEDGER ENTRY BAR -->
-        <form id="quickFlightForm" class="auto-bar no-print">
-          <div>
-            <label class="label">SR No</label>
-            <input type="text" id="qSr" class="input" required />
-          </div>
-          <div>
-            <label class="label">Name</label>
-            <input type="text" id="qName" class="input" placeholder="Passenger Name" required />
-          </div>
-          <div>
-            <label class="label">PNR</label>
-            <input type="text" id="qPnr" class="input" placeholder="PNR Code" style="text-transform:uppercase;" required />
-          </div>
-          <div>
-            <label class="label">Flight Name</label>
-            <input type="text" id="qFlight" class="input" placeholder="e.g. EK-613" required />
-          </div>
-          <div>
-            <label class="label">Date</label>
-            <input type="date" id="qDate" class="input" required />
-          </div>
-          <div>
-            <label class="label">Total Amount</label>
-            <input type="number" step="0.01" id="qTotal" class="input" placeholder="0" oninput="updateQuickRem()" required />
-          </div>
-          <div>
-            <label class="label">Receive Amount</label>
-            <input type="number" step="0.01" id="qReceive" class="input" placeholder="0" oninput="updateQuickRem()" />
-          </div>
-          <div>
-            <label class="label">From (Bank) • Rem: <span id="qRemLive">0</span></label>
-            <input type="text" id="qBank" class="input" placeholder="Bank if paid..." />
-          </div>
-          <div>
-            <button type="submit" class="btn btn-gold" style="height:37px;">+ Auto Add</button>
-          </div>
-        </form>
-
+        <!-- PART 1 TABLE (EXACT PAPER COLUMNS) -->
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th>SR No</th>
-                <th>Name</th>
-                <th>PNR</th>
-                <th>Flight Name</th>
-                <th>Date</th>
-                <th>Total Amount</th>
-                <th>Receive Amount</th>
-                <th>Remaining</th>
-                <th>Status</th>
-                <th class="no-print">Actions</th>
+                <th style="width:72px;">SR No</th>
+                <th style="min-width:155px;">Name</th>
+                <th style="width:115px;">PNR</th>
+                <th style="min-width:140px;">Flight Name</th>
+                <th style="width:130px;">Date</th>
+                <th style="width:125px; text-align:right;">Total Amount</th>
+                <th style="width:125px; text-align:right;">Receive Amount</th>
+                <th style="width:125px; text-align:right;">Remaining</th>
+                <th style="width:90px;">Status</th>
+                <th class="no-print" style="width:120px;">Action</th>
               </tr>
             </thead>
             <tbody id="flightTableBody"></tbody>
           </table>
         </div>
-      </div>
 
-      <!-- SECTION 02: ACCOUNT RECEIVE / FROM BANK ACCOUNT / TIME -->
-      <div class="card">
-        <div class="card-head">
-          <div>
-            <div class="serif card-title">02. Account Receive &amp; Bank Log</div>
-            <div class="card-sub">Account Receive • From (Bank Account) • Time • Linked PNR / Client</div>
-          </div>
-          <div class="card-tools no-print">
-            <input type="text" id="searchBank" class="input" style="width:220px;" placeholder="Search Bank, PNR, Time..." oninput="renderBanks()" />
-            <button class="btn btn-gold" onclick="openBankModal()">+ Add Bank Receipt</button>
+        <!-- HORIZONTAL PAPER DIVIDER -> PART 2 HEADER -->
+        <div class="sheet-divider">
+          <div class="section-title">Account Receive • From (Bank Account) • Time</div>
+          <div class="tools no-print">
+            <input type="text" id="searchBank" class="input" style="width:210px; padding:6px 10px;" placeholder="Search Bank, PNR, Time..." oninput="renderBanks()" />
+            <button class="btn btn-navy" onclick="addBankRow()">+ Add Bank Row</button>
           </div>
         </div>
 
+        <!-- PART 2 TABLE (EXACT PAPER COLUMNS) -->
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th>#</th>
-                <th>Account Receive</th>
-                <th>From (Bank Account)</th>
-                <th>Time</th>
-                <th>Linked PNR / Client</th>
-                <th>Notes</th>
-                <th class="no-print">Actions</th>
+                <th style="width:65px;">#</th>
+                <th style="width:160px; text-align:right;">Account Receive</th>
+                <th style="min-width:230px;">From <span style="font-weight:400; opacity:0.85;">(Bank Account)</span></th>
+                <th style="width:185px;">Time</th>
+                <th style="min-width:165px;">Linked PNR / Name</th>
+                <th class="no-print" style="width:75px;">Action</th>
               </tr>
             </thead>
             <tbody id="bankTableBody"></tbody>
@@ -632,69 +474,69 @@
     </div>
   </section>
 
-  <!-- ================= MASTER SETTINGS MODAL ================= -->
+  <!-- ================= MODAL: RECEIVE PAYMENT (AUTO-SYNC TO BOTTOM) ================= -->
+  <div id="payModal" class="modal-bg hidden">
+    <div class="modal" style="max-width:430px;">
+      <div class="modal-head">
+        <h3 class="brand-font" style="font-size:19px; color:var(--navy);">Receive Payment &amp; Sync to Bank</h3>
+        <button class="btn btn-outline btn-xs" onclick="closeModal('payModal')">✕</button>
+      </div>
+      <form id="payForm">
+        <input type="hidden" id="pFlightId" />
+        <div id="paySummary" style="font-size:12.5px; background:var(--blue-soft); border:1px solid var(--blue-border); padding:10px; border-radius:7px; margin-bottom:12px;"></div>
+        <div style="margin-bottom:12px;"><label class="label">Account Receive (Amount)</label><input type="number" step="0.01" id="pAmount" class="input" required /></div>
+        <div style="margin-bottom:12px;"><label class="label">From (Bank Account)</label><input type="text" id="pBank" class="input" placeholder="e.g. Meezan Bank / HBL / Cash" required /></div>
+        <div style="margin-bottom:16px;"><label class="label">Time</label><input type="text" id="pTime" class="input" required /></div>
+        <div style="display:flex; justify-content:flex-end; gap:8px;">
+          <button type="button" class="btn btn-outline" onclick="closeModal('payModal')">Cancel</button>
+          <button type="submit" class="btn btn-blue">Confirm &amp; Sync</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: MASTER SETTINGS ================= -->
   <div id="settingsModal" class="modal-bg hidden">
     <div class="modal">
       <div class="modal-head">
-        <h3 class="serif" style="font-size:22px; color:var(--gold-bright);">⚙ Executive System Settings</h3>
+        <h3 class="brand-font" style="font-size:20px; color:var(--navy);">⚙ All System Settings</h3>
         <button class="btn btn-outline btn-xs" onclick="closeModal('settingsModal')">✕</button>
       </div>
 
       <div class="tabs">
-        <button class="tab-btn active" onclick="switchTab('tabBrand', this)">Logo, Theme &amp; Brand</button>
+        <button class="tab-btn active" onclick="switchTab('tabBrand', this)">Logo &amp; Brand</button>
         <button class="tab-btn" onclick="switchTab('tabGmails', this)">Authorized Gmails</button>
         <button class="tab-btn" onclick="switchTab('tabSecurity', this)">Password</button>
         <button class="tab-btn" onclick="switchTab('tabBackup', this)">Backup &amp; Data</button>
       </div>
 
-      <!-- TAB 1: LOGO, THEME & BRAND -->
+      <!-- TAB 1: LOGO & BRAND -->
       <div id="tabBrand" class="tab-pane">
-        <div style="display:flex; align-items:center; gap:16px; margin-bottom:16px; padding:14px; border-radius:10px; background:var(--bg-elevated); border:1px solid var(--border);">
+        <div style="display:flex; align-items:center; gap:14px; margin-bottom:14px; padding:12px; border-radius:8px; background:#f8fafc; border:1px solid var(--border);">
           <div class="logo-slot" id="settingsLogoPreview"></div>
           <div style="flex:1;">
-            <label class="label">Upload Custom Logo (PNG / JPG / SVG)</label>
-            <input type="file" accept="image/*" class="input" style="padding:7px;" onchange="handleLogoUpload(event)" />
-            <button type="button" class="btn btn-outline btn-xs" style="margin-top:8px;" onclick="resetDefaultLogo()">Use Built-In Royal Gold Crest</button>
+            <label class="label">Upload Custom GOLAN Logo</label>
+            <input type="file" accept="image/*" class="input" style="padding:6px;" onchange="handleLogoUpload(event)" />
+            <button type="button" class="btn btn-outline btn-xs" style="margin-top:7px;" onclick="resetDefaultLogo()">Reset Default Blue &amp; White Logo</button>
           </div>
         </div>
-
         <form id="brandForm">
           <div class="grid-2">
-            <div>
-              <label class="label">Company Title</label>
-              <input type="text" id="setBrandName" class="input" required />
-            </div>
-            <div>
-              <label class="label">Luxury Color Theme</label>
-              <select id="setTheme" class="input">
-                <option value="obsidian">Obsidian Royal Gold (Dark)</option>
-                <option value="emerald">Emerald &amp; Gold (Private Jet)</option>
-                <option value="ivory">Royal Ivory &amp; Gold (Light)</option>
-              </select>
-            </div>
-            <div>
-              <label class="label">Currency Label (Optional)</label>
-              <input type="text" id="setCurrency" class="input" placeholder="e.g. PKR, USD, AED" />
-            </div>
-            <div>
-              <label class="label">Subtitle</label>
-              <input type="text" id="setBrandSub" class="input" required />
-            </div>
+            <div><label class="label">Company Title</label><input type="text" id="setBrandName" class="input" required /></div>
+            <div><label class="label">Currency Prefix</label><input type="text" id="setCurrency" class="input" placeholder="e.g. PKR, USD, SAR" /></div>
+            <div style="grid-column:1 / -1;"><label class="label">Subtitle</label><input type="text" id="setBrandSub" class="input" required /></div>
           </div>
-          <div style="margin-top:16px; text-align:right;">
-            <button type="submit" class="btn btn-gold">Save Brand &amp; Theme</button>
+          <div style="margin-top:14px; text-align:right;">
+            <button type="submit" class="btn btn-blue">Save Brand Settings</button>
           </div>
         </form>
       </div>
 
       <!-- TAB 2: AUTHORIZED GMAILS -->
       <div id="tabGmails" class="tab-pane hidden">
-        <p style="font-size:12.5px; color:var(--text-muted); margin-bottom:12px;">
-          Manage authorized Gmail accounts allowed to sign in:
-        </p>
-        <form id="addGmailForm" style="display:flex; gap:8px; margin-bottom:14px;">
-          <input type="email" id="newGmailInput" class="input" placeholder="Enter new Gmail ID..." required />
-          <button type="submit" class="btn btn-gold">+ Add Gmail</button>
+        <form id="addGmailForm" style="display:flex; gap:8px; margin-bottom:12px;">
+          <input type="email" id="newGmailInput" class="input" placeholder="Add new Gmail ID..." required />
+          <button type="submit" class="btn btn-blue">+ Add</button>
         </form>
         <div id="gmailListContainer"></div>
       </div>
@@ -702,103 +544,30 @@
       <!-- TAB 3: PASSWORD -->
       <div id="tabSecurity" class="tab-pane hidden">
         <form id="passwordForm">
-          <div style="margin-bottom:12px;"><label class="label">Current Password</label><input type="password" id="curPass" class="input" required /></div>
-          <div style="margin-bottom:12px;"><label class="label">New Password (Min 6 chars)</label><input type="password" id="newPass" class="input" minlength="6" required /></div>
-          <div style="margin-bottom:16px;"><label class="label">Confirm New Password</label><input type="password" id="confirmPass" class="input" minlength="6" required /></div>
-          <button type="submit" class="btn btn-gold">Update Password</button>
+          <div style="margin-bottom:10px;"><label class="label">Current Password</label><input type="password" id="curPass" class="input" required /></div>
+          <div style="margin-bottom:10px;"><label class="label">New Password (Min 6 chars)</label><input type="password" id="newPass" class="input" minlength="6" required /></div>
+          <div style="margin-bottom:14px;"><label class="label">Confirm New Password</label><input type="password" id="confirmPass" class="input" minlength="6" required /></div>
+          <button type="submit" class="btn btn-blue">Update Password</button>
         </form>
       </div>
 
       <!-- TAB 4: BACKUP -->
       <div id="tabBackup" class="tab-pane hidden">
-        <div style="display:grid; gap:12px;">
-          <div style="padding:14px; border-radius:10px; background:var(--bg-elevated); border:1px solid var(--border);">
-            <div style="font-weight:700; color:var(--gold-bright); margin-bottom:4px;">Download Full System Backup (.JSON)</div>
-            <div style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">Saves all flights, bank receipts, custom logo, Gmails &amp; settings.</div>
-            <button class="btn btn-gold btn-xs" onclick="exportFullBackup()">⬇ Download Backup</button>
+        <div style="display:grid; gap:10px;">
+          <div style="padding:12px; border-radius:8px; background:#f8fafc; border:1px solid var(--border);">
+            <div style="font-weight:700; color:var(--navy); margin-bottom:6px;">Download Full Backup (.JSON)</div>
+            <button class="btn btn-blue btn-xs" onclick="exportFullBackup()">⬇ Download Backup</button>
           </div>
-          <div style="padding:14px; border-radius:10px; background:var(--bg-elevated); border:1px solid var(--border);">
-            <div style="font-weight:700; color:var(--gold-bright); margin-bottom:6px;">Restore From Backup (.JSON)</div>
-            <input type="file" accept=".json" class="input" style="padding:7px;" onchange="importFullBackup(event)" />
+          <div style="padding:12px; border-radius:8px; background:#f8fafc; border:1px solid var(--border);">
+            <div style="font-weight:700; color:var(--navy); margin-bottom:6px;">Restore From Backup (.JSON)</div>
+            <input type="file" accept=".json" class="input" style="padding:6px;" onchange="importFullBackup(event)" />
           </div>
-          <div style="padding:14px; border-radius:10px; background:rgba(242,75,106,0.06); border:1px solid rgba(242,75,106,0.35);">
-            <div style="font-weight:700; color:#ff8ca1; margin-bottom:4px;">Clear All Ledger Entries</div>
-            <div style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">Deletes flight &amp; bank rows only (logo &amp; login stay safe).</div>
+          <div style="padding:12px; border-radius:8px; background:var(--red-bg); border:1px solid #fecaca;">
+            <div style="font-weight:700; color:var(--red); margin-bottom:6px;">Clear All Ledger Entries</div>
             <button class="btn btn-danger btn-xs" onclick="clearLedgerData()">Clear Entries</button>
           </div>
         </div>
       </div>
-    </div>
-  </div>
-
-  <!-- ================= MODAL: EDIT FLIGHT ================= -->
-  <div id="editFlightModal" class="modal-bg hidden">
-    <div class="modal" style="max-width:560px;">
-      <div class="modal-head">
-        <h3 class="serif" style="font-size:20px; color:var(--gold-bright);">Edit Flight Ledger Entry</h3>
-        <button class="btn btn-outline btn-xs" onclick="closeModal('editFlightModal')">✕</button>
-      </div>
-      <form id="editFlightForm">
-        <input type="hidden" id="efId" />
-        <div class="grid-2">
-          <div><label class="label">SR No</label><input type="text" id="efSr" class="input" required /></div>
-          <div><label class="label">Date</label><input type="date" id="efDate" class="input" required /></div>
-          <div><label class="label">Name</label><input type="text" id="efName" class="input" required /></div>
-          <div><label class="label">PNR</label><input type="text" id="efPnr" class="input" style="text-transform:uppercase;" required /></div>
-          <div style="grid-column:1 / -1;"><label class="label">Flight Name</label><input type="text" id="efFlight" class="input" required /></div>
-          <div><label class="label">Total Amount</label><input type="number" step="0.01" id="efTotal" class="input" required /></div>
-          <div><label class="label">Receive Amount</label><input type="number" step="0.01" id="efReceive" class="input" required /></div>
-        </div>
-        <div style="margin-top:16px; display:flex; justify-content:flex-end; gap:10px;">
-          <button type="button" class="btn btn-outline" onclick="closeModal('editFlightModal')">Cancel</button>
-          <button type="submit" class="btn btn-gold">Save Changes</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- ================= MODAL: RECEIVE PAYMENT (AUTO-SYNC) ================= -->
-  <div id="payModal" class="modal-bg hidden">
-    <div class="modal" style="max-width:440px;">
-      <div class="modal-head">
-        <h3 class="serif" style="font-size:20px; color:var(--gold-bright);">Receive Payment (Auto-Sync)</h3>
-        <button class="btn btn-outline btn-xs" onclick="closeModal('payModal')">✕</button>
-      </div>
-      <form id="payForm">
-        <input type="hidden" id="pFlightId" />
-        <div id="paySummary" style="font-size:13px; color:var(--text-soft); margin-bottom:14px; padding:10px 12px; background:var(--bg-elevated); border:1px solid var(--border); border-radius:8px;"></div>
-        <div style="margin-bottom:12px;"><label class="label">Account Receive (Amount)</label><input type="number" step="0.01" id="pAmount" class="input" required /></div>
-        <div style="margin-bottom:12px;"><label class="label">From (Bank Account)</label><input type="text" id="pBank" class="input" placeholder="e.g. Meezan Bank / HBL / Cash" required /></div>
-        <div style="margin-bottom:16px;"><label class="label">Time (Auto-Filled)</label><input type="text" id="pTime" class="input" required /></div>
-        <div style="display:flex; justify-content:flex-end; gap:10px;">
-          <button type="button" class="btn btn-outline" onclick="closeModal('payModal')">Cancel</button>
-          <button type="submit" class="btn btn-gold">Confirm &amp; Auto-Sync</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- ================= MODAL: BANK RECEIPT ================= -->
-  <div id="bankModal" class="modal-bg hidden">
-    <div class="modal" style="max-width:480px;">
-      <div class="modal-head">
-        <h3 class="serif" id="bankModalTitle" style="font-size:20px; color:var(--gold-bright);">Account Receive Entry</h3>
-        <button class="btn btn-outline btn-xs" onclick="closeModal('bankModal')">✕</button>
-      </div>
-      <form id="bankForm">
-        <input type="hidden" id="bId" />
-        <div style="margin-bottom:12px;"><label class="label">Account Receive (Amount)</label><input type="number" step="0.01" id="bAmount" class="input" required /></div>
-        <div style="margin-bottom:12px;"><label class="label">From (Bank Account)</label><input type="text" id="bFrom" class="input" required /></div>
-        <div class="grid-2" style="margin-bottom:12px;">
-          <div><label class="label">Time</label><input type="text" id="bTime" class="input" required /></div>
-          <div><label class="label">Linked PNR / Client</label><input type="text" id="bRef" class="input" /></div>
-        </div>
-        <div style="margin-bottom:16px;"><label class="label">Notes (Optional)</label><input type="text" id="bNote" class="input" /></div>
-        <div style="display:flex; justify-content:flex-end; gap:10px;">
-          <button type="button" class="btn btn-outline" onclick="closeModal('bankModal')">Cancel</button>
-          <button type="submit" class="btn btn-gold">Save Receipt</button>
-        </div>
-      </form>
     </div>
   </div>
 
@@ -808,7 +577,7 @@
     const KEYS = {
       EMAILS: 'golan_emails_v2',
       PASS: 'golan_pass_v2',
-      BRAND: 'golan_brand_v2',
+      BRAND: 'golan_brand_v3',
       SESSION: 'golan_session_v2',
       FLIGHTS: 'golan_flights_v2',
       BANKS: 'golan_banks_v2'
@@ -823,7 +592,6 @@
       name: 'GOLAN INTERNATIONAL',
       sub: 'Private Aviation & Treasury Ledger',
       currency: '',
-      theme: 'obsidian',
       customLogo: ''
     };
 
@@ -841,46 +609,40 @@
       const val = Number(n || 0).toLocaleString('en-US', { maximumFractionDigits: 2 });
       return brand.currency ? `${brand.currency} ${val}` : val;
     };
-    const nowTimeStr = () => new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) + ' • ' + new Date().toLocaleDateString();
+    const nowTimeStr = () => new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) + ' (' + new Date().toLocaleDateString() + ')';
 
-    function luxuryCrestSvg(size) {
-      return `<svg width="${size}" height="${size}" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg">
+    // UNIQUE-ID ROYAL BLUE & WHITE GOLAN CREST SVG (NEVER TURNS BLACK)
+    function royalBlueLogoSvg(size, uid) {
+      return `<svg width="${size}" height="${size}" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
         <defs>
-          <linearGradient id="gGold" x1="12" y1="12" x2="116" y2="116" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#FFF2BD"/>
-            <stop offset="50%" stop-color="#E2BE53"/>
-            <stop offset="100%" stop-color="#9B7419"/>
+          <linearGradient id="bg_${uid}" x1="0" y1="0" x2="120" y2="120" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#1D4ED8"/>
+            <stop offset="100%" stop-color="#071947"/>
           </linearGradient>
         </defs>
-        <circle cx="64" cy="64" r="59" fill="#07080B" stroke="url(#gGold)" stroke-width="2.5"/>
-        <circle cx="64" cy="64" r="52" stroke="url(#gGold)" stroke-width="1" stroke-opacity="0.55"/>
-        <!-- Luxury Aviation Wings -->
-        <path d="M12 56L41 62L36 67L16 62L12 56Z" fill="url(#gGold)"/>
-        <path d="M18 65L38 69L35 73L22 70L18 65Z" fill="url(#gGold)" fill-opacity="0.8"/>
-        <path d="M116 56L87 62L92 67L112 62L116 56Z" fill="url(#gGold)"/>
-        <path d="M110 65L90 69L93 73L106 70L110 65Z" fill="url(#gGold)" fill-opacity="0.8"/>
-        <!-- Royal Crown Crest -->
-        <path d="M48 34L54 24L64 31L74 24L80 34H48Z" fill="url(#gGold)"/>
+        <circle cx="60" cy="60" r="56" fill="url(#bg_${uid})" stroke="#FFFFFF" stroke-width="3"/>
+        <circle cx="60" cy="60" r="49" stroke="#93C5FD" stroke-width="1.2"/>
+        <!-- Aviation Wings -->
+        <path d="M13 53L39 59L35 64L17 59L13 53Z" fill="#FFFFFF"/>
+        <path d="M107 53L81 59L85 64L103 59L107 53Z" fill="#FFFFFF"/>
+        <!-- Crown -->
+        <path d="M47 33L53 24L60 30L67 24L73 33H47Z" fill="#FDE047"/>
         <!-- Sharp Monogram G -->
-        <path d="M78 52C74.5 47.7 69.5 45.4 63.5 45.4C53.2 45.4 45.4 53.2 45.4 64C45.4 74.8 53.2 82.6 63.8 82.6C73.4 82.6 80.6 76.4 81.6 66.2H63.5V60.2H88.5V64.4C88.5 79.2 77.8 89.2 63.8 89.2C49.2 89.2 38 78.4 38 64C38 49.6 49.2 38.8 63.5 38.8C72 38.8 79.3 42.3 83.8 48.2L78 52Z" fill="url(#gGold)"/>
-        <path d="M44 98H84" stroke="url(#gGold)" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M74 49C70.5 44.8 65.5 42.5 59.5 42.5C49.3 42.5 41.5 50.2 41.5 60.5C41.5 70.8 49.3 78.5 59.8 78.5C69.2 78.5 76.2 72.4 77.2 62.5H59.5V56.8H84V60.8C84 75.2 73.6 85 59.8 85C45.4 85 34.5 74.4 34.5 60.5C34.5 46.6 45.4 36 59.5 36C67.8 36 74.9 39.4 79.4 45.2L74 49Z" fill="#FFFFFF"/>
+        <path d="M43 92H77" stroke="#93C5FD" stroke-width="2" stroke-linecap="round"/>
       </svg>`;
     }
 
     function applyBrandUI() {
-      document.body.classList.remove('theme-ivory', 'theme-emerald');
-      if (brand.theme === 'ivory') document.body.classList.add('theme-ivory');
-      if (brand.theme === 'emerald') document.body.classList.add('theme-emerald');
-
-      const renderLogo = (size) => brand.customLogo
+      const renderLogo = (size, uid) => brand.customLogo
         ? `<img src="${brand.customLogo}" width="${size}" height="${size}" alt="GOLAN" />`
-        : luxuryCrestSvg(size);
+        : royalBlueLogoSvg(size, uid);
 
-      document.getElementById('loginLogoSlot').innerHTML = renderLogo(88);
-      document.getElementById('topLogoSlot').innerHTML = renderLogo(46);
-      document.getElementById('printLogoSlot').innerHTML = renderLogo(54);
+      document.getElementById('loginLogoSlot').innerHTML = renderLogo(78, 'login');
+      document.getElementById('topLogoSlot').innerHTML = renderLogo(42, 'top');
+      document.getElementById('printLogoSlot').innerHTML = renderLogo(48, 'print');
       const prev = document.getElementById('settingsLogoPreview');
-      if (prev) prev.innerHTML = renderLogo(64);
+      if (prev) prev.innerHTML = renderLogo(60, 'set');
 
       ['loginBrandName', 'topBrandName', 'printBrandName'].forEach(id => document.getElementById(id).textContent = brand.name);
       ['loginBrandSub', 'topBrandSub', 'printBrandSub'].forEach(id => document.getElementById(id).textContent = brand.sub);
@@ -890,7 +652,7 @@
       const t = document.getElementById('toast');
       t.textContent = msg; t.classList.remove('hidden');
       clearTimeout(window._tt);
-      window._tt = setTimeout(() => t.classList.add('hidden'), 3000);
+      window._tt = setTimeout(() => t.classList.add('hidden'), 2600);
     }
 
     function togglePass(id, btn) {
@@ -909,8 +671,8 @@
         document.getElementById('activeUserEmail').textContent = user;
         document.getElementById('printUser').textContent = user;
         document.getElementById('printDate').textContent = new Date().toLocaleString();
-        prepQuickBar();
-        renderAll();
+        if (flights.length === 0) addFlightRow(true);
+        else renderAll();
       } else {
         document.getElementById('authScreen').classList.remove('hidden');
         document.getElementById('appScreen').classList.add('hidden');
@@ -937,55 +699,14 @@
 
     function logout() { sessionStorage.removeItem(KEYS.SESSION); checkAuth(); }
 
-    // ================= AUTO QUICK-ENTRY ENGINE =================
-    function prepQuickBar() {
-      document.getElementById('qSr').value = String(flights.length + 1).padStart(2, '0');
-      document.getElementById('qDate').value = new Date().toISOString().slice(0, 10);
-      updateQuickRem();
-    }
-
-    function updateQuickRem() {
-      const t = Number(document.getElementById('qTotal').value || 0);
-      const r = Number(document.getElementById('qReceive').value || 0);
-      document.getElementById('qRemLive').textContent = fmtNum(t - r);
-    }
-
-    document.getElementById('quickFlightForm').addEventListener('submit', function(e) {
-      e.preventDefault();
-      const entry = {
-        id: 'FL-' + Date.now(),
-        sr: document.getElementById('qSr').value.trim(),
-        name: document.getElementById('qName').value.trim(),
-        pnr: document.getElementById('qPnr').value.trim().toUpperCase(),
-        flight: document.getElementById('qFlight').value.trim(),
-        date: document.getElementById('qDate').value,
-        total: Number(document.getElementById('qTotal').value || 0),
-        receive: Number(document.getElementById('qReceive').value || 0)
-      };
-      const bankFrom = document.getElementById('qBank').value.trim();
-      flights.unshift(entry);
-
-      if (entry.receive > 0) {
-        banks.unshift({
-          id: 'BK-' + Date.now(),
-          amount: entry.receive,
-          from: bankFrom || 'Cash / Direct Bank',
-          time: nowTimeStr(),
-          ref: `${entry.pnr} (${entry.name})`,
-          note: `Auto-synced from ${entry.flight}`
-        });
-      }
-
-      saveData();
-      this.reset();
-      prepQuickBar();
-      showToast('Auto-Added & Synced to Ledger!');
-    });
-
-    // ================= RENDERING =================
-    function saveData() {
+    // ================= AUTO INLINE LEDGER ENGINE =================
+    function saveStorageOnly() {
       localStorage.setItem(KEYS.FLIGHTS, JSON.stringify(flights));
       localStorage.setItem(KEYS.BANKS, JSON.stringify(banks));
+    }
+
+    function saveData() {
+      saveStorageOnly();
       renderAll();
     }
 
@@ -998,120 +719,155 @@
       document.getElementById('kpiTotal').textContent = fmtNum(total);
       document.getElementById('kpiReceived').textContent = fmtNum(recv);
       document.getElementById('kpiRemaining').textContent = fmtNum(total - recv);
-      document.getElementById('kpiEntries').textContent = `${flights.length} Flight Record${flights.length === 1 ? '' : 's'}`;
       document.getElementById('kpiBankTotal').textContent = fmtNum(bankSum);
-      document.getElementById('kpiBankCount').textContent = `${banks.length} Deposit Log${banks.length === 1 ? '' : 's'}`;
+    }
+
+    function addFlightRow(silent = false) {
+      flights.push({
+        id: 'FL-' + Date.now() + Math.floor(Math.random() * 100),
+        sr: String(flights.length + 1).padStart(2, '0'),
+        name: '',
+        pnr: '',
+        flight: '',
+        date: new Date().toISOString().slice(0, 10),
+        total: '',
+        receive: ''
+      });
+      saveData();
+      if (!silent) showToast('New flight row added — type directly!');
+    }
+
+    function updateFlightCell(id, field, val) {
+      const f = flights.find(x => x.id === id);
+      if (!f) return;
+      f[field] = field === 'pnr' ? val.toUpperCase() : val;
+      saveStorageOnly();
+
+      // Update live Remaining, Status & KPIs WITHOUT re-rendering input focus
+      if (field === 'total' || field === 'receive') {
+        const rem = Number(f.total || 0) - Number(f.receive || 0);
+        const remEl = document.getElementById('rem_' + id);
+        const stEl = document.getElementById('st_' + id);
+        if (remEl) {
+          remEl.textContent = fmtNum(rem);
+          remEl.style.color = rem > 0 ? 'var(--amber)' : 'var(--green)';
+        }
+        if (stEl) {
+          if (Number(f.total || 0) === 0 && Number(f.receive || 0) === 0) {
+            stEl.innerHTML = '<span class="pill p-unpaid">New</span>';
+          } else if (rem <= 0) {
+            stEl.innerHTML = '<span class="pill p-paid">Paid</span>';
+          } else if (Number(f.receive || 0) > 0) {
+            stEl.innerHTML = '<span class="pill p-part">Partial</span>';
+          } else {
+            stEl.innerHTML = '<span class="pill p-unpaid">Unpaid</span>';
+          }
+        }
+        renderKPIs();
+      }
+    }
+
+    function deleteFlight(id) {
+      if (!confirm('Delete this flight row?')) return;
+      flights = flights.filter(f => f.id !== id);
+      saveData();
+      showToast('Row deleted.');
     }
 
     function renderFlights() {
       const q = document.getElementById('searchFlight').value.trim().toLowerCase();
-      const st = document.getElementById('filterStatus').value;
       const tbody = document.getElementById('flightTableBody');
-
-      const filtered = flights.filter(f => {
-        const rem = Number(f.total) - Number(f.receive);
-        const status = rem <= 0 ? 'PAID' : (Number(f.receive) > 0 ? 'PARTIAL' : 'UNPAID');
-        if (st !== 'ALL' && status !== st) return false;
-        return !q || [f.sr, f.name, f.pnr, f.flight, f.date].some(v => String(v || '').toLowerCase().includes(q));
-      });
+      const filtered = flights.filter(f => !q || [f.sr, f.name, f.pnr, f.flight, f.date].some(v => String(v || '').toLowerCase().includes(q)));
 
       if (!filtered.length) {
-        tbody.innerHTML = `<tr><td colspan="10" class="empty-msg">No flight records yet. Use the <strong>Auto-Add Bar</strong> above to enter your first record.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="10" style="text-align:center; padding:24px; color:var(--muted);">No matching flight rows. Click <strong>+ Add New Row</strong>.</td></tr>`;
         return;
       }
 
       tbody.innerHTML = filtered.map(f => {
-        const rem = Number(f.total) - Number(f.receive);
-        const pill = rem <= 0 ? '<span class="status-pill st-paid">Paid</span>'
-          : (Number(f.receive) > 0 ? '<span class="status-pill st-part">Partial</span>' : '<span class="status-pill st-unpaid">Unpaid</span>');
+        const t = Number(f.total || 0);
+        const r = Number(f.receive || 0);
+        const rem = t - r;
+        let pill = '<span class="pill p-unpaid">Unpaid</span>';
+        if (t === 0 && r === 0) pill = '<span class="pill p-unpaid">New</span>';
+        else if (rem <= 0) pill = '<span class="pill p-paid">Paid</span>';
+        else if (r > 0) pill = '<span class="pill p-part">Partial</span>';
+
         return `<tr>
-          <td class="num">${esc(f.sr)}</td>
-          <td><strong>${esc(f.name)}</strong></td>
-          <td><span class="pnr-tag">${esc(f.pnr)}</span></td>
-          <td>${esc(f.flight)}</td>
-          <td>${esc(f.date)}</td>
-          <td class="num">${fmtNum(f.total)}</td>
-          <td class="num" style="color:var(--green);">${fmtNum(f.receive)}</td>
-          <td class="num" style="color:${rem > 0 ? 'var(--amber)' : 'var(--green)'};">${fmtNum(rem)}</td>
-          <td>${pill}</td>
+          <td><input class="cell-inp" value="${esc(f.sr)}" oninput="updateFlightCell('${f.id}','sr',this.value)" /></td>
+          <td><input class="cell-inp" placeholder="Passenger Name" value="${esc(f.name)}" oninput="updateFlightCell('${f.id}','name',this.value)" /></td>
+          <td><input class="cell-inp cell-pnr" placeholder="PNR" value="${esc(f.pnr)}" oninput="updateFlightCell('${f.id}','pnr',this.value)" /></td>
+          <td><input class="cell-inp" placeholder="Flight Name" value="${esc(f.flight)}" oninput="updateFlightCell('${f.id}','flight',this.value)" /></td>
+          <td><input type="date" class="cell-inp" value="${esc(f.date)}" oninput="updateFlightCell('${f.id}','date',this.value)" /></td>
+          <td><input type="number" step="0.01" class="cell-inp cell-num" placeholder="0" value="${esc(f.total)}" oninput="updateFlightCell('${f.id}','total',this.value)" /></td>
+          <td><input type="number" step="0.01" class="cell-inp cell-num" style="color:var(--green);" placeholder="0" value="${esc(f.receive)}" oninput="updateFlightCell('${f.id}','receive',this.value)" /></td>
+          <td class="rem-cell" id="rem_${f.id}" style="color:${rem > 0 ? 'var(--amber)' : 'var(--green)'};">${fmtNum(rem)}</td>
+          <td id="st_${f.id}">${pill}</td>
           <td class="no-print" style="white-space:nowrap;">
-            ${rem > 0 ? `<button class="btn btn-gold btn-xs" onclick="openPayModal('${f.id}')">Receive</button>` : ''}
-            <button class="btn btn-outline btn-xs" onclick="openEditFlightModal('${f.id}')">Edit</button>
-            <button class="btn btn-danger btn-xs" onclick="deleteFlight('${f.id}')">Del</button>
+            <button class="btn btn-blue btn-xs" onclick="openPayModal('${f.id}')">Pay/Sync</button>
+            <button class="btn btn-danger btn-xs" onclick="deleteFlight('${f.id}')">✕</button>
           </td>
         </tr>`;
       }).join('');
     }
 
+    // ================= PART 2: BANK LOG (AUTO + DIRECT EDITING) =================
+    function addBankRow() {
+      banks.unshift({
+        id: 'BK-' + Date.now(),
+        amount: '',
+        from: '',
+        time: nowTimeStr(),
+        ref: ''
+      });
+      saveData();
+      showToast('New bank receipt row added!');
+    }
+
+    function updateBankCell(id, field, val) {
+      const b = banks.find(x => x.id === id);
+      if (!b) return;
+      b[field] = val;
+      saveStorageOnly();
+      if (field === 'amount') renderKPIs();
+    }
+
+    function deleteBank(id) {
+      if (!confirm('Delete this bank receipt row?')) return;
+      banks = banks.filter(b => b.id !== id);
+      saveData();
+      showToast('Bank row deleted.');
+    }
+
     function renderBanks() {
       const q = document.getElementById('searchBank').value.trim().toLowerCase();
       const tbody = document.getElementById('bankTableBody');
-      const filtered = banks.filter(b => !q || [b.amount, b.from, b.time, b.ref, b.note].some(v => String(v || '').toLowerCase().includes(q)));
+      const filtered = banks.filter(b => !q || [b.amount, b.from, b.time, b.ref].some(v => String(v || '').toLowerCase().includes(q)));
 
       if (!filtered.length) {
-        tbody.innerHTML = `<tr><td colspan="7" class="empty-msg">No bank receipts logged yet. Payments auto-sync here automatically.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:22px; color:var(--muted);">No bank entries yet. Click <strong>Pay/Sync</strong> on any flight row or <strong>+ Add Bank Row</strong>.</td></tr>`;
         return;
       }
 
       tbody.innerHTML = filtered.map((b, i) => `<tr>
-        <td class="num">${i + 1}</td>
-        <td class="num" style="color:var(--green); font-size:14.5px;">${fmtNum(b.amount)}</td>
-        <td><strong>${esc(b.from)}</strong></td>
-        <td>${esc(b.time)}</td>
-        <td>${b.ref ? `<span class="pnr-tag">${esc(b.ref)}</span>` : '—'}</td>
-        <td style="color:var(--text-soft);">${esc(b.note || '—')}</td>
-        <td class="no-print" style="white-space:nowrap;">
-          <button class="btn btn-outline btn-xs" onclick="openBankModal('${b.id}')">Edit</button>
-          <button class="btn btn-danger btn-xs" onclick="deleteBank('${b.id}')">Del</button>
-        </td>
+        <td style="padding-left:12px; font-weight:700; color:var(--navy);">${i + 1}</td>
+        <td><input type="number" step="0.01" class="cell-inp cell-num" style="color:var(--green);" placeholder="0" value="${esc(b.amount)}" oninput="updateBankCell('${b.id}','amount',this.value)" /></td>
+        <td><input class="cell-inp" placeholder="Bank Account Name" value="${esc(b.from)}" oninput="updateBankCell('${b.id}','from',this.value)" /></td>
+        <td><input class="cell-inp" placeholder="Time" value="${esc(b.time)}" oninput="updateBankCell('${b.id}','time',this.value)" /></td>
+        <td><input class="cell-inp cell-pnr" placeholder="PNR / Client" value="${esc(b.ref)}" oninput="updateBankCell('${b.id}','ref',this.value)" /></td>
+        <td class="no-print"><button class="btn btn-danger btn-xs" onclick="deleteBank('${b.id}')">✕</button></td>
       </tr>`).join('');
     }
 
-    // ================= MODALS & EDITING =================
+    // ================= PAY & AUTO-SYNC MODAL =================
     function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
-
-    function openEditFlightModal(id) {
-      const f = flights.find(x => x.id === id);
-      if (!f) return;
-      document.getElementById('efId').value = f.id;
-      document.getElementById('efSr').value = f.sr;
-      document.getElementById('efDate').value = f.date;
-      document.getElementById('efName').value = f.name;
-      document.getElementById('efPnr').value = f.pnr;
-      document.getElementById('efFlight').value = f.flight;
-      document.getElementById('efTotal').value = f.total;
-      document.getElementById('efReceive').value = f.receive;
-      document.getElementById('editFlightModal').classList.remove('hidden');
-    }
-
-    document.getElementById('editFlightForm').addEventListener('submit', function(e) {
-      e.preventDefault();
-      const id = document.getElementById('efId').value;
-      flights = flights.map(f => f.id === id ? {
-        id,
-        sr: document.getElementById('efSr').value.trim(),
-        date: document.getElementById('efDate').value,
-        name: document.getElementById('efName').value.trim(),
-        pnr: document.getElementById('efPnr').value.trim().toUpperCase(),
-        flight: document.getElementById('efFlight').value.trim(),
-        total: Number(document.getElementById('efTotal').value || 0),
-        receive: Number(document.getElementById('efReceive').value || 0)
-      } : f);
-      saveData(); closeModal('editFlightModal'); showToast('Flight entry updated!');
-    });
-
-    function deleteFlight(id) {
-      if (!confirm('Delete this flight entry?')) return;
-      flights = flights.filter(f => f.id !== id);
-      saveData(); prepQuickBar(); showToast('Flight entry deleted.');
-    }
 
     function openPayModal(flightId) {
       const f = flights.find(x => x.id === flightId);
       if (!f) return;
-      const rem = Number(f.total) - Number(f.receive);
+      const rem = Number(f.total || 0) - Number(f.receive || 0);
       document.getElementById('pFlightId').value = f.id;
-      document.getElementById('paySummary').innerHTML = `<strong>${esc(f.name)}</strong> • PNR: <strong>${esc(f.pnr)}</strong><br/>Remaining: <strong style="color:var(--amber);">${fmtNum(rem)}</strong>`;
+      document.getElementById('paySummary').innerHTML = `<strong>${esc(f.name || 'Passenger')}</strong> • PNR: <strong>${esc(f.pnr || 'N/A')}</strong><br/>Remaining Balance: <strong style="color:var(--amber);">${fmtNum(rem)}</strong>`;
       document.getElementById('pAmount').value = rem > 0 ? rem : '';
       document.getElementById('pBank').value = '';
       document.getElementById('pTime').value = nowTimeStr();
@@ -1125,61 +881,22 @@
       if (!f || amt <= 0) return alert('Enter a valid amount.');
       f.receive = Number(f.receive || 0) + amt;
       banks.unshift({
-        id: 'BK-' + Date.now(), amount: amt,
+        id: 'BK-' + Date.now(),
+        amount: amt,
         from: document.getElementById('pBank').value.trim(),
         time: document.getElementById('pTime').value.trim(),
-        ref: `${f.pnr} (${f.name})`, note: `Auto-synced (${f.flight})`
+        ref: `${f.pnr || ''} ${f.name ? '(' + f.name + ')' : ''}`.trim()
       });
-      saveData(); closeModal('payModal'); showToast('Payment received & auto-synced!');
+      saveData();
+      closeModal('payModal');
+      showToast('Payment added & auto-synced to Bank Log!');
     });
-
-    function openBankModal(id = null) {
-      document.getElementById('bankForm').reset();
-      document.getElementById('bId').value = id || '';
-      if (id) {
-        const b = banks.find(x => x.id === id);
-        if (!b) return;
-        document.getElementById('bankModalTitle').textContent = 'Edit Bank Receipt';
-        document.getElementById('bAmount').value = b.amount;
-        document.getElementById('bFrom').value = b.from;
-        document.getElementById('bTime').value = b.time;
-        document.getElementById('bRef').value = b.ref || '';
-        document.getElementById('bNote').value = b.note || '';
-      } else {
-        document.getElementById('bankModalTitle').textContent = 'Add Account Receive Entry';
-        document.getElementById('bTime').value = nowTimeStr();
-      }
-      document.getElementById('bankModal').classList.remove('hidden');
-    }
-
-    document.getElementById('bankForm').addEventListener('submit', function(e) {
-      e.preventDefault();
-      const id = document.getElementById('bId').value;
-      const entry = {
-        id: id || 'BK-' + Date.now(),
-        amount: Number(document.getElementById('bAmount').value || 0),
-        from: document.getElementById('bFrom').value.trim(),
-        time: document.getElementById('bTime').value.trim(),
-        ref: document.getElementById('bRef').value.trim(),
-        note: document.getElementById('bNote').value.trim()
-      };
-      if (id) banks = banks.map(b => b.id === id ? entry : b);
-      else banks.unshift(entry);
-      saveData(); closeModal('bankModal'); showToast('Bank receipt saved!');
-    });
-
-    function deleteBank(id) {
-      if (!confirm('Delete this bank receipt?')) return;
-      banks = banks.filter(b => b.id !== id);
-      saveData(); showToast('Bank receipt deleted.');
-    }
 
     // ================= MASTER SETTINGS =================
     function openSettingsModal() {
       document.getElementById('setBrandName').value = brand.name;
       document.getElementById('setBrandSub').value = brand.sub;
       document.getElementById('setCurrency').value = brand.currency || '';
-      document.getElementById('setTheme').value = brand.theme || 'obsidian';
       applyBrandUI();
       renderGmailList();
       document.getElementById('settingsModal').classList.remove('hidden');
@@ -1207,7 +924,7 @@
     function resetDefaultLogo() {
       brand.customLogo = '';
       localStorage.setItem(KEYS.BRAND, JSON.stringify(brand));
-      applyBrandUI(); showToast('Royal Gold Crest restored!');
+      applyBrandUI(); showToast('Default Blue & White logo restored!');
     }
 
     document.getElementById('brandForm').addEventListener('submit', function(e) {
@@ -1215,10 +932,8 @@
       brand.name = document.getElementById('setBrandName').value.trim();
       brand.sub = document.getElementById('setBrandSub').value.trim();
       brand.currency = document.getElementById('setCurrency').value.trim();
-      brand.theme = document.getElementById('setTheme').value;
       localStorage.setItem(KEYS.BRAND, JSON.stringify(brand));
-      applyBrandUI(); renderAll(); updateQuickRem();
-      showToast('Brand & Theme updated!');
+      applyBrandUI(); renderAll(); showToast('Brand settings saved!');
     });
 
     function renderGmailList() {
@@ -1295,27 +1010,26 @@
           if (Array.isArray(data.authorizedEmails) && data.authorizedEmails.length) {
             authorizedEmails = data.authorizedEmails; localStorage.setItem(KEYS.EMAILS, JSON.stringify(authorizedEmails));
           }
-          saveData(); applyBrandUI(); renderGmailList(); prepQuickBar();
-          showToast('Backup restored!');
+          saveData(); applyBrandUI(); renderGmailList(); showToast('Backup restored!');
         } catch { alert('Invalid JSON backup file.'); }
       };
       reader.readAsText(file);
     }
 
     function clearLedgerData() {
-      if (!confirm('Delete ALL flight and bank entries?')) return;
-      flights = []; banks = []; saveData(); prepQuickBar(); showToast('Ledger cleared.');
+      if (!confirm('Delete ALL ledger entries?')) return;
+      flights = []; banks = []; addFlightRow(true); showToast('Ledger cleared.');
     }
 
     function exportCSV() {
       const rows = [
         [brand.name + ' - FLIGHT LEDGER'],
         ['SR No', 'Name', 'PNR', 'Flight Name', 'Date', 'Total Amount', 'Receive Amount', 'Remaining'],
-        ...flights.map(f => [f.sr, f.name, f.pnr, f.flight, f.date, f.total, f.receive, Number(f.total) - Number(f.receive)]),
+        ...flights.map(f => [f.sr, f.name, f.pnr, f.flight, f.date, f.total, f.receive, Number(f.total || 0) - Number(f.receive || 0)]),
         [],
         ['ACCOUNT RECEIVE & BANK LOG'],
-        ['#', 'Account Receive', 'From (Bank Account)', 'Time', 'Linked PNR / Client', 'Notes'],
-        ...banks.map((b, i) => [i + 1, b.amount, b.from, b.time, b.ref, b.note])
+        ['#', 'Account Receive', 'From (Bank Account)', 'Time', 'Linked PNR / Name'],
+        ...banks.map((b, i) => [i + 1, b.amount, b.from, b.time, b.ref])
       ];
       const csv = rows.map(r => r.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
       const a = document.createElement('a');
