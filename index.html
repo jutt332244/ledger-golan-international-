@@ -1,4 +1,4 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -41,7 +41,8 @@
     /* TOPBAR */
     .topbar{background:linear-gradient(90deg,#041230,#0a255e 55%,#123c9c);color:#fff;padding:10px 22px;border-bottom:2px solid var(--gold);box-shadow:0 4px 18px rgba(4,18,48,.18);position:sticky;top:0;z-index:40}
     .topbar-inner{max-width:1440px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-    .brand-row{display:flex;align-items:center;gap:12px;cursor:pointer}
+    .brand-row{display:flex;align-items:center;gap:12px;cursor:pointer;transition:opacity .15s}
+    .brand-row:hover{opacity:.9}
     .brand-title{font-size:19px;font-weight:700;letter-spacing:1.4px;color:#fff;line-height:1.15}
     .brand-sub{font-size:9.5px;font-weight:600;letter-spacing:2px;color:#dbeafe;text-transform:uppercase;margin-top:2px}
     .top-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
@@ -161,7 +162,8 @@
   <section id="appScreen" class="hidden">
     <header class="topbar no-print">
       <div class="topbar-inner">
-        <div class="brand-row" onclick="goToFolders()">
+        <!-- Clicking GOLAN Logo returns directly to Login Page -->
+        <div class="brand-row" onclick="logout()" title="Click to return to Login Page">
           <div class="logo-slot" id="topLogoSlot"></div>
           <div>
             <div class="serif brand-title" id="topBrandName">LEDGER SYSTEM</div>
@@ -233,7 +235,6 @@
         </div>
       </div>
 
-      <!-- VISIT VISA ALL COUNTRIES SELECTOR (VISIBLE INSIDE VISIT VISA FOLDER) -->
       <div id="countryPanel" class="country-panel no-print hidden">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
           <div>
@@ -256,7 +257,7 @@
       <div class="luxury-card">
         <div class="card-bar">
           <div>
-            <div class="card-title" id="ledgerTableTitle">01. Ledger Register</div>
+            <div class="card-title">01. Ledger Register</div>
             <div class="card-sub">Direct auto-calculate register — all edits save automatically</div>
           </div>
           <div class="tools no-print">
@@ -390,7 +391,7 @@
           <div style="flex:1;">
             <label class="label">Upload Custom Golan Travels Logo</label>
             <input type="file" accept="image/*" class="input" style="padding:6px;" onchange="handleLogoUpload(event)" />
-            <button type="button" class="btn btn-outline btn-xs" style="margin-top:7px;" onclick="resetDefaultLogo()">Reset Default Royal Crest</button>
+            <button type="button" class="btn btn-outline btn-xs" style="margin-top:7px;" onclick="resetDefaultLogo()">Reset Default Aviation Emblem</button>
           </div>
         </div>
         <form id="brandForm">
@@ -497,16 +498,42 @@
     const fmtNum=n=>{const v=Number(n||0).toLocaleString('en-US',{maximumFractionDigits:2});return brand.currency?`${brand.currency} ${v}`:v};
     const nowTimeStr=()=>new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})+' ('+new Date().toLocaleDateString()+')';
 
-    function royalCrestSvg(size,uid){
-      return `<svg width="${size}" height="${size}" viewBox="0 0 120 120" fill="none"><defs><linearGradient id="cr_${uid}" x1="0" y1="0" x2="120" y2="120" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#1E56E8"/><stop offset="100%" stop-color="#051336"/></linearGradient></defs><circle cx="60" cy="60" r="56" fill="url(#cr_${uid})" stroke="#C9A227" stroke-width="3"/><circle cx="60" cy="60" r="49" stroke="#93C5FD" stroke-width="1"/><path d="M13 53L39 59L35 64L17 59L13 53Z" fill="#FFF"/><path d="M107 53L81 59L85 64L103 59L107 53Z" fill="#FFF"/><path d="M47 33L53 24L60 30L67 24L73 33H47Z" fill="#FDE047"/><path d="M74 49C70.5 44.8 65.5 42.5 59.5 42.5C49.3 42.5 41.5 50.2 41.5 60.5C41.5 70.8 49.3 78.5 59.8 78.5C69.2 78.5 76.2 72.4 77.2 62.5H59.5V56.8H84V60.8C84 75.2 73.6 85 59.8 85C45.4 85 34.5 74.4 34.5 60.5C34.5 46.6 45.4 36 59.5 36C67.8 36 74.9 39.4 79.4 45.2L74 49Z" fill="#FFF"/><path d="M43 92H77" stroke="#C9A227" stroke-width="2.2" stroke-linecap="round"/></svg>`;
+    // NEW LUXURY GOLAN AVIATION SHIELD, MERIDIAN GLOBE & SOARING JET EMBLEM
+    function luxuryAviationLogoSvg(size,uid){
+      return `<svg width="${size}" height="${size}" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="sh_${uid}" x1="12" y1="8" x2="116" y2="120" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#1E56E8"/>
+            <stop offset="55%" stop-color="#0A255E"/>
+            <stop offset="100%" stop-color="#04102B"/>
+          </linearGradient>
+          <linearGradient id="gd_${uid}" x1="16" y1="16" x2="112" y2="112" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FFF0A8"/>
+            <stop offset="50%" stop-color="#D4AF37"/>
+            <stop offset="100%" stop-color="#9A7215"/>
+          </linearGradient>
+        </defs>
+        <!-- Outer Royal Shield Crest -->
+        <path d="M64 6L112 24V62C112 91 91 112 64 122C37 112 16 91 16 62V24L64 6Z" fill="url(#sh_${uid})" stroke="url(#gd_${uid})" stroke-width="3.5"/>
+        <path d="M64 13L105 28.5V61.5C105 86 87 104 64 113C41 104 23 86 23 61.5V28.5L64 13Z" stroke="#93C5FD" stroke-opacity="0.35" stroke-width="1.2"/>
+        <!-- Meridian Globe -->
+        <circle cx="64" cy="64" r="28" stroke="url(#gd_${uid})" stroke-width="1.8" stroke-opacity="0.85"/>
+        <ellipse cx="64" cy="64" rx="14" ry="28" stroke="#93C5FD" stroke-opacity="0.45" stroke-width="1.2"/>
+        <path d="M36 64H92" stroke="#93C5FD" stroke-opacity="0.45" stroke-width="1.2"/>
+        <!-- Soaring Jet Trail & Aircraft -->
+        <path d="M30 82C46 72 68 56 96 36" stroke="url(#gd_${uid})" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M101 32L85 38L91 43L88 51L101 32Z" fill="#FFF0A8"/>
+        <!-- Crisp GT / Golan Monogram -->
+        <text x="64" y="71" text-anchor="middle" fill="#FFFFFF" font-family="Georgia,serif" font-weight="700" font-size="25" letter-spacing="1.5">GT</text>
+      </svg>`;
     }
 
     function applyBrandUI(){
-      const r=(sz,id)=>brand.customLogo?`<img src="${brand.customLogo}" width="${sz}" height="${sz}" alt="GOLAN"/>`:royalCrestSvg(sz,id);
-      document.getElementById('loginLogoSlot').innerHTML=r(80,'login');
-      document.getElementById('topLogoSlot').innerHTML=r(42,'top');
-      document.getElementById('printLogoSlot').innerHTML=r(48,'print');
-      const p=document.getElementById('settingsLogoPreview'); if(p) p.innerHTML=r(60,'set');
+      const r=(sz,id)=>brand.customLogo?`<img src="${brand.customLogo}" width="${sz}" height="${sz}" alt="GOLAN"/>`:luxuryAviationLogoSvg(sz,id);
+      document.getElementById('loginLogoSlot').innerHTML=r(84,'login');
+      document.getElementById('topLogoSlot').innerHTML=r(44,'top');
+      document.getElementById('printLogoSlot').innerHTML=r(50,'print');
+      const p=document.getElementById('settingsLogoPreview'); if(p) p.innerHTML=r(62,'set');
       ['loginBrandName','topBrandName','printBrandName'].forEach(i=>document.getElementById(i).textContent=brand.name);
       ['loginBrandSub','topBrandSub','printBrandSub'].forEach(i=>document.getElementById(i).textContent=brand.sub);
       document.getElementById('cloudDot').className=cloudUrl?'dot-g':'dot-y';
@@ -687,16 +714,13 @@
     }
 
     function selectCountry(country){
-      selectedCountry=country;
-      renderCountries();
+      selectedCountry=country; renderCountries();
       if(country!=='ALL'){
         const fld=getActiveFolder();
         const has=fld.flights.some(f=>(f.flight||'').toLowerCase()===country.toLowerCase());
         if(!has){
           fld.flights.push({id:'FL-'+Date.now(),sr:String(fld.flights.length+1).padStart(2,'0'),name:'',pnr:'',flight:country,date:new Date().toISOString().slice(0,10),description:'Visit Visa',total:'',receive:''});
-          saveFolders();
-          showToast(`Added ${country} Visit Visa row!`);
-          return;
+          saveFolders(); showToast(`Added ${country} Visit Visa row!`); return;
         }
       }
       renderFlights();
@@ -849,7 +873,7 @@
       const file=e.target.files[0]; if(!file) return;
       const r=new FileReader(); r.onload=ev=>{brand.customLogo=ev.target.result;localStorage.setItem(KEYS.BRAND,JSON.stringify(brand));applyBrandUI();showToast('Logo updated!')}; r.readAsDataURL(file);
     }
-    function resetDefaultLogo(){brand.customLogo='';localStorage.setItem(KEYS.BRAND,JSON.stringify(brand));applyBrandUI();showToast('Default Crest restored!')}
+    function resetDefaultLogo(){brand.customLogo='';localStorage.setItem(KEYS.BRAND,JSON.stringify(brand));applyBrandUI();showToast('Aviation Crest restored!')}
     document.getElementById('brandForm').addEventListener('submit',function(e){
       e.preventDefault();
       brand.name=document.getElementById('setBrandName').value.trim();
