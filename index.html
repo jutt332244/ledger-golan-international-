@@ -3,23 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GOLAN INTERNATIONAL — Executive Aviation Ledger</title>
+  <title>LEDGER SYSTEM — GOLAN TRAVELS</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #f4f7fb;
+      --bg: #f3f6fb;
       --white: #ffffff;
-      --navy: #081e4f;
-      --navy-mid: #0f2f75;
-      --blue: #1d4ed8;
-      --blue-soft: #eff6ff;
-      --blue-border: #dbeafe;
-      --border: #e2e8f0;
-      --text: #0f172a;
-      --muted: #64748b;
-      --gold: #d4af37;
+      --navy: #061a40;
+      --navy-2: #0d2b6b;
+      --royal: #1a4fd6;
+      --ice: #eef4ff;
+      --ice-border: #d5e3ff;
+      --gold: #c9a227;
+      --gold-soft: #fdf8e7;
+      --border: #e1e8f2;
+      --text: #0b1528;
+      --muted: #5c6b84;
       --green: #059669;
       --green-bg: #ecfdf5;
       --amber: #b45309;
@@ -31,36 +32,36 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
       -webkit-font-smoothing: antialiased;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       background: var(--bg);
       color: var(--text);
       font-size: 13px;
       min-height: 100vh;
     }
-    .brand-font { font-family: 'Playfair Display', Georgia, serif; }
+    .serif { font-family: 'Cinzel', Georgia, serif; }
     .hidden { display: none !important; }
 
-    /* INPUTS & BUTTONS */
+    /* FORM CONTROLS */
     .input {
       width: 100%;
       background: var(--white);
-      border: 1px solid var(--border);
+      border: 1px solid #cbd5e1;
       color: var(--text);
-      padding: 8px 11px;
+      padding: 9px 12px;
       border-radius: 8px;
-      font-size: 12.5px;
+      font-size: 13px;
       font-family: inherit;
       outline: none;
       transition: 0.15s;
     }
-    .input:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12); }
+    .input:focus { border-color: var(--royal); box-shadow: 0 0 0 3px rgba(26, 79, 214, 0.12); }
 
     .label {
       display: block;
       font-size: 10.5px;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.7px;
+      letter-spacing: 0.75px;
       color: var(--navy);
       margin-bottom: 5px;
     }
@@ -72,7 +73,7 @@
       font-family: inherit;
       font-weight: 600;
       font-size: 12px;
-      padding: 8px 13px;
+      padding: 8px 14px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -80,40 +81,42 @@
       white-space: nowrap;
       transition: all 0.15s ease;
     }
-    .btn-blue {
-      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+    .btn-royal {
+      background: linear-gradient(135deg, #1e56e8 0%, #0d2b6b 100%);
       color: #fff;
-      box-shadow: 0 3px 10px rgba(29, 78, 216, 0.22);
+      box-shadow: 0 4px 12px rgba(13, 43, 107, 0.22);
     }
-    .btn-blue:hover { filter: brightness(1.06); transform: translateY(-1px); }
-    .btn-navy {
-      background: linear-gradient(135deg, #0f2f75 0%, #081e4f 100%);
-      color: #fff;
-      box-shadow: 0 3px 10px rgba(8, 30, 79, 0.22);
+    .btn-royal:hover { filter: brightness(1.08); transform: translateY(-1px); }
+    .btn-gold {
+      background: linear-gradient(135deg, #dfbc4a 0%, #b88f1c 100%);
+      color: #091326;
+      font-weight: 700;
     }
-    .btn-navy:hover { filter: brightness(1.1); transform: translateY(-1px); }
-    .btn-outline { background: var(--white); border-color: var(--border); color: var(--navy); }
-    .btn-outline:hover { background: var(--blue-soft); border-color: var(--blue); }
+    .btn-gold:hover { filter: brightness(1.05); }
+    .btn-outline { background: var(--white); border-color: #cbd5e1; color: var(--navy); }
+    .btn-outline:hover { background: var(--ice); border-color: var(--royal); }
     .btn-danger { background: var(--red-bg); border-color: #fecaca; color: var(--red); }
     .btn-danger:hover { background: #fee2e2; }
     .btn-xs { padding: 4px 8px; font-size: 11px; border-radius: 6px; }
 
-    /* ================= CONFIDENTIAL LOGIN ================= */
+    /* ================= PAGE 1: LOGIN & 2FA VERIFICATION ================= */
     #authScreen {
       min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 20px;
-      background: linear-gradient(135deg, #06163b 0%, #0f3278 52%, #1d4ed8 100%);
+      background:
+        radial-gradient(circle at 18% 15%, rgba(201, 162, 39, 0.16), transparent 38%),
+        linear-gradient(135deg, #04102b 0%, #09245c 52%, #1341a8 100%);
     }
     .auth-card {
       width: 100%;
-      max-width: 400px;
+      max-width: 420px;
       background: var(--white);
       border-radius: 16px;
-      padding: 36px 30px;
-      box-shadow: 0 28px 70px rgba(4, 15, 45, 0.45);
+      padding: 36px 32px;
+      box-shadow: 0 30px 80px rgba(2, 10, 32, 0.55);
       border-top: 4px solid var(--gold);
     }
     .logo-center { display: flex; flex-direction: column; align-items: center; text-align: center; margin-bottom: 24px; }
@@ -121,20 +124,41 @@
     .pass-wrap { position: relative; }
     .pass-toggle {
       position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
-      background: none; border: none; color: var(--blue); cursor: pointer; font-size: 11px; font-weight: 700;
+      background: none; border: none; color: var(--royal); cursor: pointer; font-size: 10.5px; font-weight: 700;
     }
     .auth-err {
       background: var(--red-bg); border: 1px solid #fecaca; color: var(--red);
       font-size: 12px; padding: 9px 12px; border-radius: 8px; margin-bottom: 14px;
     }
+    .step-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 99px;
+      background: var(--ice);
+      border: 1px solid var(--ice-border);
+      color: var(--royal);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .otp-input {
+      text-align: center;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 8px;
+      color: var(--navy);
+      padding: 12px;
+    }
 
-    /* ================= EXECUTIVE HEADER ================= */
+    /* ================= EXECUTIVE TOP HEADER ================= */
     .topbar {
-      background: linear-gradient(90deg, #06163b 0%, #0b2663 60%, #153e96 100%);
+      background: linear-gradient(90deg, #041230 0%, #0a255e 55%, #123c9c 100%);
       color: #fff;
       padding: 11px 22px;
       border-bottom: 2px solid var(--gold);
-      box-shadow: 0 4px 18px rgba(6, 22, 59, 0.18);
+      box-shadow: 0 4px 20px rgba(4, 18, 48, 0.18);
       position: sticky;
       top: 0;
       z-index: 40;
@@ -149,7 +173,7 @@
       flex-wrap: wrap;
     }
     .brand-row { display: flex; align-items: center; gap: 12px; }
-    .brand-title { font-size: 20px; font-weight: 700; letter-spacing: 1.4px; color: #fff; line-height: 1.1; }
+    .brand-title { font-size: 19px; font-weight: 700; letter-spacing: 1.4px; color: #fff; line-height: 1.15; }
     .brand-sub { font-size: 9.5px; font-weight: 600; letter-spacing: 2px; color: #dbeafe; text-transform: uppercase; margin-top: 2px; }
     .top-actions { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
 
@@ -162,71 +186,134 @@
     .dot-live { width: 7px; height: 7px; border-radius: 50%; background: #34d399; }
     .dot-local { width: 7px; height: 7px; border-radius: 50%; background: #fbbf24; }
 
-    /* ================= MAIN LAYOUT ================= */
-    .container { max-width: 1440px; margin: 0 auto; padding: 20px 22px; }
+    .container { max-width: 1440px; margin: 0 auto; padding: 22px; }
+
+    /* ================= PAGE 2: FOLDERS DIRECTORY ================= */
+    .dir-head {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 22px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      box-shadow: 0 4px 16px rgba(11, 21, 40, 0.04);
+    }
+    .folders-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 16px;
+    }
+    .folder-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--royal);
+      border-radius: 14px;
+      padding: 18px 20px;
+      box-shadow: 0 6px 20px rgba(11, 21, 40, 0.05);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .folder-card:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(13, 43, 107, 0.11); border-color: var(--ice-border); }
+    .folder-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+    .folder-icon {
+      width: 42px; height: 42px; border-radius: 10px;
+      background: var(--ice); border: 1px solid var(--ice-border);
+      display: flex; align-items: center; justify-content: center; font-size: 20px;
+      flex-shrink: 0;
+    }
+    .folder-name { font-size: 16px; font-weight: 800; color: var(--navy); line-height: 1.25; }
+    .folder-desc { font-size: 12px; color: var(--muted); margin-top: 4px; line-height: 1.45; min-height: 18px; }
+    .folder-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      padding: 10px 0;
+      margin: 10px 0 12px;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      font-size: 11px;
+    }
+    .f-stat-lbl { color: var(--muted); text-transform: uppercase; font-size: 9.5px; font-weight: 700; }
+    .f-stat-val { font-size: 13.5px; font-weight: 800; color: var(--navy); margin-top: 2px; font-variant-numeric: tabular-nums; }
+    .folder-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+
+    /* ================= PAGE 3: LEDGER INSIDE FOLDER ================= */
+    .folder-banner {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--gold);
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      box-shadow: 0 3px 12px rgba(11, 21, 40, 0.04);
+    }
 
     .kpi-strip {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 14px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
     @media (max-width: 820px) { .kpi-strip { grid-template-columns: repeat(2, 1fr); } }
     .kpi-box {
       background: var(--white);
       border: 1px solid var(--border);
-      border-top: 3px solid var(--blue);
+      border-top: 3px solid var(--royal);
       border-radius: 12px;
-      padding: 15px 18px;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+      padding: 14px 16px;
+      box-shadow: 0 4px 14px rgba(11, 21, 40, 0.04);
     }
-    .kpi-lbl { font-size: 10.5px; font-weight: 700; text-transform: uppercase; color: var(--muted); letter-spacing: 0.8px; }
-    .kpi-val { font-size: 24px; font-weight: 800; color: var(--navy); margin-top: 4px; font-variant-numeric: tabular-nums; }
-    .kpi-sub { font-size: 11px; color: var(--muted); margin-top: 3px; }
+    .kpi-lbl { font-size: 10.5px; font-weight: 700; text-transform: uppercase; color: var(--muted); letter-spacing: 0.7px; }
+    .kpi-val { font-size: 22px; font-weight: 800; color: var(--navy); margin-top: 4px; font-variant-numeric: tabular-nums; }
+    .kpi-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
 
-    /* LUXURY LEDGER CARDS (NO HARSH BORDERS, NO HORIZONTAL SCROLLBAR ON DESKTOP) */
     .luxury-card {
       background: var(--white);
       border: 1px solid var(--border);
       border-radius: 14px;
       overflow: hidden;
-      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
-      margin-bottom: 20px;
+      box-shadow: 0 8px 26px rgba(11, 21, 40, 0.05);
+      margin-bottom: 18px;
     }
-
     .card-bar {
-      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafd 100%);
       border-bottom: 1px solid var(--border);
-      padding: 13px 18px;
+      padding: 12px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
       flex-wrap: wrap;
     }
-    .card-title { font-size: 15px; font-weight: 700; color: var(--navy); letter-spacing: 0.4px; }
+    .card-title { font-size: 14.5px; font-weight: 800; color: var(--navy); }
     .card-sub { font-size: 11.5px; color: var(--muted); margin-top: 1px; }
     .tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
-    /* TABLE: FITS 100% WIDTH CLEANLY WITH ZERO HORIZONTAL SCROLL ON LAPTOP/DESKTOP */
-    .table-wrap { width: 100%; overflow-x: auto; }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      table-layout: fixed;
-    }
-    @media (max-width: 860px) {
-      table { min-width: 840px; table-layout: auto; }
-    }
+    /* NO HORIZONTAL SCROLLBAR ON DESKTOP/LAPTOP */
+    .table-wrap { width: 100%; overflow-x: hidden; }
+    @media (max-width: 900px) { .table-wrap { overflow-x: auto; } }
+    table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+    @media (max-width: 900px) { table { min-width: 860px; table-layout: auto; } }
 
     th {
       background: var(--navy);
       color: #ffffff;
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.6px;
-      padding: 11px 8px;
+      letter-spacing: 0.5px;
+      padding: 10px 6px;
       border-right: 1px solid rgba(255,255,255,0.12);
       text-align: left;
       white-space: nowrap;
@@ -234,63 +321,48 @@
       text-overflow: ellipsis;
     }
     th:last-child { border-right: none; }
-
     td {
       border-bottom: 1px solid #edf2f7;
       border-right: 1px solid #f1f5f9;
-      padding: 5px 5px;
+      padding: 4px 4px;
       vertical-align: middle;
       background: var(--white);
     }
     td:last-child { border-right: none; }
     tbody tr:nth-child(even) td { background: #fafcff; }
-    tbody tr:hover td { background: #eff6ff; }
+    tbody tr:hover td { background: #eef4ff; }
 
     .cell-inp {
       width: 100%;
+      min-width: 0;
       border: 1px solid transparent;
       background: transparent;
       color: var(--text);
       font-family: inherit;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 500;
-      padding: 6px 6px;
-      border-radius: 6px;
+      padding: 5px 5px;
+      border-radius: 5px;
       outline: none;
     }
-    .cell-inp:hover { border-color: var(--blue-border); background: #fff; }
-    .cell-inp:focus { border-color: var(--blue); background: #fff; box-shadow: 0 0 0 2px rgba(29,78,216,0.12); }
+    .cell-inp:hover { border-color: var(--ice-border); background: #fff; }
+    .cell-inp:focus { border-color: var(--royal); background: #fff; box-shadow: 0 0 0 2px rgba(26,79,214,0.12); }
     .cell-num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
-    .cell-pnr { text-transform: uppercase; font-weight: 700; color: var(--navy); letter-spacing: 0.4px; }
-
-    .rem-cell {
-      padding: 6px 8px;
-      font-weight: 700;
-      text-align: right;
-      font-variant-numeric: tabular-nums;
-      font-size: 12.5px;
-      white-space: nowrap;
-    }
-    .pill {
-      display: inline-block; padding: 3px 7px; border-radius: 99px;
-      font-size: 10px; font-weight: 700; text-transform: uppercase;
-    }
-    .p-paid { background: var(--green-bg); color: var(--green); border: 1px solid #a7f3d0; }
-    .p-part { background: var(--amber-bg); color: var(--amber); border: 1px solid #fde68a; }
-    .p-unpaid { background: var(--red-bg); color: var(--red); border: 1px solid #fecaca; }
+    .cell-pnr { text-transform: uppercase; font-weight: 700; color: var(--navy); }
+    .rem-cell { padding: 5px 6px; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; font-size: 12px; white-space: nowrap; }
 
     /* MODALS */
     .modal-bg {
       position: fixed; inset: 0; z-index: 90;
-      background: rgba(6, 22, 59, 0.65);
+      background: rgba(4, 16, 43, 0.68);
       display: flex; align-items: center; justify-content: center; padding: 18px;
     }
     .modal {
-      width: 100%; max-width: 640px;
+      width: 100%; max-width: 650px;
       background: var(--white);
       border-radius: 14px;
       padding: 22px;
-      border-top: 4px solid var(--blue);
+      border-top: 4px solid var(--gold);
       box-shadow: 0 28px 80px rgba(0,0,0,0.35);
       max-height: 92vh;
       overflow-y: auto;
@@ -308,16 +380,16 @@
       padding: 7px 11px; border-radius: 7px; font-size: 11.5px; font-weight: 600; cursor: pointer;
     }
     .tab-btn.active { background: var(--navy); border-color: var(--navy); color: #fff; }
-    .gmail-row {
+    .list-row {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
       padding: 8px 10px; border-radius: 8px; background: #f8fafc;
-      border: 1px solid var(--border); margin-bottom: 7px; font-size: 12.5px;
+      border: 1px solid var(--border); margin-bottom: 7px; font-size: 12px;
     }
 
     .toast {
       position: fixed; bottom: 20px; right: 20px; z-index: 120;
       background: var(--navy); color: #fff; padding: 11px 16px; border-radius: 8px;
-      font-size: 12.5px; font-weight: 600; border-left: 4px solid #34d399;
+      font-size: 12.5px; font-weight: 600; border-left: 4px solid var(--gold);
       box-shadow: 0 10px 28px rgba(0,0,0,0.25);
     }
 
@@ -325,7 +397,7 @@
     @media print {
       body { background: #fff !important; }
       .no-print, .topbar, .btn, th:last-child, td:last-child { display: none !important; }
-      .print-only { display: block !important; margin-bottom: 14px; border-bottom: 2px solid #081e4f; padding-bottom: 10px; }
+      .print-only { display: block !important; margin-bottom: 14px; border-bottom: 2px solid #061a40; padding-bottom: 10px; }
       .luxury-card { box-shadow: none !important; border: 1px solid #cbd5e1 !important; }
       .cell-inp { border: none !important; padding: 2px !important; }
     }
@@ -333,21 +405,23 @@
 </head>
 <body>
 
-  <!-- ================= 1. CONFIDENTIAL LOGIN ================= -->
+  <!-- ================= PAGE 1: CONFIDENTIAL SIGN-IN & 2FA VERIFICATION ================= -->
   <section id="authScreen">
     <div class="auth-card">
       <div class="logo-center">
         <div class="logo-slot" id="loginLogoSlot"></div>
-        <h1 class="brand-font" id="loginBrandName" style="font-size:25px; color:var(--navy); margin-top:10px;">GOLAN INTERNATIONAL</h1>
-        <div id="loginBrandSub" style="font-size:10px; font-weight:700; letter-spacing:2px; color:var(--blue); text-transform:uppercase; margin-top:3px;">Executive Aviation Ledger</div>
+        <h1 class="serif" id="loginBrandName" style="font-size:21px; color:var(--navy); margin-top:11px; letter-spacing:1.2px;">LEDGER SYSTEM</h1>
+        <div id="loginBrandSub" style="font-size:11px; font-weight:700; letter-spacing:2.4px; color:var(--royal); text-transform:uppercase; margin-top:3px;">GOLAN TRAVELS</div>
       </div>
 
       <div id="authError" class="auth-err hidden"></div>
 
-      <form id="loginForm" autocomplete="off">
+      <!-- STEP 1: CREDENTIALS -->
+      <form id="loginStep1" autocomplete="off">
+        <div style="text-align:center;"><span class="step-badge">Step 1 of 2 • Authorized Sign In</span></div>
         <div style="margin-bottom:14px;">
-          <label class="label">Authorized Gmail</label>
-          <input type="email" id="loginEmail" class="input" placeholder="Enter your authorized Gmail" required />
+          <label class="label">Authorized Gmail Address</label>
+          <input type="email" id="loginEmail" class="input" placeholder="Enter authorized Gmail" required />
         </div>
         <div style="margin-bottom:18px;">
           <label class="label">Security Password</label>
@@ -356,57 +430,113 @@
             <button type="button" class="pass-toggle" onclick="togglePass('loginPassword', this)">SHOW</button>
           </div>
         </div>
-        <button type="submit" class="btn btn-navy" style="width:100%; padding:12px; letter-spacing:1px; text-transform:uppercase;">
-          Sign In To Ledger
+        <button type="submit" class="btn btn-royal" style="width:100%; padding:12px; letter-spacing:0.9px; text-transform:uppercase;">
+          Continue to 2FA Verification →
+        </button>
+      </form>
+
+      <!-- STEP 2: 2FA VERIFICATION -->
+      <form id="loginStep2" class="hidden" autocomplete="off">
+        <div style="text-align:center;">
+          <span class="step-badge">Step 2 of 2 • 2FA Security Verification</span>
+          <p style="font-size:12px; color:var(--muted); margin-bottom:16px;">
+            Verifying identity for <strong id="maskedEmailDisplay" style="color:var(--navy);"></strong>. Please enter your 6-digit 2FA Security Code.
+          </p>
+        </div>
+        <div style="margin-bottom:18px;">
+          <label class="label" style="text-align:center;">6-Digit 2FA Verification Code</label>
+          <input type="password" id="otpInput" maxlength="6" inputmode="numeric" class="input otp-input" placeholder="••••••" required />
+        </div>
+        <button type="submit" class="btn btn-gold" style="width:100%; padding:12px; letter-spacing:0.9px; text-transform:uppercase;">
+          Verify 2FA &amp; Open Folders
+        </button>
+        <button type="button" class="btn btn-outline" style="width:100%; margin-top:8px;" onclick="backToStep1()">
+          ← Back to Sign In
         </button>
       </form>
     </div>
   </section>
 
-  <!-- ================= 2. MAIN EXECUTIVE LEDGER ================= -->
+  <!-- ================= MAIN AUTHENTICATED APP ================= -->
   <section id="appScreen" class="hidden">
     <header class="topbar no-print">
       <div class="topbar-inner">
-        <div class="brand-row">
+        <div class="brand-row" style="cursor:pointer;" onclick="goToFolders()">
           <div class="logo-slot" id="topLogoSlot"></div>
           <div>
-            <div class="brand-font brand-title" id="topBrandName">GOLAN INTERNATIONAL</div>
-            <div class="brand-sub" id="topBrandSub">Private Aviation &amp; Treasury Ledger</div>
+            <div class="serif brand-title" id="topBrandName">LEDGER SYSTEM</div>
+            <div class="brand-sub" id="topBrandSub">GOLAN TRAVELS</div>
           </div>
         </div>
 
         <div class="top-actions">
-          <div class="status-chip" title="Database Sync Status" onclick="openSettingsModal('tabCloud')" style="cursor:pointer;">
+          <div class="status-chip" onclick="toggleSafeLock()" style="cursor:pointer;" title="Click to toggle Delete Protection">
+            <span id="safeDot" class="dot-live"></span>
+            <span id="safeLabel">Delete Protection: ON</span>
+          </div>
+          <div class="status-chip" onclick="openSettingsModal('tabCloud')" style="cursor:pointer;" title="Cloud Database Sync">
             <span id="cloudDot" class="dot-local"></span>
-            <span id="cloudLabel">Local Storage</span>
+            <span id="cloudLabel">Local Saved</span>
           </div>
           <div class="status-chip">
-            <span class="dot-live"></span>
             <span id="activeUserEmail"></span>
           </div>
           <button class="btn btn-outline" onclick="openSettingsModal()">⚙ Settings</button>
-          <button class="btn btn-outline" onclick="exportCSV()">⬇ Excel</button>
-          <button class="btn btn-outline" onclick="window.print()">🖨 Print</button>
           <button class="btn btn-danger" onclick="logout()">🔒 Lock</button>
         </div>
       </div>
     </header>
 
-    <div class="container">
+    <!-- ========== PAGE 2: FOLDERS DIRECTORY ========== -->
+    <div id="foldersView" class="container">
+      <div class="dir-head">
+        <div>
+          <h2 class="serif" style="font-size:21px; color:var(--navy);">Client &amp; Executive Ledger Folders</h2>
+          <p style="font-size:12.5px; color:var(--muted); margin-top:3px;">
+            Create, organize, and manage dedicated ledger folders by Customer Name or Company Division. All records are auto-saved permanently.
+          </p>
+        </div>
+        <div class="tools">
+          <input type="text" id="searchFolders" class="input" style="width:220px;" placeholder="Search folders..." oninput="renderFolders()" />
+          <button class="btn btn-royal" onclick="openFolderModal()">+ Create New Folder</button>
+        </div>
+      </div>
+
+      <div id="foldersGrid" class="folders-grid"></div>
+    </div>
+
+    <!-- ========== PAGE 3: LEDGER INSIDE SELECTED FOLDER ========== -->
+    <div id="ledgerView" class="container hidden">
       <!-- Print Header -->
       <div class="print-only">
         <div style="display:flex; justify-content:space-between; align-items:center;">
           <div style="display:flex; align-items:center; gap:12px;">
             <div class="logo-slot" id="printLogoSlot"></div>
             <div>
-              <h1 class="brand-font" id="printBrandName" style="font-size:22px; color:#081e4f;">GOLAN INTERNATIONAL</h1>
-              <div id="printBrandSub" style="font-size:11px; color:#1d4ed8;">Executive Flight &amp; Bank Receipt Ledger</div>
+              <h1 class="serif" id="printBrandName" style="font-size:20px; color:#061a40;">LEDGER SYSTEM</h1>
+              <div id="printBrandSub" style="font-size:11px; color:#1a4fd6; font-weight:700;">GOLAN TRAVELS</div>
+              <div style="font-size:12px; margin-top:2px;">Folder: <strong id="printFolderName"></strong></div>
             </div>
           </div>
           <div style="text-align:right; font-size:11.5px;">
             <div><strong>Authorized:</strong> <span id="printUser"></span></div>
-            <div><strong>Date:</strong> <span id="printDate"></span></div>
+            <div><strong>Statement Date:</strong> <span id="printDate"></span></div>
           </div>
+        </div>
+      </div>
+
+      <!-- Folder Header Banner -->
+      <div class="folder-banner no-print">
+        <div style="display:flex; align-items:center; gap:12px;">
+          <button class="btn btn-outline" onclick="goToFolders()">← All Folders</button>
+          <div>
+            <div style="font-size:17px; font-weight:800; color:var(--navy);" id="curFolderTitle">Folder Name</div>
+            <div style="font-size:12px; color:var(--muted);" id="curFolderDesc">Folder Description</div>
+          </div>
+        </div>
+        <div class="tools">
+          <button class="btn btn-outline" onclick="exportCSV()">⬇ Export Excel (CSV)</button>
+          <button class="btn btn-royal" onclick="window.print()">🖨 Print / PDF Statement</button>
         </div>
       </div>
 
@@ -415,7 +545,7 @@
         <div class="kpi-box">
           <div class="kpi-lbl">Total Amount</div>
           <div class="kpi-val" id="kpiTotal">0</div>
-          <div class="kpi-sub" id="kpiEntries">0 Flight Rows</div>
+          <div class="kpi-sub" id="kpiEntries">0 Flight Entries</div>
         </div>
         <div class="kpi-box" style="border-top-color:var(--green);">
           <div class="kpi-lbl">Receive Amount</div>
@@ -425,25 +555,25 @@
         <div class="kpi-box" style="border-top-color:var(--amber);">
           <div class="kpi-lbl">Remaining Balance</div>
           <div class="kpi-val" style="color:var(--amber);" id="kpiRemaining">0</div>
-          <div class="kpi-sub">Pending Balance</div>
+          <div class="kpi-sub">Outstanding Balance</div>
         </div>
-        <div class="kpi-box" style="border-top-color:var(--navy);">
+        <div class="kpi-box" style="border-top-color:var(--gold);">
           <div class="kpi-lbl">Account Receive (Bank)</div>
           <div class="kpi-val" id="kpiBankTotal">0</div>
-          <div class="kpi-sub" id="kpiBankCount">0 Bank Entries</div>
+          <div class="kpi-sub" id="kpiBankCount">0 Deposit Logs</div>
         </div>
       </div>
 
-      <!-- SECTION 1: FLIGHT LEDGER (ZERO HORIZONTAL SCROLLBAR ON DESKTOP) -->
+      <!-- SECTION 01: FLIGHT & PASSENGER LEDGER (WITH DESCRIPTION, ZERO HORIZONTAL SCROLL) -->
       <div class="luxury-card">
         <div class="card-bar">
           <div>
             <div class="card-title">01. Flight &amp; Passenger Ledger</div>
-            <div class="card-sub">Direct Auto-Calculate Register — Type directly in any cell</div>
+            <div class="card-sub">Direct auto-calculate register — edits save automatically</div>
           </div>
           <div class="tools no-print">
-            <input type="text" id="searchFlight" class="input" style="width:200px;" placeholder="Search Name, PNR, Flight..." oninput="renderFlights()" />
-            <button class="btn btn-blue" onclick="addFlightRow()">+ Add New Row</button>
+            <input type="text" id="searchFlight" class="input" style="width:200px;" placeholder="Search Name, PNR, Description..." oninput="renderFlights()" />
+            <button class="btn btn-royal" onclick="addFlightRow()">+ Add New Row</button>
           </div>
         </div>
 
@@ -451,16 +581,16 @@
           <table>
             <thead>
               <tr>
-                <th style="width:5%;">SR</th>
-                <th style="width:16%;">Name</th>
-                <th style="width:10%;">PNR</th>
-                <th style="width:14%;">Flight Name</th>
-                <th style="width:12%;">Date</th>
-                <th style="width:10%; text-align:right;">Total</th>
-                <th style="width:10%; text-align:right;">Receive</th>
-                <th style="width:10%; text-align:right;">Remaining</th>
-                <th style="width:6%;">Status</th>
-                <th class="no-print" style="width:7%;">Action</th>
+                <th style="width:4%;">SR</th>
+                <th style="width:13%;">Name</th>
+                <th style="width:8%;">PNR</th>
+                <th style="width:11%;">Flight Name</th>
+                <th style="width:10.5%;">Date</th>
+                <th style="width:16.5%;">Description</th>
+                <th style="width:9%; text-align:right;">Total</th>
+                <th style="width:9%; text-align:right;">Receive</th>
+                <th style="width:9%; text-align:right;">Remaining</th>
+                <th class="no-print" style="width:10%;">Action</th>
               </tr>
             </thead>
             <tbody id="flightTableBody"></tbody>
@@ -468,16 +598,16 @@
         </div>
       </div>
 
-      <!-- SECTION 2: ACCOUNT RECEIVE / FROM BANK ACCOUNT / TIME -->
+      <!-- SECTION 02: ACCOUNT RECEIVE / FROM BANK ACCOUNT / TIME / DESCRIPTION -->
       <div class="luxury-card">
         <div class="card-bar">
           <div>
             <div class="card-title">02. Account Receive &amp; Bank Log</div>
-            <div class="card-sub">Account Receive • From (Bank Account) • Time • Linked PNR</div>
+            <div class="card-sub">Account Receive • From (Bank Account) • Time • Description</div>
           </div>
           <div class="tools no-print">
-            <input type="text" id="searchBank" class="input" style="width:200px;" placeholder="Search Bank, PNR, Time..." oninput="renderBanks()" />
-            <button class="btn btn-navy" onclick="addBankRow()">+ Add Bank Row</button>
+            <input type="text" id="searchBank" class="input" style="width:200px;" placeholder="Search Bank, Time, Description..." oninput="renderBanks()" />
+            <button class="btn btn-gold" onclick="addBankRow()">+ Add Bank Row</button>
           </div>
         </div>
 
@@ -486,10 +616,10 @@
             <thead>
               <tr>
                 <th style="width:5%;">#</th>
-                <th style="width:18%; text-align:right;">Account Receive</th>
-                <th style="width:32%;">From (Bank Account)</th>
-                <th style="width:20%;">Time</th>
-                <th style="width:18%;">Linked PNR / Name</th>
+                <th style="width:16%; text-align:right;">Account Receive</th>
+                <th style="width:26%;">From (Bank Account)</th>
+                <th style="width:18%;">Time</th>
+                <th style="width:28%;">Description / Linked PNR</th>
                 <th class="no-print" style="width:7%;">Action</th>
               </tr>
             </thead>
@@ -500,41 +630,67 @@
     </div>
   </section>
 
-  <!-- ================= MODAL: RECEIVE PAYMENT ================= -->
-  <div id="payModal" class="modal-bg hidden">
-    <div class="modal" style="max-width:420px;">
+  <!-- ================= MODAL: CREATE / EDIT FOLDER ================= -->
+  <div id="folderModal" class="modal-bg hidden">
+    <div class="modal" style="max-width:460px;">
       <div class="modal-head">
-        <h3 class="brand-font" style="font-size:18px; color:var(--navy);">Receive Payment &amp; Sync</h3>
-        <button class="btn btn-outline btn-xs" onclick="closeModal('payModal')">✕</button>
+        <h3 class="serif" id="folderModalTitle" style="font-size:18px; color:var(--navy);">Create New Folder</h3>
+        <button class="btn btn-outline btn-xs" onclick="closeModal('folderModal')">✕</button>
       </div>
-      <form id="payForm">
-        <input type="hidden" id="pFlightId" />
-        <div id="paySummary" style="font-size:12px; background:var(--blue-soft); border:1px solid var(--blue-border); padding:10px; border-radius:8px; margin-bottom:12px;"></div>
-        <div style="margin-bottom:12px;"><label class="label">Account Receive (Amount)</label><input type="number" step="0.01" id="pAmount" class="input" required /></div>
-        <div style="margin-bottom:12px;"><label class="label">From (Bank Account)</label><input type="text" id="pBank" class="input" placeholder="e.g. Meezan Bank / HBL / Cash" required /></div>
-        <div style="margin-bottom:16px;"><label class="label">Time</label><input type="text" id="pTime" class="input" required /></div>
+      <form id="folderForm">
+        <input type="hidden" id="editFolderId" />
+        <div style="margin-bottom:12px;">
+          <label class="label">Folder Name (Customer or Company Name)</label>
+          <input type="text" id="folderNameInput" class="input" placeholder="e.g. Golan International / Mr. Ahmed" required />
+        </div>
+        <div style="margin-bottom:16px;">
+          <label class="label">Folder Description</label>
+          <textarea id="folderDescInput" class="input" rows="3" placeholder="Brief description of client or account ledger..."></textarea>
+        </div>
         <div style="display:flex; justify-content:flex-end; gap:8px;">
-          <button type="button" class="btn btn-outline" onclick="closeModal('payModal')">Cancel</button>
-          <button type="submit" class="btn btn-blue">Confirm &amp; Sync</button>
+          <button type="button" class="btn btn-outline" onclick="closeModal('folderModal')">Cancel</button>
+          <button type="submit" class="btn btn-royal">Save Folder</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- ================= MODAL: MASTER SETTINGS + CLOUD BACKEND ================= -->
+  <!-- ================= MODAL: RECEIVE PAYMENT ================= -->
+  <div id="payModal" class="modal-bg hidden">
+    <div class="modal" style="max-width:430px;">
+      <div class="modal-head">
+        <h3 class="serif" style="font-size:18px; color:var(--navy);">Receive Payment &amp; Sync</h3>
+        <button class="btn btn-outline btn-xs" onclick="closeModal('payModal')">✕</button>
+      </div>
+      <form id="payForm">
+        <input type="hidden" id="pFlightId" />
+        <div id="paySummary" style="font-size:12px; background:var(--ice); border:1px solid var(--ice-border); padding:10px; border-radius:8px; margin-bottom:12px;"></div>
+        <div style="margin-bottom:12px;"><label class="label">Account Receive (Amount)</label><input type="number" step="0.01" id="pAmount" class="input" required /></div>
+        <div style="margin-bottom:12px;"><label class="label">From (Bank Account)</label><input type="text" id="pBank" class="input" placeholder="e.g. Meezan Bank / HBL / Cash" required /></div>
+        <div style="margin-bottom:12px;"><label class="label">Time</label><input type="text" id="pTime" class="input" required /></div>
+        <div style="margin-bottom:16px;"><label class="label">Description</label><input type="text" id="pDesc" class="input" placeholder="Payment notes or receipt reference" /></div>
+        <div style="display:flex; justify-content:flex-end; gap:8px;">
+          <button type="button" class="btn btn-outline" onclick="closeModal('payModal')">Cancel</button>
+          <button type="submit" class="btn btn-royal">Confirm &amp; Sync</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: MASTER SETTINGS ================= -->
   <div id="settingsModal" class="modal-bg hidden">
     <div class="modal">
       <div class="modal-head">
-        <h3 class="brand-font" style="font-size:20px; color:var(--navy);">⚙ Executive System Settings</h3>
+        <h3 class="serif" style="font-size:19px; color:var(--navy);">⚙ Executive System Settings</h3>
         <button class="btn btn-outline btn-xs" onclick="closeModal('settingsModal')">✕</button>
       </div>
 
       <div class="tabs">
         <button class="tab-btn active" data-tab="tabBrand" onclick="switchTab('tabBrand', this)">Logo &amp; Brand</button>
-        <button class="tab-btn" data-tab="tabCloud" onclick="switchTab('tabCloud', this)">☁ Cloud Backend</button>
         <button class="tab-btn" data-tab="tabGmails" onclick="switchTab('tabGmails', this)">Authorized Gmails</button>
-        <button class="tab-btn" data-tab="tabSecurity" onclick="switchTab('tabSecurity', this)">Password</button>
-        <button class="tab-btn" data-tab="tabBackup" onclick="switchTab('tabBackup', this)">Backup</button>
+        <button class="tab-btn" data-tab="tabSecurity" onclick="switchTab('tabSecurity', this)">Password &amp; 2FA</button>
+        <button class="tab-btn" data-tab="tabCloud" onclick="switchTab('tabCloud', this)">☁ Cloud Backend</button>
+        <button class="tab-btn" data-tab="tabBackup" onclick="switchTab('tabBackup', this)">Backup &amp; Recovery</button>
       </div>
 
       <!-- TAB 1: LOGO & BRAND -->
@@ -542,27 +698,57 @@
         <div style="display:flex; align-items:center; gap:14px; margin-bottom:14px; padding:12px; border-radius:10px; background:#f8fafc; border:1px solid var(--border);">
           <div class="logo-slot" id="settingsLogoPreview"></div>
           <div style="flex:1;">
-            <label class="label">Upload Custom GOLAN Logo</label>
+            <label class="label">Upload Custom Golan Travels Logo</label>
             <input type="file" accept="image/*" class="input" style="padding:6px;" onchange="handleLogoUpload(event)" />
             <button type="button" class="btn btn-outline btn-xs" style="margin-top:7px;" onclick="resetDefaultLogo()">Reset Default Royal Crest</button>
           </div>
         </div>
         <form id="brandForm">
           <div class="grid-2">
-            <div><label class="label">Company Title</label><input type="text" id="setBrandName" class="input" required /></div>
+            <div><label class="label">Main Header Title</label><input type="text" id="setBrandName" class="input" required /></div>
             <div><label class="label">Currency Prefix</label><input type="text" id="setCurrency" class="input" placeholder="e.g. PKR, USD, SAR" /></div>
-            <div style="grid-column:1 / -1;"><label class="label">Subtitle</label><input type="text" id="setBrandSub" class="input" required /></div>
+            <div style="grid-column:1 / -1;"><label class="label">Brand Subtitle</label><input type="text" id="setBrandSub" class="input" required /></div>
           </div>
           <div style="margin-top:14px; text-align:right;">
-            <button type="submit" class="btn btn-blue">Save Brand Settings</button>
+            <button type="submit" class="btn btn-royal">Save Brand Settings</button>
           </div>
         </form>
       </div>
 
-      <!-- TAB 2: CLOUD BACKEND (LIVE SHARED DATABASE) -->
+      <!-- TAB 2: AUTHORIZED GMAILS -->
+      <div id="tabGmails" class="tab-pane hidden">
+        <form id="addGmailForm" style="display:flex; gap:8px; margin-bottom:12px;">
+          <input type="email" id="newGmailInput" class="input" placeholder="Add new authorized Gmail..." required />
+          <button type="submit" class="btn btn-royal">+ Add Gmail</button>
+        </form>
+        <div id="gmailListContainer"></div>
+      </div>
+
+      <!-- TAB 3: PASSWORD & 2FA -->
+      <div id="tabSecurity" class="tab-pane hidden">
+        <div class="grid-2">
+          <form id="passwordForm" style="padding:12px; border:1px solid var(--border); border-radius:10px;">
+            <div style="font-weight:700; color:var(--navy); margin-bottom:10px;">Change Login Password</div>
+            <div style="margin-bottom:9px;"><label class="label">Current Password</label><input type="password" id="curPass" class="input" required /></div>
+            <div style="margin-bottom:9px;"><label class="label">New Password</label><input type="password" id="newPass" class="input" minlength="6" required /></div>
+            <div style="margin-bottom:12px;"><label class="label">Confirm Password</label><input type="password" id="confirmPass" class="input" minlength="6" required /></div>
+            <button type="submit" class="btn btn-royal btn-xs">Update Password</button>
+          </form>
+
+          <form id="twoFaForm" style="padding:12px; border:1px solid var(--border); border-radius:10px;">
+            <div style="font-weight:700; color:var(--navy); margin-bottom:10px;">Change 6-Digit 2FA Code</div>
+            <div style="margin-bottom:9px;"><label class="label">Current 2FA Code</label><input type="password" id="cur2fa" maxlength="6" class="input" required /></div>
+            <div style="margin-bottom:9px;"><label class="label">New 6-Digit 2FA Code</label><input type="password" id="new2fa" maxlength="6" pattern="[0-9]{6}" class="input" required /></div>
+            <div style="margin-bottom:12px;"><label class="label">Confirm 2FA Code</label><input type="password" id="confirm2fa" maxlength="6" pattern="[0-9]{6}" class="input" required /></div>
+            <button type="submit" class="btn btn-gold btn-xs">Update 2FA Code</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- TAB 4: CLOUD BACKEND -->
       <div id="tabCloud" class="tab-pane hidden">
-        <div style="padding:12px; border-radius:8px; background:var(--blue-soft); border:1px solid var(--blue-border); margin-bottom:14px; font-size:12px; line-height:1.55;">
-          <strong>Data Save Info:</strong> Default mein data is browser (<code>localStorage</code>) mein save hota hai. Agar aap chahte hain ke aap ke <strong>teeno Gmail accounts (alag-alag mobiles/PCs)</strong> par ek hi live data save &amp; sync ho, to apna free <strong>Firebase Realtime Database URL</strong> neeche paste karein:
+        <div style="padding:12px; border-radius:8px; background:var(--ice); border:1px solid var(--ice-border); margin-bottom:12px; font-size:12px; line-height:1.55;">
+          <strong>Cloud Database Sync:</strong> Connect your Firebase Realtime Database URL so all folders, ledger rows, and bank receipts sync automatically across all devices and authorized Gmail accounts.
         </div>
         <form id="cloudForm">
           <div style="margin-bottom:12px;">
@@ -570,46 +756,30 @@
             <input type="url" id="cloudDbUrl" class="input" placeholder="https://your-project-default-rtdb.firebaseio.com" />
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button type="submit" class="btn btn-blue">Connect &amp; Sync Cloud</button>
-            <button type="button" class="btn btn-outline" onclick="pullFromCloud(true)">⬇ Pull Latest From Cloud</button>
-            <button type="button" class="btn btn-danger" onclick="disconnectCloud()">Disconnect Cloud</button>
+            <button type="submit" class="btn btn-royal">Connect &amp; Sync Cloud</button>
+            <button type="button" class="btn btn-outline" onclick="pullFromCloud(true)">⬇ Pull Latest Data</button>
+            <button type="button" class="btn btn-danger" onclick="disconnectCloud()">Disconnect</button>
           </div>
         </form>
       </div>
 
-      <!-- TAB 3: AUTHORIZED GMAILS -->
-      <div id="tabGmails" class="tab-pane hidden">
-        <form id="addGmailForm" style="display:flex; gap:8px; margin-bottom:12px;">
-          <input type="email" id="newGmailInput" class="input" placeholder="Add new Gmail ID..." required />
-          <button type="submit" class="btn btn-blue">+ Add</button>
-        </form>
-        <div id="gmailListContainer"></div>
-      </div>
-
-      <!-- TAB 4: PASSWORD -->
-      <div id="tabSecurity" class="tab-pane hidden">
-        <form id="passwordForm">
-          <div style="margin-bottom:10px;"><label class="label">Current Password</label><input type="password" id="curPass" class="input" required /></div>
-          <div style="margin-bottom:10px;"><label class="label">New Password (Min 6 chars)</label><input type="password" id="newPass" class="input" minlength="6" required /></div>
-          <div style="margin-bottom:14px;"><label class="label">Confirm New Password</label><input type="password" id="confirmPass" class="input" minlength="6" required /></div>
-          <button type="submit" class="btn btn-blue">Update Password</button>
-        </form>
-      </div>
-
-      <!-- TAB 5: BACKUP -->
+      <!-- TAB 5: BACKUP & TRASH RECOVERY -->
       <div id="tabBackup" class="tab-pane hidden">
         <div style="display:grid; gap:10px;">
-          <div style="padding:12px; border-radius:8px; background:#f8fafc; border:1px solid var(--border);">
-            <div style="font-weight:700; color:var(--navy); margin-bottom:6px;">Download Full Backup (.JSON)</div>
-            <button class="btn btn-blue btn-xs" onclick="exportFullBackup()">⬇ Download Backup</button>
+          <div style="padding:12px; border-radius:8px; background:#f8fafc; border:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <div>
+              <div style="font-weight:700; color:var(--navy);">Download Full Backup (.JSON)</div>
+              <div style="font-size:11.5px; color:var(--muted);">Export all folders, ledgers, custom logo, Gmails &amp; settings.</div>
+            </div>
+            <button class="btn btn-royal btn-xs" onclick="exportFullBackup()">⬇ Download Backup</button>
           </div>
           <div style="padding:12px; border-radius:8px; background:#f8fafc; border:1px solid var(--border);">
             <div style="font-weight:700; color:var(--navy); margin-bottom:6px;">Restore From Backup (.JSON)</div>
             <input type="file" accept=".json" class="input" style="padding:6px;" onchange="importFullBackup(event)" />
           </div>
-          <div style="padding:12px; border-radius:8px; background:var(--red-bg); border:1px solid #fecaca;">
-            <div style="font-weight:700; color:var(--red); margin-bottom:6px;">Clear All Ledger Entries</div>
-            <button class="btn btn-danger btn-xs" onclick="clearLedgerData()">Clear Entries</button>
+          <div style="padding:12px; border-radius:8px; background:#f8fafc; border:1px solid var(--border);">
+            <div style="font-weight:700; color:var(--navy); margin-bottom:6px;">Deleted Items Recovery Bin (Auto-Saved)</div>
+            <div id="trashListContainer"></div>
           </div>
         </div>
       </div>
@@ -620,13 +790,14 @@
 
   <script>
     const KEYS = {
-      EMAILS: 'golan_emails_v2',
-      PASS: 'golan_pass_v2',
-      BRAND: 'golan_brand_v3',
-      CLOUD: 'golan_cloud_url_v1',
-      SESSION: 'golan_session_v2',
-      FLIGHTS: 'golan_flights_v2',
-      BANKS: 'golan_banks_v2'
+      EMAILS: 'golan_emails_v4',
+      PASS: 'golan_pass_v4',
+      TWOFA: 'golan_2fa_v4',
+      BRAND: 'golan_brand_v4',
+      CLOUD: 'golan_cloud_v4',
+      FOLDERS: 'golan_folders_v4',
+      TRASH: 'golan_trash_v4',
+      SAFELOCK: 'golan_safelock_v4'
     };
 
     const DEFAULT_EMAILS = [
@@ -635,21 +806,48 @@
       'juttumer7754@gmail.com'
     ];
     const DEFAULT_BRAND = {
-      name: 'GOLAN INTERNATIONAL',
-      sub: 'Private Aviation & Treasury Ledger',
+      name: 'LEDGER SYSTEM',
+      sub: 'GOLAN TRAVELS',
       currency: '',
       customLogo: ''
     };
+    const DEFAULT_FOLDERS = [
+      {
+        id: 'FLD-GOLAN-INT',
+        name: 'Golan International',
+        description: 'Official executive aviation, ticketing & corporate treasury ledger',
+        flights: [],
+        banks: [],
+        createdAt: Date.now()
+      },
+      {
+        id: 'FLD-CUSTOMERS',
+        name: 'Customer Accounts',
+        description: 'General client bookings, PNR statements & payment receipts',
+        flights: [],
+        banks: [],
+        createdAt: Date.now() + 1
+      }
+    ];
 
     if (!localStorage.getItem(KEYS.EMAILS)) localStorage.setItem(KEYS.EMAILS, JSON.stringify(DEFAULT_EMAILS));
     if (!localStorage.getItem(KEYS.PASS)) localStorage.setItem(KEYS.PASS, 'GOLAN@2025');
+    if (!localStorage.getItem(KEYS.TWOFA)) localStorage.setItem(KEYS.TWOFA, '322786');
     if (!localStorage.getItem(KEYS.BRAND)) localStorage.setItem(KEYS.BRAND, JSON.stringify(DEFAULT_BRAND));
+    if (!localStorage.getItem(KEYS.FOLDERS)) localStorage.setItem(KEYS.FOLDERS, JSON.stringify(DEFAULT_FOLDERS));
+    if (localStorage.getItem(KEYS.SAFELOCK) === null) localStorage.setItem(KEYS.SAFELOCK, 'true');
 
     let authorizedEmails = JSON.parse(localStorage.getItem(KEYS.EMAILS));
     let brand = Object.assign({}, DEFAULT_BRAND, JSON.parse(localStorage.getItem(KEYS.BRAND)));
     let cloudUrl = localStorage.getItem(KEYS.CLOUD) || '';
-    let flights = JSON.parse(localStorage.getItem(KEYS.FLIGHTS) || '[]');
-    let banks = JSON.parse(localStorage.getItem(KEYS.BANKS) || '[]');
+    let folders = JSON.parse(localStorage.getItem(KEYS.FOLDERS));
+    let trash = JSON.parse(localStorage.getItem(KEYS.TRASH) || '[]');
+    let safeLock = localStorage.getItem(KEYS.SAFELOCK) === 'true';
+
+    // Memory-only active session so every page reload/open strictly requires Sign-In + 2FA
+    let currentUser = null;
+    let pendingEmail = null;
+    let activeFolderId = null;
     let cloudPushTimer = null;
 
     const esc = (s) => String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
@@ -657,32 +855,32 @@
       const val = Number(n || 0).toLocaleString('en-US', { maximumFractionDigits: 2 });
       return brand.currency ? `${brand.currency} ${val}` : val;
     };
-    const nowTimeStr = () => new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) + ' • ' + new Date().toLocaleDateString();
+    const nowTimeStr = () => new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) + ' (' + new Date().toLocaleDateString() + ')';
 
-    function royalBlueLogoSvg(size, uid) {
+    function royalCrestSvg(size, uid) {
       return `<svg width="${size}" height="${size}" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
         <defs>
-          <linearGradient id="bg_${uid}" x1="0" y1="0" x2="120" y2="120" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#2563EB"/>
-            <stop offset="100%" stop-color="#06163B"/>
+          <linearGradient id="crest_${uid}" x1="0" y1="0" x2="120" y2="120" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#1E56E8"/>
+            <stop offset="100%" stop-color="#051336"/>
           </linearGradient>
         </defs>
-        <circle cx="60" cy="60" r="56" fill="url(#bg_${uid})" stroke="#D4AF37" stroke-width="3"/>
+        <circle cx="60" cy="60" r="56" fill="url(#crest_${uid})" stroke="#C9A227" stroke-width="3"/>
         <circle cx="60" cy="60" r="49" stroke="#93C5FD" stroke-width="1"/>
         <path d="M13 53L39 59L35 64L17 59L13 53Z" fill="#FFFFFF"/>
         <path d="M107 53L81 59L85 64L103 59L107 53Z" fill="#FFFFFF"/>
         <path d="M47 33L53 24L60 30L67 24L73 33H47Z" fill="#FDE047"/>
         <path d="M74 49C70.5 44.8 65.5 42.5 59.5 42.5C49.3 42.5 41.5 50.2 41.5 60.5C41.5 70.8 49.3 78.5 59.8 78.5C69.2 78.5 76.2 72.4 77.2 62.5H59.5V56.8H84V60.8C84 75.2 73.6 85 59.8 85C45.4 85 34.5 74.4 34.5 60.5C34.5 46.6 45.4 36 59.5 36C67.8 36 74.9 39.4 79.4 45.2L74 49Z" fill="#FFFFFF"/>
-        <path d="M43 92H77" stroke="#D4AF37" stroke-width="2" stroke-linecap="round"/>
+        <path d="M43 92H77" stroke="#C9A227" stroke-width="2.2" stroke-linecap="round"/>
       </svg>`;
     }
 
     function applyBrandUI() {
       const renderLogo = (size, uid) => brand.customLogo
         ? `<img src="${brand.customLogo}" width="${size}" height="${size}" alt="GOLAN" />`
-        : royalBlueLogoSvg(size, uid);
+        : royalCrestSvg(size, uid);
 
-      document.getElementById('loginLogoSlot').innerHTML = renderLogo(78, 'login');
+      document.getElementById('loginLogoSlot').innerHTML = renderLogo(80, 'login');
       document.getElementById('topLogoSlot').innerHTML = renderLogo(42, 'top');
       document.getElementById('printLogoSlot').innerHTML = renderLogo(48, 'print');
       const prev = document.getElementById('settingsLogoPreview');
@@ -691,22 +889,18 @@
       ['loginBrandName', 'topBrandName', 'printBrandName'].forEach(id => document.getElementById(id).textContent = brand.name);
       ['loginBrandSub', 'topBrandSub', 'printBrandSub'].forEach(id => document.getElementById(id).textContent = brand.sub);
 
-      const dot = document.getElementById('cloudDot');
-      const lbl = document.getElementById('cloudLabel');
-      if (cloudUrl) {
-        dot.className = 'dot-live';
-        lbl.textContent = 'Cloud Synced';
-      } else {
-        dot.className = 'dot-local';
-        lbl.textContent = 'Local Storage';
-      }
+      document.getElementById('cloudDot').className = cloudUrl ? 'dot-live' : 'dot-local';
+      document.getElementById('cloudLabel').textContent = cloudUrl ? 'Cloud Synced' : 'Local Saved';
+
+      document.getElementById('safeDot').className = safeLock ? 'dot-live' : 'dot-local';
+      document.getElementById('safeLabel').textContent = safeLock ? 'Delete Protection: ON' : 'Delete Protection: OFF';
     }
 
     function showToast(msg) {
       const t = document.getElementById('toast');
       t.textContent = msg; t.classList.remove('hidden');
       clearTimeout(window._tt);
-      window._tt = setTimeout(() => t.classList.add('hidden'), 2600);
+      window._tt = setTimeout(() => t.classList.add('hidden'), 2800);
     }
 
     function togglePass(id, btn) {
@@ -715,126 +909,304 @@
       btn.textContent = inp.type === 'password' ? 'SHOW' : 'HIDE';
     }
 
-    // ================= AUTH =================
+    // ================= AUTH & 2FA FLOW =================
     function checkAuth() {
       applyBrandUI();
-      const user = sessionStorage.getItem(KEYS.SESSION);
-      if (user && authorizedEmails.includes(user)) {
+      if (currentUser && authorizedEmails.includes(currentUser)) {
         document.getElementById('authScreen').classList.add('hidden');
         document.getElementById('appScreen').classList.remove('hidden');
-        document.getElementById('activeUserEmail').textContent = user;
-        document.getElementById('printUser').textContent = user;
+        document.getElementById('activeUserEmail').textContent = currentUser;
+        document.getElementById('printUser').textContent = currentUser;
         document.getElementById('printDate').textContent = new Date().toLocaleString();
         if (cloudUrl) pullFromCloud(false);
-        else if (flights.length === 0) addFlightRow(true);
-        else renderAll();
+        goToFolders();
       } else {
         document.getElementById('authScreen').classList.remove('hidden');
         document.getElementById('appScreen').classList.add('hidden');
       }
     }
 
-    document.getElementById('loginForm').addEventListener('submit', function(e) {
+    document.getElementById('loginStep1').addEventListener('submit', function(e) {
       e.preventDefault();
       const email = document.getElementById('loginEmail').value.replace(/\s+/g, '').toLowerCase();
       const pass = document.getElementById('loginPassword').value;
       const errBox = document.getElementById('authError');
 
       if (!authorizedEmails.includes(email) || pass !== localStorage.getItem(KEYS.PASS)) {
-        errBox.textContent = 'Invalid Gmail ID or Security Password.';
+        errBox.textContent = 'Access Denied: Invalid Authorized Gmail or Security Password.';
         errBox.classList.remove('hidden');
         return;
       }
       errBox.classList.add('hidden');
-      sessionStorage.setItem(KEYS.SESSION, email);
-      document.getElementById('loginPassword').value = '';
-      checkAuth();
-      showToast('Welcome to ' + brand.name);
+      pendingEmail = email;
+      const parts = email.split('@');
+      const masked = parts[0].slice(0, 2) + '***@' + parts[1];
+      document.getElementById('maskedEmailDisplay').textContent = masked;
+      document.getElementById('loginStep1').classList.add('hidden');
+      document.getElementById('loginStep2').classList.remove('hidden');
+      document.getElementById('otpInput').value = '';
+      document.getElementById('otpInput').focus();
     });
 
-    function logout() { sessionStorage.removeItem(KEYS.SESSION); checkAuth(); }
-
-    // ================= CLOUD BACKEND SYNC (FIREBASE RTDB REST) =================
-    function cleanCloudBase(url) {
-      return url.trim().replace(/\/+$/, '');
-    }
-
-    async function pushToCloud() {
-      if (!cloudUrl) return;
-      try {
-        await fetch(`${cleanCloudBase(cloudUrl)}/golanLedger.json`, {
-          method: 'PUT',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ flights, banks, updatedAt: Date.now() })
-        });
-      } catch (err) {
-        console.warn('Cloud sync error:', err);
+    document.getElementById('loginStep2').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const code = document.getElementById('otpInput').value.trim();
+      const errBox = document.getElementById('authError');
+      if (code !== localStorage.getItem(KEYS.TWOFA)) {
+        errBox.textContent = 'Invalid 2FA Verification Code. Please try again.';
+        errBox.classList.remove('hidden');
+        return;
       }
+      errBox.classList.add('hidden');
+      currentUser = pendingEmail;
+      pendingEmail = null;
+      document.getElementById('loginPassword').value = '';
+      document.getElementById('otpInput').value = '';
+      backToStep1();
+      checkAuth();
+      showToast('2FA Verified — Welcome to ' + brand.sub);
+    });
+
+    function backToStep1() {
+      document.getElementById('loginStep2').classList.add('hidden');
+      document.getElementById('loginStep1').classList.remove('hidden');
+      document.getElementById('authError').classList.add('hidden');
     }
 
-    async function pullFromCloud(notify = true) {
-      if (!cloudUrl) return;
-      try {
-        const res = await fetch(`${cleanCloudBase(cloudUrl)}/golanLedger.json`);
-        const data = await res.json();
-        if (data && (Array.isArray(data.flights) || Array.isArray(data.banks))) {
-          flights = data.flights || [];
-          banks = data.banks || [];
-          localStorage.setItem(KEYS.FLIGHTS, JSON.stringify(flights));
-          localStorage.setItem(KEYS.BANKS, JSON.stringify(banks));
-          renderAll();
-          if (notify) showToast('Latest data synced from Cloud!');
-        } else {
-          if (flights.length === 0) addFlightRow(true);
-          else renderAll();
-          await pushToCloud();
-        }
-      } catch (err) {
-        if (notify) alert('Could not reach Cloud Database URL. Please verify URL & Firebase Rules.');
-        renderAll();
-      }
+    function logout() {
+      currentUser = null;
+      pendingEmail = null;
+      activeFolderId = null;
+      backToStep1();
+      checkAuth();
     }
 
-    // ================= STORAGE & AUTO-SAVE =================
+    // ================= PERSISTENCE & SAFE LOCK =================
+    function toggleSafeLock() {
+      safeLock = !safeLock;
+      localStorage.setItem(KEYS.SAFELOCK, String(safeLock));
+      applyBrandUI();
+      showToast(safeLock ? 'Delete Protection Enabled (Data Locked Safe)' : 'Delete Protection Disabled');
+    }
+
     function saveStorageOnly() {
-      localStorage.setItem(KEYS.FLIGHTS, JSON.stringify(flights));
-      localStorage.setItem(KEYS.BANKS, JSON.stringify(banks));
+      localStorage.setItem(KEYS.FOLDERS, JSON.stringify(folders));
+      localStorage.setItem(KEYS.TRASH, JSON.stringify(trash));
       if (cloudUrl) {
         clearTimeout(cloudPushTimer);
         cloudPushTimer = setTimeout(pushToCloud, 700);
       }
     }
 
-    function saveData() { saveStorageOnly(); renderAll(); }
-    function renderAll() { renderKPIs(); renderFlights(); renderBanks(); }
+    function saveFolders() {
+      saveStorageOnly();
+      if (activeFolderId) renderActiveLedger();
+      else renderFolders();
+    }
+
+    // ================= CLOUD BACKEND =================
+    const cleanCloudBase = (url) => url.trim().replace(/\/+$/, '');
+
+    async function pushToCloud() {
+      if (!cloudUrl) return;
+      try {
+        await fetch(`${cleanCloudBase(cloudUrl)}/golanFolders.json`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ folders, trash, updatedAt: Date.now() })
+        });
+      } catch (err) { console.warn('Cloud push failed:', err); }
+    }
+
+    async function pullFromCloud(notify = true) {
+      if (!cloudUrl) return;
+      try {
+        const res = await fetch(`${cleanCloudBase(cloudUrl)}/golanFolders.json`);
+        const data = await res.json();
+        if (data && Array.isArray(data.folders)) {
+          folders = data.folders;
+          if (Array.isArray(data.trash)) trash = data.trash;
+          localStorage.setItem(KEYS.FOLDERS, JSON.stringify(folders));
+          localStorage.setItem(KEYS.TRASH, JSON.stringify(trash));
+          if (activeFolderId) renderActiveLedger();
+          else renderFolders();
+          if (notify) showToast('Synced latest folders from Cloud!');
+        } else {
+          await pushToCloud();
+        }
+      } catch (err) {
+        if (notify) alert('Could not connect to Cloud Database URL.');
+      }
+    }
+
+    // ================= PAGE 2: FOLDERS DIRECTORY =================
+    function goToFolders() {
+      activeFolderId = null;
+      document.getElementById('ledgerView').classList.add('hidden');
+      document.getElementById('foldersView').classList.remove('hidden');
+      renderFolders();
+    }
+
+    function renderFolders() {
+      const q = document.getElementById('searchFolders').value.trim().toLowerCase();
+      const grid = document.getElementById('foldersGrid');
+      const filtered = folders.filter(f => !q || f.name.toLowerCase().includes(q) || (f.description || '').toLowerCase().includes(q));
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:42px; background:#fff; border-radius:14px; border:1px solid var(--border); color:var(--muted);">No folders found. Click <strong>+ Create New Folder</strong> to create one.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(fld => {
+        const fl = fld.flights || [];
+        const total = fl.reduce((s, r) => s + Number(r.total || 0), 0);
+        const recv = fl.reduce((s, r) => s + Number(r.receive || 0), 0);
+        const rem = total - recv;
+
+        return `
+          <div class="folder-card">
+            <div>
+              <div class="folder-top">
+                <div style="display:flex; gap:12px; align-items:flex-start;">
+                  <div class="folder-icon">📁</div>
+                  <div>
+                    <div class="folder-name">${esc(fld.name)}</div>
+                    <div class="folder-desc">${esc(fld.description || 'No description added')}</div>
+                  </div>
+                </div>
+              </div>
+              <div class="folder-stats">
+                <div><div class="f-stat-lbl">Entries</div><div class="f-stat-val">${fl.length}</div></div>
+                <div><div class="f-stat-lbl">Total</div><div class="f-stat-val">${fmtNum(total)}</div></div>
+                <div><div class="f-stat-lbl">Remaining</div><div class="f-stat-val" style="color:${rem > 0 ? 'var(--amber)' : 'var(--green)'};">${fmtNum(rem)}</div></div>
+              </div>
+            </div>
+            <div class="folder-foot">
+              <button class="btn btn-royal" style="flex:1;" onclick="openFolder('${fld.id}')">Open Ledger →</button>
+              <button class="btn btn-outline btn-xs" onclick="openFolderModal('${fld.id}')">Edit</button>
+              <button class="btn btn-danger btn-xs" onclick="deleteFolder('${fld.id}')">Delete</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openFolderModal(id = null) {
+      document.getElementById('folderForm').reset();
+      document.getElementById('editFolderId').value = id || '';
+      if (id) {
+        const fld = folders.find(f => f.id === id);
+        if (!fld) return;
+        document.getElementById('folderModalTitle').textContent = 'Edit Folder';
+        document.getElementById('folderNameInput').value = fld.name;
+        document.getElementById('folderDescInput').value = fld.description || '';
+      } else {
+        document.getElementById('folderModalTitle').textContent = 'Create New Folder';
+      }
+      document.getElementById('folderModal').classList.remove('hidden');
+    }
+
+    document.getElementById('folderForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const id = document.getElementById('editFolderId').value;
+      const name = document.getElementById('folderNameInput').value.trim();
+      const description = document.getElementById('folderDescInput').value.trim();
+
+      if (id) {
+        const fld = folders.find(f => f.id === id);
+        if (fld) { fld.name = name; fld.description = description; }
+        showToast('Folder updated!');
+      } else {
+        folders.unshift({
+          id: 'FLD-' + Date.now(),
+          name,
+          description,
+          flights: [{
+            id: 'FL-' + Date.now(), sr: '01', name: '', pnr: '', flight: '',
+            date: new Date().toISOString().slice(0, 10), description: '', total: '', receive: ''
+          }],
+          banks: [],
+          createdAt: Date.now()
+        });
+        showToast('New folder created & saved!');
+      }
+      saveFolders();
+      closeModal('folderModal');
+    });
+
+    function deleteFolder(id) {
+      if (safeLock) {
+        return alert('Delete Protection is currently ON. Click "Delete Protection: ON" in the top bar if you want to allow deletion.');
+      }
+      const fld = folders.find(f => f.id === id);
+      if (!fld) return;
+      if (!confirm(`Move folder "${fld.name}" to the Recovery Bin?`)) return;
+      trash.unshift({ type: 'FOLDER', deletedAt: nowTimeStr(), item: fld });
+      folders = folders.filter(f => f.id !== id);
+      saveFolders();
+      showToast('Folder moved to Recovery Bin (restorable in Settings).');
+    }
+
+    // ================= PAGE 3: LEDGER INSIDE FOLDER =================
+    function getActiveFolder() {
+      return folders.find(f => f.id === activeFolderId);
+    }
+
+    function openFolder(id) {
+      const fld = folders.find(f => f.id === id);
+      if (!fld) return;
+      activeFolderId = id;
+      if (!fld.flights) fld.flights = [];
+      if (!fld.banks) fld.banks = [];
+      if (fld.flights.length === 0) {
+        fld.flights.push({
+          id: 'FL-' + Date.now(), sr: '01', name: '', pnr: '', flight: '',
+          date: new Date().toISOString().slice(0, 10), description: '', total: '', receive: ''
+        });
+        saveStorageOnly();
+      }
+      document.getElementById('foldersView').classList.add('hidden');
+      document.getElementById('ledgerView').classList.remove('hidden');
+      document.getElementById('curFolderTitle').textContent = fld.name;
+      document.getElementById('curFolderDesc').textContent = fld.description || 'Executive Ledger Register';
+      document.getElementById('printFolderName').textContent = fld.name;
+      renderActiveLedger();
+    }
+
+    function renderActiveLedger() { renderKPIs(); renderFlights(); renderBanks(); }
 
     function renderKPIs() {
-      const total = flights.reduce((s, f) => s + Number(f.total || 0), 0);
-      const recv = flights.reduce((s, f) => s + Number(f.receive || 0), 0);
-      const bankSum = banks.reduce((s, b) => s + Number(b.amount || 0), 0);
+      const fld = getActiveFolder();
+      if (!fld) return;
+      const total = fld.flights.reduce((s, f) => s + Number(f.total || 0), 0);
+      const recv = fld.flights.reduce((s, f) => s + Number(f.receive || 0), 0);
+      const bankSum = fld.banks.reduce((s, b) => s + Number(b.amount || 0), 0);
       document.getElementById('kpiTotal').textContent = fmtNum(total);
       document.getElementById('kpiReceived').textContent = fmtNum(recv);
       document.getElementById('kpiRemaining').textContent = fmtNum(total - recv);
       document.getElementById('kpiBankTotal').textContent = fmtNum(bankSum);
-      document.getElementById('kpiEntries').textContent = `${flights.length} Flight Row${flights.length === 1 ? '' : 's'}`;
-      document.getElementById('kpiBankCount').textContent = `${banks.length} Bank Entr${banks.length === 1 ? 'y' : 'ies'}`;
+      document.getElementById('kpiEntries').textContent = `${fld.flights.length} Flight Entr${fld.flights.length === 1 ? 'y' : 'ies'}`;
+      document.getElementById('kpiBankCount').textContent = `${fld.banks.length} Deposit Log${fld.banks.length === 1 ? '' : 's'}`;
     }
 
-    // ================= SECTION 1: FLIGHT LEDGER =================
-    function addFlightRow(silent = false) {
-      flights.push({
+    function addFlightRow() {
+      const fld = getActiveFolder();
+      if (!fld) return;
+      fld.flights.push({
         id: 'FL-' + Date.now() + Math.floor(Math.random() * 100),
-        sr: String(flights.length + 1).padStart(2, '0'),
+        sr: String(fld.flights.length + 1).padStart(2, '0'),
         name: '', pnr: '', flight: '',
         date: new Date().toISOString().slice(0, 10),
-        total: '', receive: ''
+        description: '', total: '', receive: ''
       });
-      saveData();
-      if (!silent) showToast('New flight row added!');
+      saveFolders();
+      showToast('New flight row added!');
     }
 
     function updateFlightCell(id, field, val) {
-      const f = flights.find(x => x.id === id);
+      const fld = getActiveFolder();
+      if (!fld) return;
+      const f = fld.flights.find(x => x.id === id);
       if (!f) return;
       f[field] = field === 'pnr' ? val.toUpperCase() : val;
       saveStorageOnly();
@@ -842,70 +1214,70 @@
       if (field === 'total' || field === 'receive') {
         const rem = Number(f.total || 0) - Number(f.receive || 0);
         const remEl = document.getElementById('rem_' + id);
-        const stEl = document.getElementById('st_' + id);
         if (remEl) {
           remEl.textContent = fmtNum(rem);
           remEl.style.color = rem > 0 ? 'var(--amber)' : 'var(--green)';
-        }
-        if (stEl) {
-          if (Number(f.total || 0) === 0 && Number(f.receive || 0) === 0) stEl.innerHTML = '<span class="pill p-unpaid">New</span>';
-          else if (rem <= 0) stEl.innerHTML = '<span class="pill p-paid">Paid</span>';
-          else if (Number(f.receive || 0) > 0) stEl.innerHTML = '<span class="pill p-part">Part</span>';
-          else stEl.innerHTML = '<span class="pill p-unpaid">Due</span>';
         }
         renderKPIs();
       }
     }
 
     function deleteFlight(id) {
-      if (!confirm('Delete this flight row?')) return;
-      flights = flights.filter(f => f.id !== id);
-      saveData(); showToast('Row deleted.');
+      if (safeLock) return alert('Delete Protection is ON. Turn it off in the top bar to delete rows.');
+      const fld = getActiveFolder();
+      if (!fld) return;
+      const row = fld.flights.find(f => f.id === id);
+      if (!row || !confirm('Move this flight row to Recovery Bin?')) return;
+      trash.unshift({ type: 'FLIGHT', folderId: fld.id, folderName: fld.name, deletedAt: nowTimeStr(), item: row });
+      fld.flights = fld.flights.filter(f => f.id !== id);
+      saveFolders();
+      showToast('Row moved to Recovery Bin.');
     }
 
     function renderFlights() {
+      const fld = getActiveFolder();
+      if (!fld) return;
       const q = document.getElementById('searchFlight').value.trim().toLowerCase();
       const tbody = document.getElementById('flightTableBody');
-      const filtered = flights.filter(f => !q || [f.sr, f.name, f.pnr, f.flight, f.date].some(v => String(v || '').toLowerCase().includes(q)));
+      const filtered = fld.flights.filter(f => !q || [f.sr, f.name, f.pnr, f.flight, f.date, f.description].some(v => String(v || '').toLowerCase().includes(q)));
 
       if (!filtered.length) {
-        tbody.innerHTML = `<tr><td colspan="10" style="text-align:center; padding:22px; color:var(--muted);">No matching flight rows. Click <strong>+ Add New Row</strong>.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="10" style="text-align:center; padding:22px; color:var(--muted);">No matching records. Click <strong>+ Add New Row</strong>.</td></tr>`;
         return;
       }
 
       tbody.innerHTML = filtered.map(f => {
-        const t = Number(f.total || 0), r = Number(f.receive || 0), rem = t - r;
-        let pill = '<span class="pill p-unpaid">Due</span>';
-        if (t === 0 && r === 0) pill = '<span class="pill p-unpaid">New</span>';
-        else if (rem <= 0) pill = '<span class="pill p-paid">Paid</span>';
-        else if (r > 0) pill = '<span class="pill p-part">Part</span>';
-
+        const rem = Number(f.total || 0) - Number(f.receive || 0);
         return `<tr>
           <td><input class="cell-inp" value="${esc(f.sr)}" oninput="updateFlightCell('${f.id}','sr',this.value)" /></td>
-          <td><input class="cell-inp" placeholder="Passenger Name" value="${esc(f.name)}" oninput="updateFlightCell('${f.id}','name',this.value)" /></td>
+          <td><input class="cell-inp" placeholder="Client Name" value="${esc(f.name)}" oninput="updateFlightCell('${f.id}','name',this.value)" /></td>
           <td><input class="cell-inp cell-pnr" placeholder="PNR" value="${esc(f.pnr)}" oninput="updateFlightCell('${f.id}','pnr',this.value)" /></td>
           <td><input class="cell-inp" placeholder="Flight Name" value="${esc(f.flight)}" oninput="updateFlightCell('${f.id}','flight',this.value)" /></td>
           <td><input type="date" class="cell-inp" value="${esc(f.date)}" oninput="updateFlightCell('${f.id}','date',this.value)" /></td>
+          <td><input class="cell-inp" placeholder="Description..." value="${esc(f.description)}" oninput="updateFlightCell('${f.id}','description',this.value)" /></td>
           <td><input type="number" step="0.01" class="cell-inp cell-num" placeholder="0" value="${esc(f.total)}" oninput="updateFlightCell('${f.id}','total',this.value)" /></td>
           <td><input type="number" step="0.01" class="cell-inp cell-num" style="color:var(--green);" placeholder="0" value="${esc(f.receive)}" oninput="updateFlightCell('${f.id}','receive',this.value)" /></td>
           <td class="rem-cell" id="rem_${f.id}" style="color:${rem > 0 ? 'var(--amber)' : 'var(--green)'};">${fmtNum(rem)}</td>
-          <td id="st_${f.id}">${pill}</td>
           <td class="no-print" style="white-space:nowrap;">
-            <button class="btn btn-blue btn-xs" onclick="openPayModal('${f.id}')">Pay</button>
+            <button class="btn btn-royal btn-xs" onclick="openPayModal('${f.id}')">Pay</button>
             <button class="btn btn-danger btn-xs" onclick="deleteFlight('${f.id}')">✕</button>
           </td>
         </tr>`;
       }).join('');
     }
 
-    // ================= SECTION 2: BANK LOG =================
     function addBankRow() {
-      banks.unshift({ id: 'BK-' + Date.now(), amount: '', from: '', time: nowTimeStr(), ref: '' });
-      saveData(); showToast('New bank receipt row added!');
+      const fld = getActiveFolder();
+      if (!fld) return;
+      fld.banks.unshift({ id: 'BK-' + Date.now(), amount: '', from: '', time: nowTimeStr(), description: '' });
+      saveFolders();
+      showToast('New bank receipt row added!');
     }
 
     function updateBankCell(id, field, val) {
-      const b = banks.find(x => x.id === id);
+      const fld = getActiveFolder();
+      if (!fld) return;
+      const b = fld.banks.find(x => x.id === id);
       if (!b) return;
       b[field] = val;
       saveStorageOnly();
@@ -913,18 +1285,26 @@
     }
 
     function deleteBank(id) {
-      if (!confirm('Delete this bank receipt row?')) return;
-      banks = banks.filter(b => b.id !== id);
-      saveData(); showToast('Bank row deleted.');
+      if (safeLock) return alert('Delete Protection is ON. Turn it off in the top bar to delete rows.');
+      const fld = getActiveFolder();
+      if (!fld) return;
+      const row = fld.banks.find(b => b.id === id);
+      if (!row || !confirm('Move this bank entry to Recovery Bin?')) return;
+      trash.unshift({ type: 'BANK', folderId: fld.id, folderName: fld.name, deletedAt: nowTimeStr(), item: row });
+      fld.banks = fld.banks.filter(b => b.id !== id);
+      saveFolders();
+      showToast('Bank row moved to Recovery Bin.');
     }
 
     function renderBanks() {
+      const fld = getActiveFolder();
+      if (!fld) return;
       const q = document.getElementById('searchBank').value.trim().toLowerCase();
       const tbody = document.getElementById('bankTableBody');
-      const filtered = banks.filter(b => !q || [b.amount, b.from, b.time, b.ref].some(v => String(v || '').toLowerCase().includes(q)));
+      const filtered = fld.banks.filter(b => !q || [b.amount, b.from, b.time, b.description].some(v => String(v || '').toLowerCase().includes(q)));
 
       if (!filtered.length) {
-        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:20px; color:var(--muted);">No bank entries yet. Click <strong>Pay</strong> on any flight row or <strong>+ Add Bank Row</strong>.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:20px; color:var(--muted);">No bank receipts logged yet. Click <strong>Pay</strong> on any flight row or <strong>+ Add Bank Row</strong>.</td></tr>`;
         return;
       }
 
@@ -933,16 +1313,17 @@
         <td><input type="number" step="0.01" class="cell-inp cell-num" style="color:var(--green);" placeholder="0" value="${esc(b.amount)}" oninput="updateBankCell('${b.id}','amount',this.value)" /></td>
         <td><input class="cell-inp" placeholder="Bank Account Name" value="${esc(b.from)}" oninput="updateBankCell('${b.id}','from',this.value)" /></td>
         <td><input class="cell-inp" placeholder="Time" value="${esc(b.time)}" oninput="updateBankCell('${b.id}','time',this.value)" /></td>
-        <td><input class="cell-inp cell-pnr" placeholder="PNR / Name" value="${esc(b.ref)}" oninput="updateBankCell('${b.id}','ref',this.value)" /></td>
+        <td><input class="cell-inp" placeholder="Description / Linked PNR" value="${esc(b.description)}" oninput="updateBankCell('${b.id}','description',this.value)" /></td>
         <td class="no-print"><button class="btn btn-danger btn-xs" onclick="deleteBank('${b.id}')">✕</button></td>
       </tr>`).join('');
     }
 
-    // ================= PAY MODAL =================
+    // ================= PAY & AUTO-SYNC =================
     function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
 
     function openPayModal(flightId) {
-      const f = flights.find(x => x.id === flightId);
+      const fld = getActiveFolder();
+      const f = fld?.flights.find(x => x.id === flightId);
       if (!f) return;
       const rem = Number(f.total || 0) - Number(f.receive || 0);
       document.getElementById('pFlightId').value = f.id;
@@ -950,31 +1331,38 @@
       document.getElementById('pAmount').value = rem > 0 ? rem : '';
       document.getElementById('pBank').value = '';
       document.getElementById('pTime').value = nowTimeStr();
+      document.getElementById('pDesc').value = `${f.pnr || ''} ${f.name ? '(' + f.name + ')' : ''} ${f.description ? '- ' + f.description : ''}`.trim();
       document.getElementById('payModal').classList.remove('hidden');
     }
 
     document.getElementById('payForm').addEventListener('submit', function(e) {
       e.preventDefault();
-      const f = flights.find(x => x.id === document.getElementById('pFlightId').value);
+      const fld = getActiveFolder();
+      const f = fld?.flights.find(x => x.id === document.getElementById('pFlightId').value);
       const amt = Number(document.getElementById('pAmount').value || 0);
       if (!f || amt <= 0) return alert('Enter a valid amount.');
       f.receive = Number(f.receive || 0) + amt;
-      banks.unshift({
-        id: 'BK-' + Date.now(), amount: amt,
+      fld.banks.unshift({
+        id: 'BK-' + Date.now(),
+        amount: amt,
         from: document.getElementById('pBank').value.trim(),
         time: document.getElementById('pTime').value.trim(),
-        ref: `${f.pnr || ''} ${f.name ? '(' + f.name + ')' : ''}`.trim()
+        description: document.getElementById('pDesc').value.trim()
       });
-      saveData(); closeModal('payModal'); showToast('Payment synced to Bank Log!');
+      saveFolders();
+      closeModal('payModal');
+      showToast('Payment recorded & synced to Bank Log!');
     });
 
-    // ================= SETTINGS =================
+    // ================= SETTINGS, 2FA, TRASH RECOVERY =================
     function openSettingsModal(defaultTab = 'tabBrand') {
       document.getElementById('setBrandName').value = brand.name;
       document.getElementById('setBrandSub').value = brand.sub;
       document.getElementById('setCurrency').value = brand.currency || '';
       document.getElementById('cloudDbUrl').value = cloudUrl;
-      applyBrandUI(); renderGmailList();
+      applyBrandUI();
+      renderGmailList();
+      renderTrashList();
       const btn = document.querySelector(`.tab-btn[data-tab="${defaultTab}"]`);
       if (btn) switchTab(defaultTab, btn);
       document.getElementById('settingsModal').classList.remove('hidden');
@@ -985,25 +1373,6 @@
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
       document.getElementById(tabId).classList.remove('hidden');
       btn.classList.add('active');
-    }
-
-    document.getElementById('cloudForm').addEventListener('submit', async function(e) {
-      e.preventDefault();
-      const url = cleanCloudBase(document.getElementById('cloudDbUrl').value);
-      if (!url) return;
-      cloudUrl = url;
-      localStorage.setItem(KEYS.CLOUD, cloudUrl);
-      applyBrandUI();
-      await pushToCloud();
-      showToast('Connected & Synced to Cloud Database!');
-    });
-
-    function disconnectCloud() {
-      cloudUrl = '';
-      localStorage.removeItem(KEYS.CLOUD);
-      document.getElementById('cloudDbUrl').value = '';
-      applyBrandUI();
-      showToast('Switched to Local Storage.');
     }
 
     function handleLogoUpload(e) {
@@ -1030,12 +1399,14 @@
       brand.sub = document.getElementById('setBrandSub').value.trim();
       brand.currency = document.getElementById('setCurrency').value.trim();
       localStorage.setItem(KEYS.BRAND, JSON.stringify(brand));
-      applyBrandUI(); renderAll(); showToast('Brand settings saved!');
+      applyBrandUI();
+      if (activeFolderId) renderActiveLedger(); else renderFolders();
+      showToast('Brand settings saved!');
     });
 
     function renderGmailList() {
       document.getElementById('gmailListContainer').innerHTML = authorizedEmails.map((em, idx) => `
-        <div class="gmail-row">
+        <div class="list-row">
           <span>${esc(em)}</span>
           <div style="display:flex; gap:6px;">
             <button class="btn btn-outline btn-xs" onclick="editGmail(${idx})">Edit</button>
@@ -1048,11 +1419,11 @@
     document.getElementById('addGmailForm').addEventListener('submit', function(e) {
       e.preventDefault();
       const em = document.getElementById('newGmailInput').value.replace(/\s+/g, '').toLowerCase();
-      if (!em || authorizedEmails.includes(em)) return alert('Invalid or duplicate Gmail.');
+      if (!em || authorizedEmails.includes(em)) return alert('Invalid or duplicate Gmail address.');
       authorizedEmails.push(em);
       localStorage.setItem(KEYS.EMAILS, JSON.stringify(authorizedEmails));
       document.getElementById('newGmailInput').value = '';
-      renderGmailList(); showToast('Gmail added!');
+      renderGmailList(); showToast('Authorized Gmail added!');
     });
 
     function editGmail(idx) {
@@ -1060,19 +1431,20 @@
       if (!updated) return;
       const clean = updated.replace(/\s+/g, '').toLowerCase();
       if (!clean.includes('@')) return alert('Enter a valid email.');
-      if (authorizedEmails[idx] === sessionStorage.getItem(KEYS.SESSION)) sessionStorage.setItem(KEYS.SESSION, clean);
+      if (authorizedEmails[idx] === currentUser) currentUser = clean;
       authorizedEmails[idx] = clean;
       localStorage.setItem(KEYS.EMAILS, JSON.stringify(authorizedEmails));
-      renderGmailList(); checkAuth(); showToast('Gmail updated!');
+      renderGmailList(); document.getElementById('activeUserEmail').textContent = currentUser;
+      showToast('Gmail updated!');
     }
 
     function removeGmail(idx) {
-      if (authorizedEmails.length <= 1) return alert('At least 1 Gmail must remain!');
+      if (authorizedEmails.length <= 1) return alert('At least 1 authorized Gmail must remain!');
       if (!confirm(`Remove ${authorizedEmails[idx]}?`)) return;
       const removed = authorizedEmails.splice(idx, 1)[0];
       localStorage.setItem(KEYS.EMAILS, JSON.stringify(authorizedEmails));
       renderGmailList();
-      if (sessionStorage.getItem(KEYS.SESSION) === removed) logout();
+      if (currentUser === removed) logout();
       showToast('Gmail removed.');
     }
 
@@ -1080,18 +1452,83 @@
       e.preventDefault();
       if (document.getElementById('curPass').value !== localStorage.getItem(KEYS.PASS)) return alert('Current password is incorrect!');
       const nw = document.getElementById('newPass').value;
-      if (nw !== document.getElementById('confirmPass').value) return alert('Passwords do not match!');
+      if (nw !== document.getElementById('confirmPass').value) return alert('New passwords do not match!');
       localStorage.setItem(KEYS.PASS, nw);
       document.getElementById('passwordForm').reset();
-      showToast('Password updated!');
+      showToast('Security password updated!');
     });
 
+    document.getElementById('twoFaForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      if (document.getElementById('cur2fa').value !== localStorage.getItem(KEYS.TWOFA)) return alert('Current 2FA code is incorrect!');
+      const nw = document.getElementById('new2fa').value;
+      if (nw !== document.getElementById('confirm2fa').value) return alert('2FA codes do not match!');
+      localStorage.setItem(KEYS.TWOFA, nw);
+      document.getElementById('twoFaForm').reset();
+      showToast('2FA Verification Code updated!');
+    });
+
+    document.getElementById('cloudForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const url = cleanCloudBase(document.getElementById('cloudDbUrl').value);
+      if (!url) return;
+      cloudUrl = url;
+      localStorage.setItem(KEYS.CLOUD, cloudUrl);
+      applyBrandUI();
+      await pushToCloud();
+      showToast('Connected & Synced to Cloud!');
+    });
+
+    function disconnectCloud() {
+      cloudUrl = '';
+      localStorage.removeItem(KEYS.CLOUD);
+      document.getElementById('cloudDbUrl').value = '';
+      applyBrandUI();
+      showToast('Disconnected from Cloud.');
+    }
+
+    function renderTrashList() {
+      const box = document.getElementById('trashListContainer');
+      if (!trash.length) {
+        box.innerHTML = `<div style="font-size:12px; color:var(--muted);">Recovery Bin is empty.</div>`;
+        return;
+      }
+      box.innerHTML = trash.slice(0, 20).map((t, idx) => `
+        <div class="list-row">
+          <div>
+            <strong>${esc(t.type)}</strong>: ${esc(t.type === 'FOLDER' ? t.item.name : (t.item.name || t.item.from || t.item.pnr || 'Entry'))}
+            <div style="font-size:10.5px; color:var(--muted);">Deleted: ${esc(t.deletedAt)}</div>
+          </div>
+          <button class="btn btn-royal btn-xs" onclick="restoreTrash(${idx})">Restore</button>
+        </div>
+      `).join('');
+    }
+
+    function restoreTrash(idx) {
+      const rec = trash.splice(idx, 1)[0];
+      if (!rec) return;
+      if (rec.type === 'FOLDER') {
+        folders.unshift(rec.item);
+      } else {
+        let target = folders.find(f => f.id === rec.folderId);
+        if (!target) {
+          target = { id: rec.folderId || 'FLD-' + Date.now(), name: rec.folderName || 'Restored Folder', description: 'Restored records', flights: [], banks: [] };
+          folders.unshift(target);
+        }
+        if (rec.type === 'FLIGHT') target.flights.push(rec.item);
+        if (rec.type === 'BANK') target.banks.unshift(rec.item);
+      }
+      saveFolders();
+      renderTrashList();
+      showToast('Record restored successfully!');
+    }
+
     function exportFullBackup() {
-      const blob = new Blob([JSON.stringify({ flights, banks, brand, authorizedEmails, exportedAt: new Date().toISOString() }, null, 2)], { type: 'application/json' });
+      const blob = new Blob([JSON.stringify({ folders, trash, brand, authorizedEmails, exportedAt: new Date().toISOString() }, null, 2)], { type: 'application/json' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = `GOLAN-Backup-${new Date().toISOString().slice(0,10)}.json`;
-      a.click(); showToast('Backup downloaded!');
+      a.download = `GOLAN-TRAVELS-Backup-${new Date().toISOString().slice(0,10)}.json`;
+      a.click(); showToast('Full Backup downloaded!');
     }
 
     function importFullBackup(e) {
@@ -1101,37 +1538,35 @@
       reader.onload = function(ev) {
         try {
           const data = JSON.parse(ev.target.result);
-          if (Array.isArray(data.flights)) flights = data.flights;
-          if (Array.isArray(data.banks)) banks = data.banks;
+          if (Array.isArray(data.folders)) folders = data.folders;
+          if (Array.isArray(data.trash)) trash = data.trash;
           if (data.brand) { brand = Object.assign({}, DEFAULT_BRAND, data.brand); localStorage.setItem(KEYS.BRAND, JSON.stringify(brand)); }
           if (Array.isArray(data.authorizedEmails) && data.authorizedEmails.length) {
             authorizedEmails = data.authorizedEmails; localStorage.setItem(KEYS.EMAILS, JSON.stringify(authorizedEmails));
           }
-          saveData(); applyBrandUI(); renderGmailList(); showToast('Backup restored!');
+          saveFolders(); applyBrandUI(); renderGmailList(); renderTrashList();
+          showToast('Backup restored!');
         } catch { alert('Invalid JSON backup file.'); }
       };
       reader.readAsText(file);
     }
 
-    function clearLedgerData() {
-      if (!confirm('Delete ALL ledger entries?')) return;
-      flights = []; banks = []; addFlightRow(true); showToast('Ledger cleared.');
-    }
-
     function exportCSV() {
+      const fld = getActiveFolder();
+      if (!fld) return;
       const rows = [
-        [brand.name + ' - FLIGHT LEDGER'],
-        ['SR No', 'Name', 'PNR', 'Flight Name', 'Date', 'Total Amount', 'Receive Amount', 'Remaining'],
-        ...flights.map(f => [f.sr, f.name, f.pnr, f.flight, f.date, f.total, f.receive, Number(f.total || 0) - Number(f.receive || 0)]),
+        [`${brand.name} - ${brand.sub} (${fld.name})`],
+        ['SR No', 'Name', 'PNR', 'Flight Name', 'Date', 'Description', 'Total Amount', 'Receive Amount', 'Remaining'],
+        ...fld.flights.map(f => [f.sr, f.name, f.pnr, f.flight, f.date, f.description, f.total, f.receive, Number(f.total || 0) - Number(f.receive || 0)]),
         [],
         ['ACCOUNT RECEIVE & BANK LOG'],
-        ['#', 'Account Receive', 'From (Bank Account)', 'Time', 'Linked PNR / Name'],
-        ...banks.map((b, i) => [i + 1, b.amount, b.from, b.time, b.ref])
+        ['#', 'Account Receive', 'From (Bank Account)', 'Time', 'Description'],
+        ...fld.banks.map((b, i) => [i + 1, b.amount, b.from, b.time, b.description])
       ];
       const csv = rows.map(r => r.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
       const a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
-      a.download = `GOLAN-Ledger-${new Date().toISOString().slice(0,10)}.csv`;
+      a.download = `${fld.name.replace(/\s+/g,'-')}-Ledger-${new Date().toISOString().slice(0,10)}.csv`;
       a.click(); showToast('Excel CSV downloaded!');
     }
 
