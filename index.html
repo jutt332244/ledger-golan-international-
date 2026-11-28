@@ -7,6 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
   <style>
     :root {
       --bg: #f3f6fb;
@@ -17,7 +18,6 @@
       --ice: #eef4ff;
       --ice-border: #d5e3ff;
       --gold: #c9a227;
-      --gold-soft: #fdf8e7;
       --border: #e1e8f2;
       --text: #0b1528;
       --muted: #5c6b84;
@@ -41,7 +41,6 @@
     .serif { font-family: 'Cinzel', Georgia, serif; }
     .hidden { display: none !important; }
 
-    /* FORM CONTROLS */
     .input {
       width: 100%;
       background: var(--white);
@@ -81,25 +80,26 @@
       white-space: nowrap;
       transition: all 0.15s ease;
     }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
     .btn-royal {
       background: linear-gradient(135deg, #1e56e8 0%, #0d2b6b 100%);
       color: #fff;
       box-shadow: 0 4px 12px rgba(13, 43, 107, 0.22);
     }
-    .btn-royal:hover { filter: brightness(1.08); transform: translateY(-1px); }
+    .btn-royal:hover:not(:disabled) { filter: brightness(1.08); transform: translateY(-1px); }
     .btn-gold {
       background: linear-gradient(135deg, #dfbc4a 0%, #b88f1c 100%);
       color: #091326;
       font-weight: 700;
     }
-    .btn-gold:hover { filter: brightness(1.05); }
+    .btn-gold:hover:not(:disabled) { filter: brightness(1.05); }
     .btn-outline { background: var(--white); border-color: #cbd5e1; color: var(--navy); }
     .btn-outline:hover { background: var(--ice); border-color: var(--royal); }
     .btn-danger { background: var(--red-bg); border-color: #fecaca; color: var(--red); }
     .btn-danger:hover { background: #fee2e2; }
     .btn-xs { padding: 4px 8px; font-size: 11px; border-radius: 6px; }
 
-    /* ================= PAGE 1: LOGIN & 2FA VERIFICATION ================= */
+    /* ================= LOGIN & 2FA ================= */
     #authScreen {
       min-height: 100vh;
       display: flex;
@@ -130,6 +130,10 @@
       background: var(--red-bg); border: 1px solid #fecaca; color: var(--red);
       font-size: 12px; padding: 9px 12px; border-radius: 8px; margin-bottom: 14px;
     }
+    .auth-ok {
+      background: var(--green-bg); border: 1px solid #a7f3d0; color: var(--green);
+      font-size: 12px; padding: 9px 12px; border-radius: 8px; margin-bottom: 14px;
+    }
     .step-badge {
       display: inline-block;
       padding: 4px 10px;
@@ -152,7 +156,7 @@
       padding: 12px;
     }
 
-    /* ================= EXECUTIVE TOP HEADER ================= */
+    /* ================= TOP HEADER ================= */
     .topbar {
       background: linear-gradient(90deg, #041230 0%, #0a255e 55%, #123c9c 100%);
       color: #fff;
@@ -188,7 +192,7 @@
 
     .container { max-width: 1440px; margin: 0 auto; padding: 22px; }
 
-    /* ================= PAGE 2: FOLDERS DIRECTORY ================= */
+    /* ================= FOLDERS DIRECTORY ================= */
     .dir-head {
       background: var(--white);
       border: 1px solid var(--border);
@@ -219,31 +223,24 @@
       justify-content: space-between;
       transition: transform 0.16s ease, box-shadow 0.16s ease;
     }
-    .folder-card:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(13, 43, 107, 0.11); border-color: var(--ice-border); }
-    .folder-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+    .folder-card:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(13, 43, 107, 0.11); }
     .folder-icon {
       width: 42px; height: 42px; border-radius: 10px;
       background: var(--ice); border: 1px solid var(--ice-border);
-      display: flex; align-items: center; justify-content: center; font-size: 20px;
-      flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0;
     }
     .folder-name { font-size: 16px; font-weight: 800; color: var(--navy); line-height: 1.25; }
     .folder-desc { font-size: 12px; color: var(--muted); margin-top: 4px; line-height: 1.45; min-height: 18px; }
     .folder-stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      padding: 10px 0;
-      margin: 10px 0 12px;
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-      font-size: 11px;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+      padding: 10px 0; margin: 10px 0 12px;
+      border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
     }
     .f-stat-lbl { color: var(--muted); text-transform: uppercase; font-size: 9.5px; font-weight: 700; }
     .f-stat-val { font-size: 13.5px; font-weight: 800; color: var(--navy); margin-top: 2px; font-variant-numeric: tabular-nums; }
     .folder-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 
-    /* ================= PAGE 3: LEDGER INSIDE FOLDER ================= */
+    /* ================= LEDGER INSIDE FOLDER ================= */
     .folder-banner {
       background: var(--white);
       border: 1px solid var(--border);
@@ -258,92 +255,53 @@
       flex-wrap: wrap;
       box-shadow: 0 3px 12px rgba(11, 21, 40, 0.04);
     }
-
-    .kpi-strip {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 14px;
-      margin-bottom: 18px;
-    }
+    .kpi-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 18px; }
     @media (max-width: 820px) { .kpi-strip { grid-template-columns: repeat(2, 1fr); } }
     .kpi-box {
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-top: 3px solid var(--royal);
-      border-radius: 12px;
-      padding: 14px 16px;
-      box-shadow: 0 4px 14px rgba(11, 21, 40, 0.04);
+      background: var(--white); border: 1px solid var(--border); border-top: 3px solid var(--royal);
+      border-radius: 12px; padding: 14px 16px; box-shadow: 0 4px 14px rgba(11, 21, 40, 0.04);
     }
     .kpi-lbl { font-size: 10.5px; font-weight: 700; text-transform: uppercase; color: var(--muted); letter-spacing: 0.7px; }
     .kpi-val { font-size: 22px; font-weight: 800; color: var(--navy); margin-top: 4px; font-variant-numeric: tabular-nums; }
     .kpi-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
 
     .luxury-card {
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      overflow: hidden;
-      box-shadow: 0 8px 26px rgba(11, 21, 40, 0.05);
-      margin-bottom: 18px;
+      background: var(--white); border: 1px solid var(--border); border-radius: 14px;
+      overflow: hidden; box-shadow: 0 8px 26px rgba(11, 21, 40, 0.05); margin-bottom: 18px;
     }
     .card-bar {
       background: linear-gradient(180deg, #ffffff 0%, #f8fafd 100%);
-      border-bottom: 1px solid var(--border);
-      padding: 12px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
+      border-bottom: 1px solid var(--border); padding: 12px 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
     }
     .card-title { font-size: 14.5px; font-weight: 800; color: var(--navy); }
     .card-sub { font-size: 11.5px; color: var(--muted); margin-top: 1px; }
     .tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
-    /* NO HORIZONTAL SCROLLBAR ON DESKTOP/LAPTOP */
     .table-wrap { width: 100%; overflow-x: hidden; }
     @media (max-width: 900px) { .table-wrap { overflow-x: auto; } }
     table { width: 100%; border-collapse: collapse; table-layout: fixed; }
     @media (max-width: 900px) { table { min-width: 860px; table-layout: auto; } }
 
     th {
-      background: var(--navy);
-      color: #ffffff;
-      font-size: 10px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      padding: 10px 6px;
-      border-right: 1px solid rgba(255,255,255,0.12);
-      text-align: left;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      background: var(--navy); color: #ffffff; font-size: 10px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.5px; padding: 10px 6px;
+      border-right: 1px solid rgba(255,255,255,0.12); text-align: left;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
     th:last-child { border-right: none; }
     td {
-      border-bottom: 1px solid #edf2f7;
-      border-right: 1px solid #f1f5f9;
-      padding: 4px 4px;
-      vertical-align: middle;
-      background: var(--white);
+      border-bottom: 1px solid #edf2f7; border-right: 1px solid #f1f5f9;
+      padding: 4px 4px; vertical-align: middle; background: var(--white);
     }
     td:last-child { border-right: none; }
     tbody tr:nth-child(even) td { background: #fafcff; }
     tbody tr:hover td { background: #eef4ff; }
 
     .cell-inp {
-      width: 100%;
-      min-width: 0;
-      border: 1px solid transparent;
-      background: transparent;
-      color: var(--text);
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 500;
-      padding: 5px 5px;
-      border-radius: 5px;
-      outline: none;
+      width: 100%; min-width: 0; border: 1px solid transparent; background: transparent;
+      color: var(--text); font-family: inherit; font-size: 12px; font-weight: 500;
+      padding: 5px 5px; border-radius: 5px; outline: none;
     }
     .cell-inp:hover { border-color: var(--ice-border); background: #fff; }
     .cell-inp:focus { border-color: var(--royal); background: #fff; box-shadow: 0 0 0 2px rgba(26,79,214,0.12); }
@@ -358,14 +316,9 @@
       display: flex; align-items: center; justify-content: center; padding: 18px;
     }
     .modal {
-      width: 100%; max-width: 650px;
-      background: var(--white);
-      border-radius: 14px;
-      padding: 22px;
-      border-top: 4px solid var(--gold);
-      box-shadow: 0 28px 80px rgba(0,0,0,0.35);
-      max-height: 92vh;
-      overflow-y: auto;
+      width: 100%; max-width: 680px; background: var(--white); border-radius: 14px;
+      padding: 22px; border-top: 4px solid var(--gold);
+      box-shadow: 0 28px 80px rgba(0,0,0,0.35); max-height: 92vh; overflow-y: auto;
     }
     .modal-head {
       display: flex; align-items: center; justify-content: space-between;
@@ -405,7 +358,7 @@
 </head>
 <body>
 
-  <!-- ================= PAGE 1: CONFIDENTIAL SIGN-IN & 2FA VERIFICATION ================= -->
+  <!-- ================= PAGE 1: SIGN-IN & EMAILJS 2FA VERIFICATION ================= -->
   <section id="authScreen">
     <div class="auth-card">
       <div class="logo-center">
@@ -415,6 +368,7 @@
       </div>
 
       <div id="authError" class="auth-err hidden"></div>
+      <div id="authOk" class="auth-ok hidden"></div>
 
       <!-- STEP 1: CREDENTIALS -->
       <form id="loginStep1" autocomplete="off">
@@ -430,8 +384,8 @@
             <button type="button" class="pass-toggle" onclick="togglePass('loginPassword', this)">SHOW</button>
           </div>
         </div>
-        <button type="submit" class="btn btn-royal" style="width:100%; padding:12px; letter-spacing:0.9px; text-transform:uppercase;">
-          Continue to 2FA Verification →
+        <button type="submit" id="step1Btn" class="btn btn-royal" style="width:100%; padding:12px; letter-spacing:0.9px; text-transform:uppercase;">
+          Send 2FA Code &amp; Continue →
         </button>
       </form>
 
@@ -439,20 +393,19 @@
       <form id="loginStep2" class="hidden" autocomplete="off">
         <div style="text-align:center;">
           <span class="step-badge">Step 2 of 2 • 2FA Security Verification</span>
-          <p style="font-size:12px; color:var(--muted); margin-bottom:16px;">
-            Verifying identity for <strong id="maskedEmailDisplay" style="color:var(--navy);"></strong>. Please enter your 6-digit 2FA Security Code.
-          </p>
+          <p id="otpPromptText" style="font-size:12px; color:var(--muted); margin-bottom:16px;"></p>
         </div>
-        <div style="margin-bottom:18px;">
-          <label class="label" style="text-align:center;">6-Digit 2FA Verification Code</label>
+        <div style="margin-bottom:16px;">
+          <label class="label" style="text-align:center;">6-Digit Verification Code</label>
           <input type="password" id="otpInput" maxlength="6" inputmode="numeric" class="input otp-input" placeholder="••••••" required />
         </div>
         <button type="submit" class="btn btn-gold" style="width:100%; padding:12px; letter-spacing:0.9px; text-transform:uppercase;">
           Verify 2FA &amp; Open Folders
         </button>
-        <button type="button" class="btn btn-outline" style="width:100%; margin-top:8px;" onclick="backToStep1()">
-          ← Back to Sign In
-        </button>
+        <div style="display:flex; gap:8px; margin-top:8px;">
+          <button type="button" id="resendOtpBtn" class="btn btn-outline" style="flex:1;" onclick="resendEmailOtp()">↻ Resend Code</button>
+          <button type="button" class="btn btn-outline" style="flex:1;" onclick="backToStep1()">← Back</button>
+        </div>
       </form>
     </div>
   </section>
@@ -470,11 +423,11 @@
         </div>
 
         <div class="top-actions">
-          <div class="status-chip" onclick="toggleSafeLock()" style="cursor:pointer;" title="Click to toggle Delete Protection">
+          <div class="status-chip" onclick="toggleSafeLock()" style="cursor:pointer;">
             <span id="safeDot" class="dot-live"></span>
             <span id="safeLabel">Delete Protection: ON</span>
           </div>
-          <div class="status-chip" onclick="openSettingsModal('tabCloud')" style="cursor:pointer;" title="Cloud Database Sync">
+          <div class="status-chip" onclick="openSettingsModal('tabCloud')" style="cursor:pointer;">
             <span id="cloudDot" class="dot-local"></span>
             <span id="cloudLabel">Local Saved</span>
           </div>
@@ -487,13 +440,13 @@
       </div>
     </header>
 
-    <!-- ========== PAGE 2: FOLDERS DIRECTORY ========== -->
+    <!-- PAGE 2: FOLDERS DIRECTORY -->
     <div id="foldersView" class="container">
       <div class="dir-head">
         <div>
           <h2 class="serif" style="font-size:21px; color:var(--navy);">Client &amp; Executive Ledger Folders</h2>
           <p style="font-size:12.5px; color:var(--muted); margin-top:3px;">
-            Create, organize, and manage dedicated ledger folders by Customer Name or Company Division. All records are auto-saved permanently.
+            Create and manage dedicated ledger folders by Customer Name or Company Division. All entries are auto-saved permanently.
           </p>
         </div>
         <div class="tools">
@@ -505,9 +458,8 @@
       <div id="foldersGrid" class="folders-grid"></div>
     </div>
 
-    <!-- ========== PAGE 3: LEDGER INSIDE SELECTED FOLDER ========== -->
+    <!-- PAGE 3: LEDGER INSIDE SELECTED FOLDER -->
     <div id="ledgerView" class="container hidden">
-      <!-- Print Header -->
       <div class="print-only">
         <div style="display:flex; justify-content:space-between; align-items:center;">
           <div style="display:flex; align-items:center; gap:12px;">
@@ -525,7 +477,6 @@
         </div>
       </div>
 
-      <!-- Folder Header Banner -->
       <div class="folder-banner no-print">
         <div style="display:flex; align-items:center; gap:12px;">
           <button class="btn btn-outline" onclick="goToFolders()">← All Folders</button>
@@ -540,7 +491,6 @@
         </div>
       </div>
 
-      <!-- KPI STRIP -->
       <div class="kpi-strip">
         <div class="kpi-box">
           <div class="kpi-lbl">Total Amount</div>
@@ -564,7 +514,7 @@
         </div>
       </div>
 
-      <!-- SECTION 01: FLIGHT & PASSENGER LEDGER (WITH DESCRIPTION, ZERO HORIZONTAL SCROLL) -->
+      <!-- SECTION 01: FLIGHT LEDGER -->
       <div class="luxury-card">
         <div class="card-bar">
           <div>
@@ -598,7 +548,7 @@
         </div>
       </div>
 
-      <!-- SECTION 02: ACCOUNT RECEIVE / FROM BANK ACCOUNT / TIME / DESCRIPTION -->
+      <!-- SECTION 02: BANK LOG -->
       <div class="luxury-card">
         <div class="card-bar">
           <div>
@@ -688,7 +638,7 @@
       <div class="tabs">
         <button class="tab-btn active" data-tab="tabBrand" onclick="switchTab('tabBrand', this)">Logo &amp; Brand</button>
         <button class="tab-btn" data-tab="tabGmails" onclick="switchTab('tabGmails', this)">Authorized Gmails</button>
-        <button class="tab-btn" data-tab="tabSecurity" onclick="switchTab('tabSecurity', this)">Password &amp; 2FA</button>
+        <button class="tab-btn" data-tab="tabSecurity" onclick="switchTab('tabSecurity', this)">Password &amp; EmailJS 2FA</button>
         <button class="tab-btn" data-tab="tabCloud" onclick="switchTab('tabCloud', this)">☁ Cloud Backend</button>
         <button class="tab-btn" data-tab="tabBackup" onclick="switchTab('tabBackup', this)">Backup &amp; Recovery</button>
       </div>
@@ -724,8 +674,25 @@
         <div id="gmailListContainer"></div>
       </div>
 
-      <!-- TAB 3: PASSWORD & 2FA -->
+      <!-- TAB 3: PASSWORD & LIVE EMAILJS 2FA -->
       <div id="tabSecurity" class="tab-pane hidden">
+        <!-- LIVE EMAILJS OTP CONFIG -->
+        <form id="emailjsForm" style="padding:12px; border:1px solid var(--ice-border); background:var(--ice); border-radius:10px; margin-bottom:14px;">
+          <div style="font-weight:800; color:var(--navy); margin-bottom:4px;">Live Gmail 2FA OTP (EmailJS Integration)</div>
+          <div style="font-size:11.5px; color:var(--muted); margin-bottom:10px;">
+            Enter your EmailJS keys below to send a real 6-digit OTP automatically to the user's Gmail on every sign-in.
+          </div>
+          <div class="grid-2">
+            <div><label class="label">EmailJS Public Key</label><input type="text" id="ejPublic" class="input" placeholder="e.g. user_abc123XYZ" /></div>
+            <div><label class="label">EmailJS Service ID</label><input type="text" id="ejService" class="input" placeholder="e.g. service_xxxxxxx" /></div>
+            <div style="grid-column:1 / -1;"><label class="label">EmailJS Template ID</label><input type="text" id="ejTemplate" class="input" placeholder="e.g. template_xxxxxxx" /></div>
+          </div>
+          <div style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="submit" class="btn btn-royal btn-xs">Save &amp; Enable Live EmailJS OTP</button>
+            <button type="button" class="btn btn-outline btn-xs" onclick="clearEmailJsConfig()">Disable EmailJS (Use Static PIN)</button>
+          </div>
+        </form>
+
         <div class="grid-2">
           <form id="passwordForm" style="padding:12px; border:1px solid var(--border); border-radius:10px;">
             <div style="font-weight:700; color:var(--navy); margin-bottom:10px;">Change Login Password</div>
@@ -736,11 +703,11 @@
           </form>
 
           <form id="twoFaForm" style="padding:12px; border:1px solid var(--border); border-radius:10px;">
-            <div style="font-weight:700; color:var(--navy); margin-bottom:10px;">Change 6-Digit 2FA Code</div>
-            <div style="margin-bottom:9px;"><label class="label">Current 2FA Code</label><input type="password" id="cur2fa" maxlength="6" class="input" required /></div>
-            <div style="margin-bottom:9px;"><label class="label">New 6-Digit 2FA Code</label><input type="password" id="new2fa" maxlength="6" pattern="[0-9]{6}" class="input" required /></div>
-            <div style="margin-bottom:12px;"><label class="label">Confirm 2FA Code</label><input type="password" id="confirm2fa" maxlength="6" pattern="[0-9]{6}" class="input" required /></div>
-            <button type="submit" class="btn btn-gold btn-xs">Update 2FA Code</button>
+            <div style="font-weight:700; color:var(--navy); margin-bottom:10px;">Backup Static 2FA PIN</div>
+            <div style="margin-bottom:9px;"><label class="label">Current 2FA PIN</label><input type="password" id="cur2fa" maxlength="6" class="input" required /></div>
+            <div style="margin-bottom:9px;"><label class="label">New 6-Digit PIN</label><input type="password" id="new2fa" maxlength="6" pattern="[0-9]{6}" class="input" required /></div>
+            <div style="margin-bottom:12px;"><label class="label">Confirm PIN</label><input type="password" id="confirm2fa" maxlength="6" pattern="[0-9]{6}" class="input" required /></div>
+            <button type="submit" class="btn btn-gold btn-xs">Update Static PIN</button>
           </form>
         </div>
       </div>
@@ -789,10 +756,18 @@
   <div id="toast" class="toast hidden"></div>
 
   <script>
+    // Optional: You can paste your EmailJS keys directly here so they work on every device automatically:
+    const EMAILJS_DEFAULT = {
+      publicKey: '',
+      serviceId: '',
+      templateId: ''
+    };
+
     const KEYS = {
       EMAILS: 'golan_emails_v4',
       PASS: 'golan_pass_v4',
       TWOFA: 'golan_2fa_v4',
+      EMAILJS: 'golan_emailjs_v4',
       BRAND: 'golan_brand_v4',
       CLOUD: 'golan_cloud_v4',
       FOLDERS: 'golan_folders_v4',
@@ -833,20 +808,23 @@
     if (!localStorage.getItem(KEYS.EMAILS)) localStorage.setItem(KEYS.EMAILS, JSON.stringify(DEFAULT_EMAILS));
     if (!localStorage.getItem(KEYS.PASS)) localStorage.setItem(KEYS.PASS, 'GOLAN@2025');
     if (!localStorage.getItem(KEYS.TWOFA)) localStorage.setItem(KEYS.TWOFA, '322786');
+    if (!localStorage.getItem(KEYS.EMAILJS)) localStorage.setItem(KEYS.EMAILJS, JSON.stringify(EMAILJS_DEFAULT));
     if (!localStorage.getItem(KEYS.BRAND)) localStorage.setItem(KEYS.BRAND, JSON.stringify(DEFAULT_BRAND));
     if (!localStorage.getItem(KEYS.FOLDERS)) localStorage.setItem(KEYS.FOLDERS, JSON.stringify(DEFAULT_FOLDERS));
     if (localStorage.getItem(KEYS.SAFELOCK) === null) localStorage.setItem(KEYS.SAFELOCK, 'true');
 
     let authorizedEmails = JSON.parse(localStorage.getItem(KEYS.EMAILS));
+    let emailJsCfg = Object.assign({}, EMAILJS_DEFAULT, JSON.parse(localStorage.getItem(KEYS.EMAILJS)));
     let brand = Object.assign({}, DEFAULT_BRAND, JSON.parse(localStorage.getItem(KEYS.BRAND)));
     let cloudUrl = localStorage.getItem(KEYS.CLOUD) || '';
     let folders = JSON.parse(localStorage.getItem(KEYS.FOLDERS));
     let trash = JSON.parse(localStorage.getItem(KEYS.TRASH) || '[]');
     let safeLock = localStorage.getItem(KEYS.SAFELOCK) === 'true';
 
-    // Memory-only active session so every page reload/open strictly requires Sign-In + 2FA
     let currentUser = null;
     let pendingEmail = null;
+    let liveGeneratedOtp = null;
+    let otpExpiresAt = 0;
     let activeFolderId = null;
     let cloudPushTimer = null;
 
@@ -856,6 +834,7 @@
       return brand.currency ? `${brand.currency} ${val}` : val;
     };
     const nowTimeStr = () => new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) + ' (' + new Date().toLocaleDateString() + ')';
+    const isEmailJsReady = () => Boolean(emailJsCfg.publicKey && emailJsCfg.serviceId && emailJsCfg.templateId && window.emailjs);
 
     function royalCrestSvg(size, uid) {
       return `<svg width="${size}" height="${size}" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -909,7 +888,7 @@
       btn.textContent = inp.type === 'password' ? 'SHOW' : 'HIDE';
     }
 
-    // ================= AUTH & 2FA FLOW =================
+    // ================= AUTH & LIVE EMAILJS 2FA =================
     function checkAuth() {
       applyBrandUI();
       if (currentUser && authorizedEmails.includes(currentUser)) {
@@ -926,40 +905,123 @@
       }
     }
 
-    document.getElementById('loginStep1').addEventListener('submit', function(e) {
+    async function sendOtpViaEmailJS(targetEmail) {
+      liveGeneratedOtp = String(Math.floor(100000 + Math.random() * 900000));
+      otpExpiresAt = Date.now() + 5 * 60 * 1000; // 5 minutes validity
+      emailjs.init({ publicKey: emailJsCfg.publicKey });
+      await emailjs.send(emailJsCfg.serviceId, emailJsCfg.templateId, {
+        to_email: targetEmail,
+        email: targetEmail,
+        user_email: targetEmail,
+        to_name: targetEmail.split('@')[0],
+        otp: liveGeneratedOtp,
+        code: liveGeneratedOtp,
+        passcode: liveGeneratedOtp,
+        otp_code: liveGeneratedOtp,
+        company: brand.sub
+      });
+    }
+
+    document.getElementById('loginStep1').addEventListener('submit', async function(e) {
       e.preventDefault();
       const email = document.getElementById('loginEmail').value.replace(/\s+/g, '').toLowerCase();
       const pass = document.getElementById('loginPassword').value;
       const errBox = document.getElementById('authError');
+      const okBox = document.getElementById('authOk');
+      const btn = document.getElementById('step1Btn');
+
+      errBox.classList.add('hidden');
+      okBox.classList.add('hidden');
 
       if (!authorizedEmails.includes(email) || pass !== localStorage.getItem(KEYS.PASS)) {
         errBox.textContent = 'Access Denied: Invalid Authorized Gmail or Security Password.';
         errBox.classList.remove('hidden');
         return;
       }
-      errBox.classList.add('hidden');
+
       pendingEmail = email;
       const parts = email.split('@');
       const masked = parts[0].slice(0, 2) + '***@' + parts[1];
-      document.getElementById('maskedEmailDisplay').textContent = masked;
+
+      if (isEmailJsReady()) {
+        btn.disabled = true;
+        btn.textContent = 'Sending OTP to Gmail...';
+        try {
+          await sendOtpViaEmailJS(email);
+          okBox.textContent = `A 6-digit OTP has been sent to ${masked}. Check your Inbox / Spam.`;
+          okBox.classList.remove('hidden');
+          document.getElementById('otpPromptText').innerHTML = `Enter the 6-digit OTP emailed to <strong style="color:var(--navy);">${esc(masked)}</strong>.`;
+          document.getElementById('resendOtpBtn').classList.remove('hidden');
+        } catch (err) {
+          errBox.textContent = 'EmailJS failed to send OTP. Please verify your EmailJS keys or use Backup PIN.';
+          errBox.classList.remove('hidden');
+          btn.disabled = false;
+          btn.textContent = 'Send 2FA Code & Continue →';
+          return;
+        }
+        btn.disabled = false;
+        btn.textContent = 'Send 2FA Code & Continue →';
+      } else {
+        liveGeneratedOtp = null;
+        document.getElementById('otpPromptText').innerHTML = `Verifying identity for <strong style="color:var(--navy);">${esc(masked)}</strong>. Enter your 6-digit 2FA Security PIN (Configure EmailJS inside Settings for live Gmail OTP).`;
+        document.getElementById('resendOtpBtn').classList.add('hidden');
+      }
+
       document.getElementById('loginStep1').classList.add('hidden');
       document.getElementById('loginStep2').classList.remove('hidden');
       document.getElementById('otpInput').value = '';
       document.getElementById('otpInput').focus();
     });
 
+    async function resendEmailOtp() {
+      if (!pendingEmail || !isEmailJsReady()) return;
+      const btn = document.getElementById('resendOtpBtn');
+      const okBox = document.getElementById('authOk');
+      const errBox = document.getElementById('authError');
+      btn.disabled = true;
+      btn.textContent = 'Sending...';
+      try {
+        await sendOtpViaEmailJS(pendingEmail);
+        errBox.classList.add('hidden');
+        okBox.textContent = 'A fresh 6-digit OTP has been resent to your Gmail.';
+        okBox.classList.remove('hidden');
+      } catch {
+        errBox.textContent = 'Failed to resend OTP via EmailJS.';
+        errBox.classList.remove('hidden');
+      }
+      btn.disabled = false;
+      btn.textContent = '↻ Resend Code';
+    }
+
     document.getElementById('loginStep2').addEventListener('submit', function(e) {
       e.preventDefault();
       const code = document.getElementById('otpInput').value.trim();
       const errBox = document.getElementById('authError');
-      if (code !== localStorage.getItem(KEYS.TWOFA)) {
-        errBox.textContent = 'Invalid 2FA Verification Code. Please try again.';
+      const okBox = document.getElementById('authOk');
+      okBox.classList.add('hidden');
+
+      let verified = false;
+      if (liveGeneratedOtp) {
+        if (Date.now() > otpExpiresAt) {
+          errBox.textContent = 'OTP expired. Click Resend Code.';
+          errBox.classList.remove('hidden');
+          return;
+        }
+        verified = (code === liveGeneratedOtp);
+      } else {
+        verified = (code === localStorage.getItem(KEYS.TWOFA));
+      }
+
+      if (!verified) {
+        errBox.textContent = 'Invalid 6-Digit Verification Code. Please try again.';
         errBox.classList.remove('hidden');
         return;
       }
+
       errBox.classList.add('hidden');
       currentUser = pendingEmail;
       pendingEmail = null;
+      liveGeneratedOtp = null;
       document.getElementById('loginPassword').value = '';
       document.getElementById('otpInput').value = '';
       backToStep1();
@@ -971,11 +1033,13 @@
       document.getElementById('loginStep2').classList.add('hidden');
       document.getElementById('loginStep1').classList.remove('hidden');
       document.getElementById('authError').classList.add('hidden');
+      document.getElementById('authOk').classList.add('hidden');
     }
 
     function logout() {
       currentUser = null;
       pendingEmail = null;
+      liveGeneratedOtp = null;
       activeFolderId = null;
       backToStep1();
       checkAuth();
@@ -986,7 +1050,7 @@
       safeLock = !safeLock;
       localStorage.setItem(KEYS.SAFELOCK, String(safeLock));
       applyBrandUI();
-      showToast(safeLock ? 'Delete Protection Enabled (Data Locked Safe)' : 'Delete Protection Disabled');
+      showToast(safeLock ? 'Delete Protection Enabled' : 'Delete Protection Disabled');
     }
 
     function saveStorageOnly() {
@@ -1034,12 +1098,12 @@
         } else {
           await pushToCloud();
         }
-      } catch (err) {
+      } catch {
         if (notify) alert('Could not connect to Cloud Database URL.');
       }
     }
 
-    // ================= PAGE 2: FOLDERS DIRECTORY =================
+    // ================= FOLDERS DIRECTORY =================
     function goToFolders() {
       activeFolderId = null;
       document.getElementById('ledgerView').classList.add('hidden');
@@ -1066,13 +1130,11 @@
         return `
           <div class="folder-card">
             <div>
-              <div class="folder-top">
-                <div style="display:flex; gap:12px; align-items:flex-start;">
-                  <div class="folder-icon">📁</div>
-                  <div>
-                    <div class="folder-name">${esc(fld.name)}</div>
-                    <div class="folder-desc">${esc(fld.description || 'No description added')}</div>
-                  </div>
+              <div style="display:flex; gap:12px; align-items:flex-start; margin-bottom:10px;">
+                <div class="folder-icon">📁</div>
+                <div>
+                  <div class="folder-name">${esc(fld.name)}</div>
+                  <div class="folder-desc">${esc(fld.description || 'No description added')}</div>
                 </div>
               </div>
               <div class="folder-stats">
@@ -1118,39 +1180,29 @@
         showToast('Folder updated!');
       } else {
         folders.unshift({
-          id: 'FLD-' + Date.now(),
-          name,
-          description,
+          id: 'FLD-' + Date.now(), name, description,
           flights: [{
             id: 'FL-' + Date.now(), sr: '01', name: '', pnr: '', flight: '',
             date: new Date().toISOString().slice(0, 10), description: '', total: '', receive: ''
           }],
-          banks: [],
-          createdAt: Date.now()
+          banks: [], createdAt: Date.now()
         });
         showToast('New folder created & saved!');
       }
-      saveFolders();
-      closeModal('folderModal');
+      saveFolders(); closeModal('folderModal');
     });
 
     function deleteFolder(id) {
-      if (safeLock) {
-        return alert('Delete Protection is currently ON. Click "Delete Protection: ON" in the top bar if you want to allow deletion.');
-      }
+      if (safeLock) return alert('Delete Protection is ON. Turn it off in the top bar to delete folders.');
       const fld = folders.find(f => f.id === id);
-      if (!fld) return;
-      if (!confirm(`Move folder "${fld.name}" to the Recovery Bin?`)) return;
+      if (!fld || !confirm(`Move folder "${fld.name}" to the Recovery Bin?`)) return;
       trash.unshift({ type: 'FOLDER', deletedAt: nowTimeStr(), item: fld });
       folders = folders.filter(f => f.id !== id);
-      saveFolders();
-      showToast('Folder moved to Recovery Bin (restorable in Settings).');
+      saveFolders(); showToast('Folder moved to Recovery Bin.');
     }
 
-    // ================= PAGE 3: LEDGER INSIDE FOLDER =================
-    function getActiveFolder() {
-      return folders.find(f => f.id === activeFolderId);
-    }
+    // ================= LEDGER INSIDE FOLDER =================
+    const getActiveFolder = () => folders.find(f => f.id === activeFolderId);
 
     function openFolder(id) {
       const fld = folders.find(f => f.id === id);
@@ -1199,14 +1251,12 @@
         date: new Date().toISOString().slice(0, 10),
         description: '', total: '', receive: ''
       });
-      saveFolders();
-      showToast('New flight row added!');
+      saveFolders(); showToast('New flight row added!');
     }
 
     function updateFlightCell(id, field, val) {
       const fld = getActiveFolder();
-      if (!fld) return;
-      const f = fld.flights.find(x => x.id === id);
+      const f = fld?.flights.find(x => x.id === id);
       if (!f) return;
       f[field] = field === 'pnr' ? val.toUpperCase() : val;
       saveStorageOnly();
@@ -1225,13 +1275,11 @@
     function deleteFlight(id) {
       if (safeLock) return alert('Delete Protection is ON. Turn it off in the top bar to delete rows.');
       const fld = getActiveFolder();
-      if (!fld) return;
-      const row = fld.flights.find(f => f.id === id);
+      const row = fld?.flights.find(f => f.id === id);
       if (!row || !confirm('Move this flight row to Recovery Bin?')) return;
       trash.unshift({ type: 'FLIGHT', folderId: fld.id, folderName: fld.name, deletedAt: nowTimeStr(), item: row });
       fld.flights = fld.flights.filter(f => f.id !== id);
-      saveFolders();
-      showToast('Row moved to Recovery Bin.');
+      saveFolders(); showToast('Row moved to Recovery Bin.');
     }
 
     function renderFlights() {
@@ -1270,14 +1318,12 @@
       const fld = getActiveFolder();
       if (!fld) return;
       fld.banks.unshift({ id: 'BK-' + Date.now(), amount: '', from: '', time: nowTimeStr(), description: '' });
-      saveFolders();
-      showToast('New bank receipt row added!');
+      saveFolders(); showToast('New bank receipt row added!');
     }
 
     function updateBankCell(id, field, val) {
       const fld = getActiveFolder();
-      if (!fld) return;
-      const b = fld.banks.find(x => x.id === id);
+      const b = fld?.banks.find(x => x.id === id);
       if (!b) return;
       b[field] = val;
       saveStorageOnly();
@@ -1287,13 +1333,11 @@
     function deleteBank(id) {
       if (safeLock) return alert('Delete Protection is ON. Turn it off in the top bar to delete rows.');
       const fld = getActiveFolder();
-      if (!fld) return;
-      const row = fld.banks.find(b => b.id === id);
+      const row = fld?.banks.find(b => b.id === id);
       if (!row || !confirm('Move this bank entry to Recovery Bin?')) return;
       trash.unshift({ type: 'BANK', folderId: fld.id, folderName: fld.name, deletedAt: nowTimeStr(), item: row });
       fld.banks = fld.banks.filter(b => b.id !== id);
-      saveFolders();
-      showToast('Bank row moved to Recovery Bin.');
+      saveFolders(); showToast('Bank row moved to Recovery Bin.');
     }
 
     function renderBanks() {
@@ -1318,7 +1362,7 @@
       </tr>`).join('');
     }
 
-    // ================= PAY & AUTO-SYNC =================
+    // ================= PAY MODAL =================
     function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
 
     function openPayModal(flightId) {
@@ -1343,26 +1387,24 @@
       if (!f || amt <= 0) return alert('Enter a valid amount.');
       f.receive = Number(f.receive || 0) + amt;
       fld.banks.unshift({
-        id: 'BK-' + Date.now(),
-        amount: amt,
+        id: 'BK-' + Date.now(), amount: amt,
         from: document.getElementById('pBank').value.trim(),
         time: document.getElementById('pTime').value.trim(),
         description: document.getElementById('pDesc').value.trim()
       });
-      saveFolders();
-      closeModal('payModal');
-      showToast('Payment recorded & synced to Bank Log!');
+      saveFolders(); closeModal('payModal'); showToast('Payment synced to Bank Log!');
     });
 
-    // ================= SETTINGS, 2FA, TRASH RECOVERY =================
+    // ================= SETTINGS =================
     function openSettingsModal(defaultTab = 'tabBrand') {
       document.getElementById('setBrandName').value = brand.name;
       document.getElementById('setBrandSub').value = brand.sub;
       document.getElementById('setCurrency').value = brand.currency || '';
       document.getElementById('cloudDbUrl').value = cloudUrl;
-      applyBrandUI();
-      renderGmailList();
-      renderTrashList();
+      document.getElementById('ejPublic').value = emailJsCfg.publicKey || '';
+      document.getElementById('ejService').value = emailJsCfg.serviceId || '';
+      document.getElementById('ejTemplate').value = emailJsCfg.templateId || '';
+      applyBrandUI(); renderGmailList(); renderTrashList();
       const btn = document.querySelector(`.tab-btn[data-tab="${defaultTab}"]`);
       if (btn) switchTab(defaultTab, btn);
       document.getElementById('settingsModal').classList.remove('hidden');
@@ -1373,6 +1415,26 @@
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
       document.getElementById(tabId).classList.remove('hidden');
       btn.classList.add('active');
+    }
+
+    document.getElementById('emailjsForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      emailJsCfg = {
+        publicKey: document.getElementById('ejPublic').value.trim(),
+        serviceId: document.getElementById('ejService').value.trim(),
+        templateId: document.getElementById('ejTemplate').value.trim()
+      };
+      localStorage.setItem(KEYS.EMAILJS, JSON.stringify(emailJsCfg));
+      showToast('Live EmailJS OTP settings saved!');
+    });
+
+    function clearEmailJsConfig() {
+      emailJsCfg = { publicKey: '', serviceId: '', templateId: '' };
+      localStorage.setItem(KEYS.EMAILJS, JSON.stringify(emailJsCfg));
+      document.getElementById('ejPublic').value = '';
+      document.getElementById('ejService').value = '';
+      document.getElementById('ejTemplate').value = '';
+      showToast('EmailJS disabled (Using Backup Static PIN).');
     }
 
     function handleLogoUpload(e) {
@@ -1460,12 +1522,12 @@
 
     document.getElementById('twoFaForm').addEventListener('submit', function(e) {
       e.preventDefault();
-      if (document.getElementById('cur2fa').value !== localStorage.getItem(KEYS.TWOFA)) return alert('Current 2FA code is incorrect!');
+      if (document.getElementById('cur2fa').value !== localStorage.getItem(KEYS.TWOFA)) return alert('Current 2FA PIN is incorrect!');
       const nw = document.getElementById('new2fa').value;
-      if (nw !== document.getElementById('confirm2fa').value) return alert('2FA codes do not match!');
+      if (nw !== document.getElementById('confirm2fa').value) return alert('2FA PINs do not match!');
       localStorage.setItem(KEYS.TWOFA, nw);
       document.getElementById('twoFaForm').reset();
-      showToast('2FA Verification Code updated!');
+      showToast('Backup 2FA PIN updated!');
     });
 
     document.getElementById('cloudForm').addEventListener('submit', async function(e) {
@@ -1474,17 +1536,14 @@
       if (!url) return;
       cloudUrl = url;
       localStorage.setItem(KEYS.CLOUD, cloudUrl);
-      applyBrandUI();
-      await pushToCloud();
+      applyBrandUI(); await pushToCloud();
       showToast('Connected & Synced to Cloud!');
     });
 
     function disconnectCloud() {
-      cloudUrl = '';
-      localStorage.removeItem(KEYS.CLOUD);
+      cloudUrl = ''; localStorage.removeItem(KEYS.CLOUD);
       document.getElementById('cloudDbUrl').value = '';
-      applyBrandUI();
-      showToast('Disconnected from Cloud.');
+      applyBrandUI(); showToast('Disconnected from Cloud.');
     }
 
     function renderTrashList() {
@@ -1507,9 +1566,8 @@
     function restoreTrash(idx) {
       const rec = trash.splice(idx, 1)[0];
       if (!rec) return;
-      if (rec.type === 'FOLDER') {
-        folders.unshift(rec.item);
-      } else {
+      if (rec.type === 'FOLDER') folders.unshift(rec.item);
+      else {
         let target = folders.find(f => f.id === rec.folderId);
         if (!target) {
           target = { id: rec.folderId || 'FLD-' + Date.now(), name: rec.folderName || 'Restored Folder', description: 'Restored records', flights: [], banks: [] };
@@ -1518,9 +1576,7 @@
         if (rec.type === 'FLIGHT') target.flights.push(rec.item);
         if (rec.type === 'BANK') target.banks.unshift(rec.item);
       }
-      saveFolders();
-      renderTrashList();
-      showToast('Record restored successfully!');
+      saveFolders(); renderTrashList(); showToast('Record restored!');
     }
 
     function exportFullBackup() {
