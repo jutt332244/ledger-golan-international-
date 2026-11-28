@@ -6,19 +6,20 @@
   <title>GOLAN INTERNATIONAL — Executive Aviation Ledger</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #f1f5f9;
+      --bg: #f4f7fb;
       --white: #ffffff;
-      --navy: #0a2463;
-      --navy-dark: #071947;
+      --navy: #081e4f;
+      --navy-mid: #0f2f75;
       --blue: #1d4ed8;
       --blue-soft: #eff6ff;
-      --blue-border: #bfdbfe;
-      --border: #cbd5e1;
+      --blue-border: #dbeafe;
+      --border: #e2e8f0;
       --text: #0f172a;
-      --muted: #475569;
+      --muted: #64748b;
+      --gold: #d4af37;
       --green: #059669;
       --green-bg: #ecfdf5;
       --amber: #b45309;
@@ -33,7 +34,7 @@
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       background: var(--bg);
       color: var(--text);
-      font-size: 13.5px;
+      font-size: 13px;
       min-height: 100vh;
     }
     .brand-font { font-family: 'Playfair Display', Georgia, serif; }
@@ -45,17 +46,18 @@
       background: var(--white);
       border: 1px solid var(--border);
       color: var(--text);
-      padding: 9px 12px;
-      border-radius: 7px;
-      font-size: 13px;
+      padding: 8px 11px;
+      border-radius: 8px;
+      font-size: 12.5px;
       font-family: inherit;
       outline: none;
+      transition: 0.15s;
     }
     .input:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12); }
 
     .label {
       display: block;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.7px;
@@ -66,27 +68,35 @@
     .btn {
       border: 1px solid transparent;
       cursor: pointer;
-      border-radius: 7px;
+      border-radius: 8px;
       font-family: inherit;
       font-weight: 600;
-      font-size: 12.5px;
-      padding: 8px 14px;
+      font-size: 12px;
+      padding: 8px 13px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
       white-space: nowrap;
-      transition: 0.15s;
+      transition: all 0.15s ease;
     }
-    .btn-blue { background: var(--blue); color: #fff; }
-    .btn-blue:hover { background: var(--navy); }
-    .btn-navy { background: var(--navy); color: #fff; }
-    .btn-navy:hover { background: var(--navy-dark); }
+    .btn-blue {
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      color: #fff;
+      box-shadow: 0 3px 10px rgba(29, 78, 216, 0.22);
+    }
+    .btn-blue:hover { filter: brightness(1.06); transform: translateY(-1px); }
+    .btn-navy {
+      background: linear-gradient(135deg, #0f2f75 0%, #081e4f 100%);
+      color: #fff;
+      box-shadow: 0 3px 10px rgba(8, 30, 79, 0.22);
+    }
+    .btn-navy:hover { filter: brightness(1.1); transform: translateY(-1px); }
     .btn-outline { background: var(--white); border-color: var(--border); color: var(--navy); }
     .btn-outline:hover { background: var(--blue-soft); border-color: var(--blue); }
     .btn-danger { background: var(--red-bg); border-color: #fecaca; color: var(--red); }
     .btn-danger:hover { background: #fee2e2; }
-    .btn-xs { padding: 4px 9px; font-size: 11.5px; border-radius: 5px; }
+    .btn-xs { padding: 4px 8px; font-size: 11px; border-radius: 6px; }
 
     /* ================= CONFIDENTIAL LOGIN ================= */
     #authScreen {
@@ -95,19 +105,19 @@
       align-items: center;
       justify-content: center;
       padding: 20px;
-      background: linear-gradient(135deg, #071947 0%, #0f3478 50%, #1d4ed8 100%);
+      background: linear-gradient(135deg, #06163b 0%, #0f3278 52%, #1d4ed8 100%);
     }
     .auth-card {
       width: 100%;
-      max-width: 410px;
+      max-width: 400px;
       background: var(--white);
-      border-radius: 14px;
+      border-radius: 16px;
       padding: 36px 30px;
-      box-shadow: 0 25px 65px rgba(4, 15, 45, 0.45);
-      border-top: 5px solid var(--blue);
+      box-shadow: 0 28px 70px rgba(4, 15, 45, 0.45);
+      border-top: 4px solid var(--gold);
     }
     .logo-center { display: flex; flex-direction: column; align-items: center; text-align: center; margin-bottom: 24px; }
-    .logo-slot img { object-fit: contain; border-radius: 50%; border: 2px solid var(--blue); background: #fff; }
+    .logo-slot img { object-fit: contain; border-radius: 50%; border: 2px solid var(--gold); background: #fff; }
     .pass-wrap { position: relative; }
     .pass-toggle {
       position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
@@ -115,15 +125,16 @@
     }
     .auth-err {
       background: var(--red-bg); border: 1px solid #fecaca; color: var(--red);
-      font-size: 12.5px; padding: 9px 12px; border-radius: 7px; margin-bottom: 14px;
+      font-size: 12px; padding: 9px 12px; border-radius: 8px; margin-bottom: 14px;
     }
 
-    /* ================= TOP HEADER ================= */
+    /* ================= EXECUTIVE HEADER ================= */
     .topbar {
-      background: var(--navy);
+      background: linear-gradient(90deg, #06163b 0%, #0b2663 60%, #153e96 100%);
       color: #fff;
-      padding: 10px 20px;
-      border-bottom: 3px solid var(--blue);
+      padding: 11px 22px;
+      border-bottom: 2px solid var(--gold);
+      box-shadow: 0 4px 18px rgba(6, 22, 59, 0.18);
       position: sticky;
       top: 0;
       z-index: 40;
@@ -137,148 +148,150 @@
       gap: 12px;
       flex-wrap: wrap;
     }
-    .brand-row { display: flex; align-items: center; gap: 11px; }
-    .brand-title { font-size: 20px; font-weight: 700; letter-spacing: 1.5px; color: #fff; line-height: 1.1; }
-    .brand-sub { font-size: 10px; letter-spacing: 1.8px; color: #bfdbfe; text-transform: uppercase; margin-top: 2px; }
+    .brand-row { display: flex; align-items: center; gap: 12px; }
+    .brand-title { font-size: 20px; font-weight: 700; letter-spacing: 1.4px; color: #fff; line-height: 1.1; }
+    .brand-sub { font-size: 9.5px; font-weight: 600; letter-spacing: 2px; color: #dbeafe; text-transform: uppercase; margin-top: 2px; }
     .top-actions { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
-    .user-pill {
-      display: inline-flex; align-items: center; gap: 7px;
-      padding: 6px 11px; border-radius: 6px;
+
+    .status-chip {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 11px; border-radius: 8px;
       background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.22);
-      font-size: 12px; color: #fff;
+      font-size: 11.5px; color: #fff; font-weight: 500;
     }
     .dot-live { width: 7px; height: 7px; border-radius: 50%; background: #34d399; }
+    .dot-local { width: 7px; height: 7px; border-radius: 50%; background: #fbbf24; }
 
-    /* ================= MAIN SHEET CONTAINER ================= */
-    .container { max-width: 1440px; margin: 0 auto; padding: 18px 20px; }
+    /* ================= MAIN LAYOUT ================= */
+    .container { max-width: 1440px; margin: 0 auto; padding: 20px 22px; }
 
-    /* COMPACT SUMMARY STRIP */
     .kpi-strip {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 12px;
-      margin-bottom: 16px;
+      gap: 14px;
+      margin-bottom: 20px;
     }
     @media (max-width: 820px) { .kpi-strip { grid-template-columns: repeat(2, 1fr); } }
     .kpi-box {
       background: var(--white);
       border: 1px solid var(--border);
-      border-left: 4px solid var(--blue);
-      border-radius: 10px;
-      padding: 12px 16px;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
-    }
-    .kpi-lbl { font-size: 10.5px; font-weight: 700; text-transform: uppercase; color: var(--muted); letter-spacing: 0.7px; }
-    .kpi-val { font-size: 22px; font-weight: 800; color: var(--navy); margin-top: 3px; font-variant-numeric: tabular-nums; }
-
-    /* UNIFIED PAPER LEDGER SHEET */
-    .sheet-card {
-      background: var(--white);
-      border: 2px solid var(--navy);
+      border-top: 3px solid var(--blue);
       border-radius: 12px;
+      padding: 15px 18px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    }
+    .kpi-lbl { font-size: 10.5px; font-weight: 700; text-transform: uppercase; color: var(--muted); letter-spacing: 0.8px; }
+    .kpi-val { font-size: 24px; font-weight: 800; color: var(--navy); margin-top: 4px; font-variant-numeric: tabular-nums; }
+    .kpi-sub { font-size: 11px; color: var(--muted); margin-top: 3px; }
+
+    /* LUXURY LEDGER CARDS (NO HARSH BORDERS, NO HORIZONTAL SCROLLBAR ON DESKTOP) */
+    .luxury-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
       overflow: hidden;
-      box-shadow: 0 10px 30px rgba(10, 36, 99, 0.08);
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+      margin-bottom: 20px;
     }
 
-    .section-bar {
-      background: var(--blue-soft);
-      border-bottom: 2px solid var(--navy);
-      padding: 11px 16px;
+    .card-bar {
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 13px 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
       flex-wrap: wrap;
     }
-    .section-title { font-size: 15px; font-weight: 800; color: var(--navy); letter-spacing: 0.5px; text-transform: uppercase; }
+    .card-title { font-size: 15px; font-weight: 700; color: var(--navy); letter-spacing: 0.4px; }
+    .card-sub { font-size: 11.5px; color: var(--muted); margin-top: 1px; }
     .tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
-    /* RULED LEDGER TABLE (EXACT PAPER FEEL + AUTO INLINE EDITING) */
-    .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; min-width: 900px; }
+    /* TABLE: FITS 100% WIDTH CLEANLY WITH ZERO HORIZONTAL SCROLL ON LAPTOP/DESKTOP */
+    .table-wrap { width: 100%; overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+    @media (max-width: 860px) {
+      table { min-width: 840px; table-layout: auto; }
+    }
+
     th {
       background: var(--navy);
       color: #ffffff;
-      font-size: 11.5px;
+      font-size: 10.5px;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.7px;
-      padding: 11px 10px;
-      border-right: 1px solid rgba(255,255,255,0.18);
+      letter-spacing: 0.6px;
+      padding: 11px 8px;
+      border-right: 1px solid rgba(255,255,255,0.12);
       text-align: left;
       white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     th:last-child { border-right: none; }
+
     td {
-      border-bottom: 1px solid var(--border);
-      border-right: 1px solid var(--border);
-      padding: 5px 6px;
+      border-bottom: 1px solid #edf2f7;
+      border-right: 1px solid #f1f5f9;
+      padding: 5px 5px;
       vertical-align: middle;
       background: var(--white);
     }
     td:last-child { border-right: none; }
-    tbody tr:nth-child(even) td { background: #f8fafc; }
+    tbody tr:nth-child(even) td { background: #fafcff; }
     tbody tr:hover td { background: #eff6ff; }
 
-    /* Inline Seamless Cell Inputs */
     .cell-inp {
       width: 100%;
       border: 1px solid transparent;
       background: transparent;
       color: var(--text);
       font-family: inherit;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 500;
-      padding: 6px 7px;
-      border-radius: 5px;
+      padding: 6px 6px;
+      border-radius: 6px;
       outline: none;
     }
     .cell-inp:hover { border-color: var(--blue-border); background: #fff; }
     .cell-inp:focus { border-color: var(--blue); background: #fff; box-shadow: 0 0 0 2px rgba(29,78,216,0.12); }
     .cell-num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
-    .cell-pnr { text-transform: uppercase; font-weight: 700; color: var(--navy); letter-spacing: 0.6px; }
+    .cell-pnr { text-transform: uppercase; font-weight: 700; color: var(--navy); letter-spacing: 0.4px; }
 
     .rem-cell {
-      padding: 6px 10px;
-      font-weight: 800;
+      padding: 6px 8px;
+      font-weight: 700;
       text-align: right;
       font-variant-numeric: tabular-nums;
+      font-size: 12.5px;
       white-space: nowrap;
     }
     .pill {
-      display: inline-block; padding: 3px 8px; border-radius: 99px;
-      font-size: 10.5px; font-weight: 700; text-transform: uppercase;
+      display: inline-block; padding: 3px 7px; border-radius: 99px;
+      font-size: 10px; font-weight: 700; text-transform: uppercase;
     }
     .p-paid { background: var(--green-bg); color: var(--green); border: 1px solid #a7f3d0; }
     .p-part { background: var(--amber-bg); color: var(--amber); border: 1px solid #fde68a; }
     .p-unpaid { background: var(--red-bg); color: var(--red); border: 1px solid #fecaca; }
 
-    /* HORIZONTAL SHEET DIVIDER (JUST LIKE PAPER LINE) */
-    .sheet-divider {
-      border-top: 4px solid var(--navy);
-      background: var(--blue-soft);
-      padding: 11px 16px;
-      border-bottom: 2px solid var(--navy);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
     /* MODALS */
     .modal-bg {
       position: fixed; inset: 0; z-index: 90;
-      background: rgba(7, 25, 71, 0.65);
+      background: rgba(6, 22, 59, 0.65);
       display: flex; align-items: center; justify-content: center; padding: 18px;
     }
     .modal {
-      width: 100%; max-width: 620px;
+      width: 100%; max-width: 640px;
       background: var(--white);
-      border-radius: 12px;
+      border-radius: 14px;
       padding: 22px;
       border-top: 4px solid var(--blue);
-      box-shadow: 0 25px 70px rgba(0,0,0,0.35);
+      box-shadow: 0 28px 80px rgba(0,0,0,0.35);
       max-height: 92vh;
       overflow-y: auto;
     }
@@ -292,19 +305,19 @@
     .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
     .tab-btn {
       background: #f1f5f9; border: 1px solid var(--border); color: var(--muted);
-      padding: 7px 12px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer;
+      padding: 7px 11px; border-radius: 7px; font-size: 11.5px; font-weight: 600; cursor: pointer;
     }
     .tab-btn.active { background: var(--navy); border-color: var(--navy); color: #fff; }
     .gmail-row {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      padding: 8px 10px; border-radius: 7px; background: #f8fafc;
-      border: 1px solid var(--border); margin-bottom: 7px; font-size: 13px;
+      padding: 8px 10px; border-radius: 8px; background: #f8fafc;
+      border: 1px solid var(--border); margin-bottom: 7px; font-size: 12.5px;
     }
 
     .toast {
       position: fixed; bottom: 20px; right: 20px; z-index: 120;
       background: var(--navy); color: #fff; padding: 11px 16px; border-radius: 8px;
-      font-size: 13px; font-weight: 600; border-left: 4px solid #34d399;
+      font-size: 12.5px; font-weight: 600; border-left: 4px solid #34d399;
       box-shadow: 0 10px 28px rgba(0,0,0,0.25);
     }
 
@@ -312,21 +325,21 @@
     @media print {
       body { background: #fff !important; }
       .no-print, .topbar, .btn, th:last-child, td:last-child { display: none !important; }
-      .print-only { display: block !important; margin-bottom: 14px; border-bottom: 2px solid #0a2463; padding-bottom: 10px; }
-      .sheet-card { box-shadow: none !important; border: 2px solid #0a2463 !important; }
-      .cell-inp { border: none !important; padding: 3px !important; }
+      .print-only { display: block !important; margin-bottom: 14px; border-bottom: 2px solid #081e4f; padding-bottom: 10px; }
+      .luxury-card { box-shadow: none !important; border: 1px solid #cbd5e1 !important; }
+      .cell-inp { border: none !important; padding: 2px !important; }
     }
   </style>
 </head>
 <body>
 
-  <!-- ================= 1. CONFIDENTIAL LOGIN (WHITE & ROYAL BLUE) ================= -->
+  <!-- ================= 1. CONFIDENTIAL LOGIN ================= -->
   <section id="authScreen">
     <div class="auth-card">
       <div class="logo-center">
         <div class="logo-slot" id="loginLogoSlot"></div>
         <h1 class="brand-font" id="loginBrandName" style="font-size:25px; color:var(--navy); margin-top:10px;">GOLAN INTERNATIONAL</h1>
-        <div id="loginBrandSub" style="font-size:10.5px; font-weight:700; letter-spacing:2px; color:var(--blue); text-transform:uppercase; margin-top:2px;">Executive Aviation Ledger</div>
+        <div id="loginBrandSub" style="font-size:10px; font-weight:700; letter-spacing:2px; color:var(--blue); text-transform:uppercase; margin-top:3px;">Executive Aviation Ledger</div>
       </div>
 
       <div id="authError" class="auth-err hidden"></div>
@@ -350,7 +363,7 @@
     </div>
   </section>
 
-  <!-- ================= 2. MAIN EXECUTIVE LEDGER (PAPER STRUCTURE) ================= -->
+  <!-- ================= 2. MAIN EXECUTIVE LEDGER ================= -->
   <section id="appScreen" class="hidden">
     <header class="topbar no-print">
       <div class="topbar-inner">
@@ -363,13 +376,17 @@
         </div>
 
         <div class="top-actions">
-          <div class="user-pill">
+          <div class="status-chip" title="Database Sync Status" onclick="openSettingsModal('tabCloud')" style="cursor:pointer;">
+            <span id="cloudDot" class="dot-local"></span>
+            <span id="cloudLabel">Local Storage</span>
+          </div>
+          <div class="status-chip">
             <span class="dot-live"></span>
             <span id="activeUserEmail"></span>
           </div>
           <button class="btn btn-outline" onclick="openSettingsModal()">⚙ Settings</button>
           <button class="btn btn-outline" onclick="exportCSV()">⬇ Excel</button>
-          <button class="btn btn-outline" onclick="window.print()">🖨 Print / PDF</button>
+          <button class="btn btn-outline" onclick="window.print()">🖨 Print</button>
           <button class="btn btn-danger" onclick="logout()">🔒 Lock</button>
         </div>
       </div>
@@ -382,7 +399,7 @@
           <div style="display:flex; align-items:center; gap:12px;">
             <div class="logo-slot" id="printLogoSlot"></div>
             <div>
-              <h1 class="brand-font" id="printBrandName" style="font-size:22px; color:#0a2463;">GOLAN INTERNATIONAL</h1>
+              <h1 class="brand-font" id="printBrandName" style="font-size:22px; color:#081e4f;">GOLAN INTERNATIONAL</h1>
               <div id="printBrandSub" style="font-size:11px; color:#1d4ed8;">Executive Flight &amp; Bank Receipt Ledger</div>
             </div>
           </div>
@@ -393,78 +410,87 @@
         </div>
       </div>
 
-      <!-- COMPACT KPI STRIP -->
+      <!-- KPI STRIP -->
       <div class="kpi-strip">
         <div class="kpi-box">
           <div class="kpi-lbl">Total Amount</div>
           <div class="kpi-val" id="kpiTotal">0</div>
+          <div class="kpi-sub" id="kpiEntries">0 Flight Rows</div>
         </div>
-        <div class="kpi-box" style="border-left-color:var(--green);">
+        <div class="kpi-box" style="border-top-color:var(--green);">
           <div class="kpi-lbl">Receive Amount</div>
           <div class="kpi-val" style="color:var(--green);" id="kpiReceived">0</div>
+          <div class="kpi-sub">Total Collected</div>
         </div>
-        <div class="kpi-box" style="border-left-color:var(--amber);">
+        <div class="kpi-box" style="border-top-color:var(--amber);">
           <div class="kpi-lbl">Remaining Balance</div>
           <div class="kpi-val" style="color:var(--amber);" id="kpiRemaining">0</div>
+          <div class="kpi-sub">Pending Balance</div>
         </div>
-        <div class="kpi-box" style="border-left-color:var(--navy);">
+        <div class="kpi-box" style="border-top-color:var(--navy);">
           <div class="kpi-lbl">Account Receive (Bank)</div>
           <div class="kpi-val" id="kpiBankTotal">0</div>
+          <div class="kpi-sub" id="kpiBankCount">0 Bank Entries</div>
         </div>
       </div>
 
-      <!-- UNIFIED 2-PART PAPER LEDGER SHEET -->
-      <div class="sheet-card">
-        <!-- PART 1 HEADER -->
-        <div class="section-bar">
-          <div class="section-title">Flight Ledger Register (Direct Auto-Calculate)</div>
+      <!-- SECTION 1: FLIGHT LEDGER (ZERO HORIZONTAL SCROLLBAR ON DESKTOP) -->
+      <div class="luxury-card">
+        <div class="card-bar">
+          <div>
+            <div class="card-title">01. Flight &amp; Passenger Ledger</div>
+            <div class="card-sub">Direct Auto-Calculate Register — Type directly in any cell</div>
+          </div>
           <div class="tools no-print">
-            <input type="text" id="searchFlight" class="input" style="width:210px; padding:6px 10px;" placeholder="Search Name, PNR, Flight..." oninput="renderFlights()" />
+            <input type="text" id="searchFlight" class="input" style="width:200px;" placeholder="Search Name, PNR, Flight..." oninput="renderFlights()" />
             <button class="btn btn-blue" onclick="addFlightRow()">+ Add New Row</button>
           </div>
         </div>
 
-        <!-- PART 1 TABLE (EXACT PAPER COLUMNS) -->
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th style="width:72px;">SR No</th>
-                <th style="min-width:155px;">Name</th>
-                <th style="width:115px;">PNR</th>
-                <th style="min-width:140px;">Flight Name</th>
-                <th style="width:130px;">Date</th>
-                <th style="width:125px; text-align:right;">Total Amount</th>
-                <th style="width:125px; text-align:right;">Receive Amount</th>
-                <th style="width:125px; text-align:right;">Remaining</th>
-                <th style="width:90px;">Status</th>
-                <th class="no-print" style="width:120px;">Action</th>
+                <th style="width:5%;">SR</th>
+                <th style="width:16%;">Name</th>
+                <th style="width:10%;">PNR</th>
+                <th style="width:14%;">Flight Name</th>
+                <th style="width:12%;">Date</th>
+                <th style="width:10%; text-align:right;">Total</th>
+                <th style="width:10%; text-align:right;">Receive</th>
+                <th style="width:10%; text-align:right;">Remaining</th>
+                <th style="width:6%;">Status</th>
+                <th class="no-print" style="width:7%;">Action</th>
               </tr>
             </thead>
             <tbody id="flightTableBody"></tbody>
           </table>
         </div>
+      </div>
 
-        <!-- HORIZONTAL PAPER DIVIDER -> PART 2 HEADER -->
-        <div class="sheet-divider">
-          <div class="section-title">Account Receive • From (Bank Account) • Time</div>
+      <!-- SECTION 2: ACCOUNT RECEIVE / FROM BANK ACCOUNT / TIME -->
+      <div class="luxury-card">
+        <div class="card-bar">
+          <div>
+            <div class="card-title">02. Account Receive &amp; Bank Log</div>
+            <div class="card-sub">Account Receive • From (Bank Account) • Time • Linked PNR</div>
+          </div>
           <div class="tools no-print">
-            <input type="text" id="searchBank" class="input" style="width:210px; padding:6px 10px;" placeholder="Search Bank, PNR, Time..." oninput="renderBanks()" />
+            <input type="text" id="searchBank" class="input" style="width:200px;" placeholder="Search Bank, PNR, Time..." oninput="renderBanks()" />
             <button class="btn btn-navy" onclick="addBankRow()">+ Add Bank Row</button>
           </div>
         </div>
 
-        <!-- PART 2 TABLE (EXACT PAPER COLUMNS) -->
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th style="width:65px;">#</th>
-                <th style="width:160px; text-align:right;">Account Receive</th>
-                <th style="min-width:230px;">From <span style="font-weight:400; opacity:0.85;">(Bank Account)</span></th>
-                <th style="width:185px;">Time</th>
-                <th style="min-width:165px;">Linked PNR / Name</th>
-                <th class="no-print" style="width:75px;">Action</th>
+                <th style="width:5%;">#</th>
+                <th style="width:18%; text-align:right;">Account Receive</th>
+                <th style="width:32%;">From (Bank Account)</th>
+                <th style="width:20%;">Time</th>
+                <th style="width:18%;">Linked PNR / Name</th>
+                <th class="no-print" style="width:7%;">Action</th>
               </tr>
             </thead>
             <tbody id="bankTableBody"></tbody>
@@ -474,16 +500,16 @@
     </div>
   </section>
 
-  <!-- ================= MODAL: RECEIVE PAYMENT (AUTO-SYNC TO BOTTOM) ================= -->
+  <!-- ================= MODAL: RECEIVE PAYMENT ================= -->
   <div id="payModal" class="modal-bg hidden">
-    <div class="modal" style="max-width:430px;">
+    <div class="modal" style="max-width:420px;">
       <div class="modal-head">
-        <h3 class="brand-font" style="font-size:19px; color:var(--navy);">Receive Payment &amp; Sync to Bank</h3>
+        <h3 class="brand-font" style="font-size:18px; color:var(--navy);">Receive Payment &amp; Sync</h3>
         <button class="btn btn-outline btn-xs" onclick="closeModal('payModal')">✕</button>
       </div>
       <form id="payForm">
         <input type="hidden" id="pFlightId" />
-        <div id="paySummary" style="font-size:12.5px; background:var(--blue-soft); border:1px solid var(--blue-border); padding:10px; border-radius:7px; margin-bottom:12px;"></div>
+        <div id="paySummary" style="font-size:12px; background:var(--blue-soft); border:1px solid var(--blue-border); padding:10px; border-radius:8px; margin-bottom:12px;"></div>
         <div style="margin-bottom:12px;"><label class="label">Account Receive (Amount)</label><input type="number" step="0.01" id="pAmount" class="input" required /></div>
         <div style="margin-bottom:12px;"><label class="label">From (Bank Account)</label><input type="text" id="pBank" class="input" placeholder="e.g. Meezan Bank / HBL / Cash" required /></div>
         <div style="margin-bottom:16px;"><label class="label">Time</label><input type="text" id="pTime" class="input" required /></div>
@@ -495,29 +521,30 @@
     </div>
   </div>
 
-  <!-- ================= MODAL: MASTER SETTINGS ================= -->
+  <!-- ================= MODAL: MASTER SETTINGS + CLOUD BACKEND ================= -->
   <div id="settingsModal" class="modal-bg hidden">
     <div class="modal">
       <div class="modal-head">
-        <h3 class="brand-font" style="font-size:20px; color:var(--navy);">⚙ All System Settings</h3>
+        <h3 class="brand-font" style="font-size:20px; color:var(--navy);">⚙ Executive System Settings</h3>
         <button class="btn btn-outline btn-xs" onclick="closeModal('settingsModal')">✕</button>
       </div>
 
       <div class="tabs">
-        <button class="tab-btn active" onclick="switchTab('tabBrand', this)">Logo &amp; Brand</button>
-        <button class="tab-btn" onclick="switchTab('tabGmails', this)">Authorized Gmails</button>
-        <button class="tab-btn" onclick="switchTab('tabSecurity', this)">Password</button>
-        <button class="tab-btn" onclick="switchTab('tabBackup', this)">Backup &amp; Data</button>
+        <button class="tab-btn active" data-tab="tabBrand" onclick="switchTab('tabBrand', this)">Logo &amp; Brand</button>
+        <button class="tab-btn" data-tab="tabCloud" onclick="switchTab('tabCloud', this)">☁ Cloud Backend</button>
+        <button class="tab-btn" data-tab="tabGmails" onclick="switchTab('tabGmails', this)">Authorized Gmails</button>
+        <button class="tab-btn" data-tab="tabSecurity" onclick="switchTab('tabSecurity', this)">Password</button>
+        <button class="tab-btn" data-tab="tabBackup" onclick="switchTab('tabBackup', this)">Backup</button>
       </div>
 
       <!-- TAB 1: LOGO & BRAND -->
       <div id="tabBrand" class="tab-pane">
-        <div style="display:flex; align-items:center; gap:14px; margin-bottom:14px; padding:12px; border-radius:8px; background:#f8fafc; border:1px solid var(--border);">
+        <div style="display:flex; align-items:center; gap:14px; margin-bottom:14px; padding:12px; border-radius:10px; background:#f8fafc; border:1px solid var(--border);">
           <div class="logo-slot" id="settingsLogoPreview"></div>
           <div style="flex:1;">
             <label class="label">Upload Custom GOLAN Logo</label>
             <input type="file" accept="image/*" class="input" style="padding:6px;" onchange="handleLogoUpload(event)" />
-            <button type="button" class="btn btn-outline btn-xs" style="margin-top:7px;" onclick="resetDefaultLogo()">Reset Default Blue &amp; White Logo</button>
+            <button type="button" class="btn btn-outline btn-xs" style="margin-top:7px;" onclick="resetDefaultLogo()">Reset Default Royal Crest</button>
           </div>
         </div>
         <form id="brandForm">
@@ -532,7 +559,25 @@
         </form>
       </div>
 
-      <!-- TAB 2: AUTHORIZED GMAILS -->
+      <!-- TAB 2: CLOUD BACKEND (LIVE SHARED DATABASE) -->
+      <div id="tabCloud" class="tab-pane hidden">
+        <div style="padding:12px; border-radius:8px; background:var(--blue-soft); border:1px solid var(--blue-border); margin-bottom:14px; font-size:12px; line-height:1.55;">
+          <strong>Data Save Info:</strong> Default mein data is browser (<code>localStorage</code>) mein save hota hai. Agar aap chahte hain ke aap ke <strong>teeno Gmail accounts (alag-alag mobiles/PCs)</strong> par ek hi live data save &amp; sync ho, to apna free <strong>Firebase Realtime Database URL</strong> neeche paste karein:
+        </div>
+        <form id="cloudForm">
+          <div style="margin-bottom:12px;">
+            <label class="label">Firebase Realtime Database URL</label>
+            <input type="url" id="cloudDbUrl" class="input" placeholder="https://your-project-default-rtdb.firebaseio.com" />
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="submit" class="btn btn-blue">Connect &amp; Sync Cloud</button>
+            <button type="button" class="btn btn-outline" onclick="pullFromCloud(true)">⬇ Pull Latest From Cloud</button>
+            <button type="button" class="btn btn-danger" onclick="disconnectCloud()">Disconnect Cloud</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- TAB 3: AUTHORIZED GMAILS -->
       <div id="tabGmails" class="tab-pane hidden">
         <form id="addGmailForm" style="display:flex; gap:8px; margin-bottom:12px;">
           <input type="email" id="newGmailInput" class="input" placeholder="Add new Gmail ID..." required />
@@ -541,7 +586,7 @@
         <div id="gmailListContainer"></div>
       </div>
 
-      <!-- TAB 3: PASSWORD -->
+      <!-- TAB 4: PASSWORD -->
       <div id="tabSecurity" class="tab-pane hidden">
         <form id="passwordForm">
           <div style="margin-bottom:10px;"><label class="label">Current Password</label><input type="password" id="curPass" class="input" required /></div>
@@ -551,7 +596,7 @@
         </form>
       </div>
 
-      <!-- TAB 4: BACKUP -->
+      <!-- TAB 5: BACKUP -->
       <div id="tabBackup" class="tab-pane hidden">
         <div style="display:grid; gap:10px;">
           <div style="padding:12px; border-radius:8px; background:#f8fafc; border:1px solid var(--border);">
@@ -578,6 +623,7 @@
       EMAILS: 'golan_emails_v2',
       PASS: 'golan_pass_v2',
       BRAND: 'golan_brand_v3',
+      CLOUD: 'golan_cloud_url_v1',
       SESSION: 'golan_session_v2',
       FLIGHTS: 'golan_flights_v2',
       BANKS: 'golan_banks_v2'
@@ -601,35 +647,33 @@
 
     let authorizedEmails = JSON.parse(localStorage.getItem(KEYS.EMAILS));
     let brand = Object.assign({}, DEFAULT_BRAND, JSON.parse(localStorage.getItem(KEYS.BRAND)));
+    let cloudUrl = localStorage.getItem(KEYS.CLOUD) || '';
     let flights = JSON.parse(localStorage.getItem(KEYS.FLIGHTS) || '[]');
     let banks = JSON.parse(localStorage.getItem(KEYS.BANKS) || '[]');
+    let cloudPushTimer = null;
 
     const esc = (s) => String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
     const fmtNum = (n) => {
       const val = Number(n || 0).toLocaleString('en-US', { maximumFractionDigits: 2 });
       return brand.currency ? `${brand.currency} ${val}` : val;
     };
-    const nowTimeStr = () => new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) + ' (' + new Date().toLocaleDateString() + ')';
+    const nowTimeStr = () => new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) + ' • ' + new Date().toLocaleDateString();
 
-    // UNIQUE-ID ROYAL BLUE & WHITE GOLAN CREST SVG (NEVER TURNS BLACK)
     function royalBlueLogoSvg(size, uid) {
       return `<svg width="${size}" height="${size}" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <linearGradient id="bg_${uid}" x1="0" y1="0" x2="120" y2="120" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#1D4ED8"/>
-            <stop offset="100%" stop-color="#071947"/>
+            <stop offset="0%" stop-color="#2563EB"/>
+            <stop offset="100%" stop-color="#06163B"/>
           </linearGradient>
         </defs>
-        <circle cx="60" cy="60" r="56" fill="url(#bg_${uid})" stroke="#FFFFFF" stroke-width="3"/>
-        <circle cx="60" cy="60" r="49" stroke="#93C5FD" stroke-width="1.2"/>
-        <!-- Aviation Wings -->
+        <circle cx="60" cy="60" r="56" fill="url(#bg_${uid})" stroke="#D4AF37" stroke-width="3"/>
+        <circle cx="60" cy="60" r="49" stroke="#93C5FD" stroke-width="1"/>
         <path d="M13 53L39 59L35 64L17 59L13 53Z" fill="#FFFFFF"/>
         <path d="M107 53L81 59L85 64L103 59L107 53Z" fill="#FFFFFF"/>
-        <!-- Crown -->
         <path d="M47 33L53 24L60 30L67 24L73 33H47Z" fill="#FDE047"/>
-        <!-- Sharp Monogram G -->
         <path d="M74 49C70.5 44.8 65.5 42.5 59.5 42.5C49.3 42.5 41.5 50.2 41.5 60.5C41.5 70.8 49.3 78.5 59.8 78.5C69.2 78.5 76.2 72.4 77.2 62.5H59.5V56.8H84V60.8C84 75.2 73.6 85 59.8 85C45.4 85 34.5 74.4 34.5 60.5C34.5 46.6 45.4 36 59.5 36C67.8 36 74.9 39.4 79.4 45.2L74 49Z" fill="#FFFFFF"/>
-        <path d="M43 92H77" stroke="#93C5FD" stroke-width="2" stroke-linecap="round"/>
+        <path d="M43 92H77" stroke="#D4AF37" stroke-width="2" stroke-linecap="round"/>
       </svg>`;
     }
 
@@ -646,6 +690,16 @@
 
       ['loginBrandName', 'topBrandName', 'printBrandName'].forEach(id => document.getElementById(id).textContent = brand.name);
       ['loginBrandSub', 'topBrandSub', 'printBrandSub'].forEach(id => document.getElementById(id).textContent = brand.sub);
+
+      const dot = document.getElementById('cloudDot');
+      const lbl = document.getElementById('cloudLabel');
+      if (cloudUrl) {
+        dot.className = 'dot-live';
+        lbl.textContent = 'Cloud Synced';
+      } else {
+        dot.className = 'dot-local';
+        lbl.textContent = 'Local Storage';
+      }
     }
 
     function showToast(msg) {
@@ -671,7 +725,8 @@
         document.getElementById('activeUserEmail').textContent = user;
         document.getElementById('printUser').textContent = user;
         document.getElementById('printDate').textContent = new Date().toLocaleString();
-        if (flights.length === 0) addFlightRow(true);
+        if (cloudUrl) pullFromCloud(false);
+        else if (flights.length === 0) addFlightRow(true);
         else renderAll();
       } else {
         document.getElementById('authScreen').classList.remove('hidden');
@@ -699,17 +754,58 @@
 
     function logout() { sessionStorage.removeItem(KEYS.SESSION); checkAuth(); }
 
-    // ================= AUTO INLINE LEDGER ENGINE =================
+    // ================= CLOUD BACKEND SYNC (FIREBASE RTDB REST) =================
+    function cleanCloudBase(url) {
+      return url.trim().replace(/\/+$/, '');
+    }
+
+    async function pushToCloud() {
+      if (!cloudUrl) return;
+      try {
+        await fetch(`${cleanCloudBase(cloudUrl)}/golanLedger.json`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ flights, banks, updatedAt: Date.now() })
+        });
+      } catch (err) {
+        console.warn('Cloud sync error:', err);
+      }
+    }
+
+    async function pullFromCloud(notify = true) {
+      if (!cloudUrl) return;
+      try {
+        const res = await fetch(`${cleanCloudBase(cloudUrl)}/golanLedger.json`);
+        const data = await res.json();
+        if (data && (Array.isArray(data.flights) || Array.isArray(data.banks))) {
+          flights = data.flights || [];
+          banks = data.banks || [];
+          localStorage.setItem(KEYS.FLIGHTS, JSON.stringify(flights));
+          localStorage.setItem(KEYS.BANKS, JSON.stringify(banks));
+          renderAll();
+          if (notify) showToast('Latest data synced from Cloud!');
+        } else {
+          if (flights.length === 0) addFlightRow(true);
+          else renderAll();
+          await pushToCloud();
+        }
+      } catch (err) {
+        if (notify) alert('Could not reach Cloud Database URL. Please verify URL & Firebase Rules.');
+        renderAll();
+      }
+    }
+
+    // ================= STORAGE & AUTO-SAVE =================
     function saveStorageOnly() {
       localStorage.setItem(KEYS.FLIGHTS, JSON.stringify(flights));
       localStorage.setItem(KEYS.BANKS, JSON.stringify(banks));
+      if (cloudUrl) {
+        clearTimeout(cloudPushTimer);
+        cloudPushTimer = setTimeout(pushToCloud, 700);
+      }
     }
 
-    function saveData() {
-      saveStorageOnly();
-      renderAll();
-    }
-
+    function saveData() { saveStorageOnly(); renderAll(); }
     function renderAll() { renderKPIs(); renderFlights(); renderBanks(); }
 
     function renderKPIs() {
@@ -720,21 +816,21 @@
       document.getElementById('kpiReceived').textContent = fmtNum(recv);
       document.getElementById('kpiRemaining').textContent = fmtNum(total - recv);
       document.getElementById('kpiBankTotal').textContent = fmtNum(bankSum);
+      document.getElementById('kpiEntries').textContent = `${flights.length} Flight Row${flights.length === 1 ? '' : 's'}`;
+      document.getElementById('kpiBankCount').textContent = `${banks.length} Bank Entr${banks.length === 1 ? 'y' : 'ies'}`;
     }
 
+    // ================= SECTION 1: FLIGHT LEDGER =================
     function addFlightRow(silent = false) {
       flights.push({
         id: 'FL-' + Date.now() + Math.floor(Math.random() * 100),
         sr: String(flights.length + 1).padStart(2, '0'),
-        name: '',
-        pnr: '',
-        flight: '',
+        name: '', pnr: '', flight: '',
         date: new Date().toISOString().slice(0, 10),
-        total: '',
-        receive: ''
+        total: '', receive: ''
       });
       saveData();
-      if (!silent) showToast('New flight row added — type directly!');
+      if (!silent) showToast('New flight row added!');
     }
 
     function updateFlightCell(id, field, val) {
@@ -743,7 +839,6 @@
       f[field] = field === 'pnr' ? val.toUpperCase() : val;
       saveStorageOnly();
 
-      // Update live Remaining, Status & KPIs WITHOUT re-rendering input focus
       if (field === 'total' || field === 'receive') {
         const rem = Number(f.total || 0) - Number(f.receive || 0);
         const remEl = document.getElementById('rem_' + id);
@@ -753,15 +848,10 @@
           remEl.style.color = rem > 0 ? 'var(--amber)' : 'var(--green)';
         }
         if (stEl) {
-          if (Number(f.total || 0) === 0 && Number(f.receive || 0) === 0) {
-            stEl.innerHTML = '<span class="pill p-unpaid">New</span>';
-          } else if (rem <= 0) {
-            stEl.innerHTML = '<span class="pill p-paid">Paid</span>';
-          } else if (Number(f.receive || 0) > 0) {
-            stEl.innerHTML = '<span class="pill p-part">Partial</span>';
-          } else {
-            stEl.innerHTML = '<span class="pill p-unpaid">Unpaid</span>';
-          }
+          if (Number(f.total || 0) === 0 && Number(f.receive || 0) === 0) stEl.innerHTML = '<span class="pill p-unpaid">New</span>';
+          else if (rem <= 0) stEl.innerHTML = '<span class="pill p-paid">Paid</span>';
+          else if (Number(f.receive || 0) > 0) stEl.innerHTML = '<span class="pill p-part">Part</span>';
+          else stEl.innerHTML = '<span class="pill p-unpaid">Due</span>';
         }
         renderKPIs();
       }
@@ -770,8 +860,7 @@
     function deleteFlight(id) {
       if (!confirm('Delete this flight row?')) return;
       flights = flights.filter(f => f.id !== id);
-      saveData();
-      showToast('Row deleted.');
+      saveData(); showToast('Row deleted.');
     }
 
     function renderFlights() {
@@ -780,18 +869,16 @@
       const filtered = flights.filter(f => !q || [f.sr, f.name, f.pnr, f.flight, f.date].some(v => String(v || '').toLowerCase().includes(q)));
 
       if (!filtered.length) {
-        tbody.innerHTML = `<tr><td colspan="10" style="text-align:center; padding:24px; color:var(--muted);">No matching flight rows. Click <strong>+ Add New Row</strong>.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="10" style="text-align:center; padding:22px; color:var(--muted);">No matching flight rows. Click <strong>+ Add New Row</strong>.</td></tr>`;
         return;
       }
 
       tbody.innerHTML = filtered.map(f => {
-        const t = Number(f.total || 0);
-        const r = Number(f.receive || 0);
-        const rem = t - r;
-        let pill = '<span class="pill p-unpaid">Unpaid</span>';
+        const t = Number(f.total || 0), r = Number(f.receive || 0), rem = t - r;
+        let pill = '<span class="pill p-unpaid">Due</span>';
         if (t === 0 && r === 0) pill = '<span class="pill p-unpaid">New</span>';
         else if (rem <= 0) pill = '<span class="pill p-paid">Paid</span>';
-        else if (r > 0) pill = '<span class="pill p-part">Partial</span>';
+        else if (r > 0) pill = '<span class="pill p-part">Part</span>';
 
         return `<tr>
           <td><input class="cell-inp" value="${esc(f.sr)}" oninput="updateFlightCell('${f.id}','sr',this.value)" /></td>
@@ -804,24 +891,17 @@
           <td class="rem-cell" id="rem_${f.id}" style="color:${rem > 0 ? 'var(--amber)' : 'var(--green)'};">${fmtNum(rem)}</td>
           <td id="st_${f.id}">${pill}</td>
           <td class="no-print" style="white-space:nowrap;">
-            <button class="btn btn-blue btn-xs" onclick="openPayModal('${f.id}')">Pay/Sync</button>
+            <button class="btn btn-blue btn-xs" onclick="openPayModal('${f.id}')">Pay</button>
             <button class="btn btn-danger btn-xs" onclick="deleteFlight('${f.id}')">✕</button>
           </td>
         </tr>`;
       }).join('');
     }
 
-    // ================= PART 2: BANK LOG (AUTO + DIRECT EDITING) =================
+    // ================= SECTION 2: BANK LOG =================
     function addBankRow() {
-      banks.unshift({
-        id: 'BK-' + Date.now(),
-        amount: '',
-        from: '',
-        time: nowTimeStr(),
-        ref: ''
-      });
-      saveData();
-      showToast('New bank receipt row added!');
+      banks.unshift({ id: 'BK-' + Date.now(), amount: '', from: '', time: nowTimeStr(), ref: '' });
+      saveData(); showToast('New bank receipt row added!');
     }
 
     function updateBankCell(id, field, val) {
@@ -835,8 +915,7 @@
     function deleteBank(id) {
       if (!confirm('Delete this bank receipt row?')) return;
       banks = banks.filter(b => b.id !== id);
-      saveData();
-      showToast('Bank row deleted.');
+      saveData(); showToast('Bank row deleted.');
     }
 
     function renderBanks() {
@@ -845,21 +924,21 @@
       const filtered = banks.filter(b => !q || [b.amount, b.from, b.time, b.ref].some(v => String(v || '').toLowerCase().includes(q)));
 
       if (!filtered.length) {
-        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:22px; color:var(--muted);">No bank entries yet. Click <strong>Pay/Sync</strong> on any flight row or <strong>+ Add Bank Row</strong>.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:20px; color:var(--muted);">No bank entries yet. Click <strong>Pay</strong> on any flight row or <strong>+ Add Bank Row</strong>.</td></tr>`;
         return;
       }
 
       tbody.innerHTML = filtered.map((b, i) => `<tr>
-        <td style="padding-left:12px; font-weight:700; color:var(--navy);">${i + 1}</td>
+        <td style="padding-left:10px; font-weight:700; color:var(--navy);">${i + 1}</td>
         <td><input type="number" step="0.01" class="cell-inp cell-num" style="color:var(--green);" placeholder="0" value="${esc(b.amount)}" oninput="updateBankCell('${b.id}','amount',this.value)" /></td>
         <td><input class="cell-inp" placeholder="Bank Account Name" value="${esc(b.from)}" oninput="updateBankCell('${b.id}','from',this.value)" /></td>
         <td><input class="cell-inp" placeholder="Time" value="${esc(b.time)}" oninput="updateBankCell('${b.id}','time',this.value)" /></td>
-        <td><input class="cell-inp cell-pnr" placeholder="PNR / Client" value="${esc(b.ref)}" oninput="updateBankCell('${b.id}','ref',this.value)" /></td>
+        <td><input class="cell-inp cell-pnr" placeholder="PNR / Name" value="${esc(b.ref)}" oninput="updateBankCell('${b.id}','ref',this.value)" /></td>
         <td class="no-print"><button class="btn btn-danger btn-xs" onclick="deleteBank('${b.id}')">✕</button></td>
       </tr>`).join('');
     }
 
-    // ================= PAY & AUTO-SYNC MODAL =================
+    // ================= PAY MODAL =================
     function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
 
     function openPayModal(flightId) {
@@ -881,24 +960,23 @@
       if (!f || amt <= 0) return alert('Enter a valid amount.');
       f.receive = Number(f.receive || 0) + amt;
       banks.unshift({
-        id: 'BK-' + Date.now(),
-        amount: amt,
+        id: 'BK-' + Date.now(), amount: amt,
         from: document.getElementById('pBank').value.trim(),
         time: document.getElementById('pTime').value.trim(),
         ref: `${f.pnr || ''} ${f.name ? '(' + f.name + ')' : ''}`.trim()
       });
-      saveData();
-      closeModal('payModal');
-      showToast('Payment added & auto-synced to Bank Log!');
+      saveData(); closeModal('payModal'); showToast('Payment synced to Bank Log!');
     });
 
-    // ================= MASTER SETTINGS =================
-    function openSettingsModal() {
+    // ================= SETTINGS =================
+    function openSettingsModal(defaultTab = 'tabBrand') {
       document.getElementById('setBrandName').value = brand.name;
       document.getElementById('setBrandSub').value = brand.sub;
       document.getElementById('setCurrency').value = brand.currency || '';
-      applyBrandUI();
-      renderGmailList();
+      document.getElementById('cloudDbUrl').value = cloudUrl;
+      applyBrandUI(); renderGmailList();
+      const btn = document.querySelector(`.tab-btn[data-tab="${defaultTab}"]`);
+      if (btn) switchTab(defaultTab, btn);
       document.getElementById('settingsModal').classList.remove('hidden');
     }
 
@@ -907,6 +985,25 @@
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
       document.getElementById(tabId).classList.remove('hidden');
       btn.classList.add('active');
+    }
+
+    document.getElementById('cloudForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const url = cleanCloudBase(document.getElementById('cloudDbUrl').value);
+      if (!url) return;
+      cloudUrl = url;
+      localStorage.setItem(KEYS.CLOUD, cloudUrl);
+      applyBrandUI();
+      await pushToCloud();
+      showToast('Connected & Synced to Cloud Database!');
+    });
+
+    function disconnectCloud() {
+      cloudUrl = '';
+      localStorage.removeItem(KEYS.CLOUD);
+      document.getElementById('cloudDbUrl').value = '';
+      applyBrandUI();
+      showToast('Switched to Local Storage.');
     }
 
     function handleLogoUpload(e) {
@@ -924,7 +1021,7 @@
     function resetDefaultLogo() {
       brand.customLogo = '';
       localStorage.setItem(KEYS.BRAND, JSON.stringify(brand));
-      applyBrandUI(); showToast('Default Blue & White logo restored!');
+      applyBrandUI(); showToast('Default Royal Crest restored!');
     }
 
     document.getElementById('brandForm').addEventListener('submit', function(e) {
