@@ -2,973 +2,1196 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LEDGER SYSTEM — GOLAN TRAVELS</title>
+  <title>GOLAN INTERNATIONAL TRAVELS & TOURS | Ledger System</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg:#f3f6fb; --white:#ffffff; --navy:#061a40; --royal:#1a4fd6;
-      --ice:#eef4ff; --ice-b:#d5e3ff; --gold:#c9a227; --border:#e1e8f2;
-      --text:#0b1528; --muted:#5c6b84; --green:#059669; --amber:#b45309; --red:#dc2626;
+      --navy: #0B132B;
+      --navy-light: #1C2541;
+      --gold: #C9A227;
+      --gold-soft: #E5C158;
+      --gold-bg: #FBF7EB;
+      --ivory: #F8F6F0;
+      --white: #FFFFFF;
+      --text: #1E293B;
+      --muted: #64748B;
+      --border: #E2E8F0;
+      --danger: #991B1B;
+      --danger-bg: #FEF2F2;
+      --success: #065F46;
+      --success-bg: #ECFDF5;
+      --shadow: 0 10px 30px rgba(11, 19, 43, 0.08);
     }
-    *{box-sizing:border-box;margin:0;padding:0}
-    body{-webkit-font-smoothing:antialiased;font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);color:var(--text);font-size:13px;min-height:100vh}
-    .serif{font-family:'Cinzel',Georgia,serif}
-    .hidden{display:none!important}
-    .input{width:100%;background:var(--white);border:1px solid #cbd5e1;color:var(--text);padding:9px 12px;border-radius:8px;font-size:13px;font-family:inherit;outline:none}
-    .input:focus{border-color:var(--royal);box-shadow:0 0 0 3px rgba(26,79,214,0.12)}
-    .label{display:block;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:var(--navy);margin-bottom:5px}
-    .btn{border:1px solid transparent;cursor:pointer;border-radius:8px;font-family:inherit;font-weight:600;font-size:12px;padding:8px 14px;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;transition:.15s}
-    .btn-royal{background:linear-gradient(135deg,#1e56e8,#0d2b6b);color:#fff;box-shadow:0 4px 12px rgba(13,43,107,.2)}
-    .btn-royal:hover{filter:brightness(1.08);transform:translateY(-1px)}
-    .btn-gold{background:linear-gradient(135deg,#dfbc4a,#b88f1c);color:#091326;font-weight:700}
-    .btn-outline{background:#fff;border-color:#cbd5e1;color:var(--navy)}
-    .btn-outline:hover{background:var(--ice);border-color:var(--royal)}
-    .btn-danger{background:#fef2f2;border-color:#fecaca;color:var(--red)}
-    .btn-xs{padding:4px 8px;font-size:11px;border-radius:6px}
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--ivory);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    h1, h2, h3, .serif { font-family: 'Playfair Display', serif; }
 
-    /* LOGIN */
-    #authScreen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(circle at 18% 15%,rgba(201,162,39,.18),transparent 38%),linear-gradient(135deg,#04102b,#09245c 52%,#1341a8)}
-    .auth-card{width:100%;max-width:400px;background:#fff;border-radius:16px;padding:34px 30px;box-shadow:0 30px 80px rgba(2,10,32,.55);border-top:4px solid var(--gold)}
-    .logo-center{display:flex;flex-direction:column;align-items:center;text-align:center;margin-bottom:22px}
-    .logo-slot img{object-fit:contain;border-radius:50%;border:2px solid var(--gold);background:#fff}
-    .pass-wrap{position:relative}
-    .pass-toggle{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--royal);cursor:pointer;font-size:10.5px;font-weight:700}
-    .auth-err{background:#fef2f2;border:1px solid #fecaca;color:var(--red);font-size:12px;padding:9px 12px;border-radius:8px;margin-bottom:14px}
+    /* LOGIN SCREEN */
+    #loginScreen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at top right, #1C2541, #0B132B 70%);
+      padding: 20px;
+    }
+    .login-card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--white);
+      border-radius: 16px;
+      padding: 40px 34px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.35);
+      border-top: 5px solid var(--gold);
+    }
+    .brand-badge {
+      display: inline-block;
+      background: var(--gold-bg);
+      color: #8A6B11;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      padding: 6px 12px;
+      border-radius: 99px;
+      margin-bottom: 14px;
+    }
+    .login-title { font-size: 24px; color: var(--navy); line-height: 1.25; }
+    .login-sub { font-size: 13px; color: var(--muted); margin-top: 6px; margin-bottom: 26px; }
 
-    /* TOPBAR */
-    .topbar{background:linear-gradient(90deg,#041230,#0a255e 55%,#123c9c);color:#fff;padding:10px 22px;border-bottom:2px solid var(--gold);box-shadow:0 4px 18px rgba(4,18,48,.18);position:sticky;top:0;z-index:40}
-    .topbar-inner{max-width:1440px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-    .brand-row{display:flex;align-items:center;gap:12px;cursor:pointer;transition:opacity .15s}
-    .brand-row:hover{opacity:.9}
-    .brand-title{font-size:19px;font-weight:700;letter-spacing:1.4px;color:#fff;line-height:1.15}
-    .brand-sub{font-size:9.5px;font-weight:600;letter-spacing:2px;color:#dbeafe;text-transform:uppercase;margin-top:2px}
-    .top-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
-    .chip{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);font-size:11.5px;color:#fff;font-weight:500}
-    .dot-g{width:7px;height:7px;border-radius:50%;background:#34d399}
-    .dot-y{width:7px;height:7px;border-radius:50%;background:#fbbf24}
-    .container{max-width:1440px;margin:0 auto;padding:20px 22px}
+    /* FORMS & BUTTONS */
+    .form-group { margin-bottom: 16px; }
+    label { display: block; font-size: 12px; font-weight: 600; color: var(--navy); margin-bottom: 6px; }
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--text);
+      background: var(--white);
+      transition: border 0.2s;
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--gold); }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: inherit;
+    }
+    .btn-primary { background: var(--navy); color: var(--gold-soft); }
+    .btn-primary:hover { background: var(--navy-light); }
+    .btn-gold { background: linear-gradient(135deg, #C9A227, #DFBA4B); color: var(--navy); }
+    .btn-gold:hover { filter: brightness(0.96); }
+    .btn-outline { background: var(--white); border: 1.5px solid var(--border); color: var(--navy); }
+    .btn-outline:hover { border-color: var(--navy); }
+    .btn-success { background: var(--success); color: var(--white); }
+    .btn-sm { padding: 6px 11px; font-size: 12px; border-radius: 7px; }
+    .btn-block { width: 100%; padding: 13px; font-size: 14px; }
 
-    /* FOLDERS */
-    .dir-head{background:#fff;border:1px solid var(--border);border-radius:14px;padding:18px 22px;margin-bottom:18px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;box-shadow:0 4px 16px rgba(11,21,40,.04)}
-    .folders-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
-    .folder-card{background:#fff;border:1px solid var(--border);border-top:4px solid var(--royal);border-radius:14px;padding:18px 20px;box-shadow:0 6px 20px rgba(11,21,40,.05);display:flex;flex-direction:column;justify-content:space-between;transition:.16s}
-    .folder-card:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(13,43,107,.12)}
-    .folder-card.gold-top{border-top-color:var(--gold)}
-    .folder-icon{width:44px;height:44px;border-radius:10px;background:var(--ice);border:1px solid var(--ice-b);display:flex;align-items:center;justify-content:center;font-size:21px;flex-shrink:0}
-    .folder-name{font-size:16px;font-weight:800;color:var(--navy)}
-    .folder-desc{font-size:12px;color:var(--muted);margin-top:3px;line-height:1.4}
-    .folder-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:10px 0;margin:12px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
-    .f-lbl{color:var(--muted);text-transform:uppercase;font-size:9.5px;font-weight:700}
-    .f-val{font-size:13.5px;font-weight:800;color:var(--navy);margin-top:2px;font-variant-numeric:tabular-nums}
-    .folder-foot{display:flex;align-items:center;justify-content:space-between;gap:8px}
+    /* APP SHELL */
+    #appShell { display: none; min-height: 100vh; }
+    .topbar {
+      background: var(--navy);
+      color: var(--white);
+      padding: 14px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 3px solid var(--gold);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .topbar-brand h1 { font-size: 19px; color: var(--white); letter-spacing: 0.4px; }
+    .topbar-brand span { font-size: 11px; color: var(--gold-soft); letter-spacing: 1px; }
+    .topbar-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 
-    /* COUNTRIES BAR FOR VISIT VISA */
-    .country-panel{background:#fff;border:1px solid var(--ice-b);border-radius:12px;padding:14px 16px;margin-bottom:16px;box-shadow:0 3px 12px rgba(11,21,40,.04)}
-    .country-grid{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
-    .c-btn{background:var(--ice);border:1px solid var(--ice-b);color:var(--navy);padding:6px 11px;border-radius:99px;font-size:11.5px;font-weight:600;cursor:pointer;transition:.14s}
-    .c-btn:hover{background:#dbeafe;border-color:var(--royal)}
-    .c-btn.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+    .layout { display: grid; grid-template-columns: 240px 1fr; min-height: calc(100vh - 68px); }
+    .sidebar {
+      background: var(--white);
+      border-right: 1px solid var(--border);
+      padding: 22px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .nav-btn {
+      width: 100%;
+      text-align: left;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 13.5px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: inherit;
+    }
+    .nav-btn:hover { background: var(--ivory); color: var(--navy); }
+    .nav-btn.active { background: var(--navy); color: var(--gold-soft); }
+    .sidebar-note {
+      margin-top: auto;
+      padding: 12px;
+      border-radius: 10px;
+      background: var(--gold-bg);
+      border: 1px solid #EFE3B8;
+      font-size: 11.5px;
+      color: #7A5C0C;
+      line-height: 1.45;
+    }
 
-    /* LEDGER VIEW */
-    .folder-banner{background:#fff;border:1px solid var(--border);border-left:5px solid var(--gold);border-radius:12px;padding:14px 18px;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;box-shadow:0 3px 12px rgba(11,21,40,.04)}
-    .kpi-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:18px}
-    @media(max-width:820px){.kpi-strip{grid-template-columns:repeat(2,1fr)}}
-    .kpi-box{background:#fff;border:1px solid var(--border);border-top:3px solid var(--royal);border-radius:12px;padding:14px 16px;box-shadow:0 4px 14px rgba(11,21,40,.04)}
-    .kpi-lbl{font-size:10.5px;font-weight:700;text-transform:uppercase;color:var(--muted);letter-spacing:.7px}
-    .kpi-val{font-size:22px;font-weight:800;color:var(--navy);margin-top:4px;font-variant-numeric:tabular-nums}
-    .kpi-sub{font-size:11px;color:var(--muted);margin-top:2px}
+    .main { padding: 26px 30px; max-width: 1360px; width: 100%; }
+    .page-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+    .page-header h2 { font-size: 26px; color: var(--navy); }
 
-    .luxury-card{background:#fff;border:1px solid var(--border);border-radius:14px;overflow:hidden;box-shadow:0 8px 26px rgba(11,21,40,.05);margin-bottom:18px}
-    .card-bar{background:linear-gradient(180deg,#fff,#f8fafd);border-bottom:1px solid var(--border);padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-    .card-title{font-size:14.5px;font-weight:800;color:var(--navy)}
-    .card-sub{font-size:11.5px;color:var(--muted);margin-top:1px}
-    .tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+    /* KPI CARDS */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+    .kpi-card {
+      background: var(--white);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--gold);
+    }
+    .kpi-label { font-size: 12px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.6px; }
+    .kpi-value { font-size: 24px; font-weight: 700; color: var(--navy); margin-top: 8px; }
 
-    .table-wrap{width:100%;overflow-x:hidden}
-    @media(max-width:900px){.table-wrap{overflow-x:auto}}
-    table{width:100%;border-collapse:collapse;table-layout:fixed}
-    @media(max-width:900px){table{min-width:860px;table-layout:auto}}
-    th{background:var(--navy);color:#fff;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;padding:10px 6px;border-right:1px solid rgba(255,255,255,.12);text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-    th:last-child{border-right:none}
-    td{border-bottom:1px solid #edf2f7;border-right:1px solid #f1f5f9;padding:4px;vertical-align:middle;background:#fff}
-    td:last-child{border-right:none}
-    tbody tr:nth-child(even) td{background:#fafcff}
-    tbody tr:hover td{background:#eef4ff}
-    .cell-inp{width:100%;min-width:0;border:1px solid transparent;background:transparent;color:var(--text);font-family:inherit;font-size:12px;font-weight:500;padding:5px;border-radius:5px;outline:none}
-    .cell-inp:hover{border-color:var(--ice-b);background:#fff}
-    .cell-inp:focus{border-color:var(--royal);background:#fff;box-shadow:0 0 0 2px rgba(26,79,214,.12)}
-    .cell-num{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
-    .cell-pnr{text-transform:uppercase;font-weight:700;color:var(--navy)}
-    .rem-cell{padding:5px 6px;font-weight:700;text-align:right;font-variant-numeric:tabular-nums;font-size:12px;white-space:nowrap}
+    /* CARDS & TABLES */
+    .card {
+      background: var(--white);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      margin-bottom: 22px;
+    }
+    .card-head {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .card-head h3 { font-size: 18px; color: var(--navy); }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    th {
+      background: #F8FAFC;
+      color: var(--muted);
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 12px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    td { padding: 13px 16px; border-bottom: 1px solid #F1F5F9; vertical-align: middle; }
+    tr:hover td { background: #FCFBF7; }
+    .num { text-align: right; font-variant-numeric: tabular-nums; }
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 99px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+    .badge-due { background: var(--danger-bg); color: var(--danger); }
+    .badge-paid { background: var(--success-bg); color: var(--success); }
+    .badge-adv { background: #EFF6FF; color: #1D4ED8; }
+    .badge-gold { background: var(--gold-bg); color: #8A6B11; }
 
-    /* MODALS */
-    .modal-bg{position:fixed;inset:0;z-index:90;background:rgba(4,16,43,.68);display:flex;align-items:center;justify-content:center;padding:18px}
-    .modal{width:100%;max-width:650px;background:#fff;border-radius:14px;padding:22px;border-top:4px solid var(--gold);box-shadow:0 28px 80px rgba(0,0,0,.35);max-height:92vh;overflow-y:auto}
-    .modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--border)}
-    .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-    @media(max-width:600px){.grid-2{grid-template-columns:1fr}}
-    .tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px;border-bottom:1px solid var(--border);padding-bottom:10px}
-    .tab-btn{background:#f1f5f9;border:1px solid var(--border);color:var(--muted);padding:7px 11px;border-radius:7px;font-size:11.5px;font-weight:600;cursor:pointer}
-    .tab-btn.active{background:var(--navy);border-color:var(--navy);color:#fff}
-    .list-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:8px;background:#f8fafc;border:1px solid var(--border);margin-bottom:7px;font-size:12px}
-    .toast{position:fixed;bottom:20px;right:20px;z-index:120;background:var(--navy);color:#fff;padding:11px 16px;border-radius:8px;font-size:12.5px;font-weight:600;border-left:4px solid var(--gold);box-shadow:0 10px 28px rgba(0,0,0,.25)}
+    /* TOOLBAR */
+    .toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .toolbar input, .toolbar select { width: auto; min-width: 190px; padding: 8px 12px; font-size: 13px; }
 
-    .print-only{display:none}
-    @media print{
-      body{background:#fff!important}
-      .no-print,.topbar,.btn,th:last-child,td:last-child{display:none!important}
-      .print-only{display:block!important;margin-bottom:14px;border-bottom:2px solid #061a40;padding-bottom:10px}
-      .luxury-card{box-shadow:none!important;border:1px solid #cbd5e1!important}
-      .cell-inp{border:none!important;padding:2px!important}
+    /* MODAL */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 19, 43, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 540px;
+      background: var(--white);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.3);
+      max-height: 92vh;
+      overflow-y: auto;
+      border-top: 4px solid var(--gold);
+    }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+    .modal-head h3 { font-size: 20px; color: var(--navy); }
+    .close-x { background: none; border: none; font-size: 22px; cursor: pointer; color: var(--muted); }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .audit-banner {
+      background: var(--gold-bg);
+      border: 1px solid #E7D28B;
+      color: #7A5C0C;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      margin-bottom: 14px;
+    }
+
+    /* TOAST & LOADER */
+    #toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--navy);
+      color: var(--white);
+      padding: 13px 18px;
+      border-radius: 10px;
+      border-left: 4px solid var(--gold);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+      font-size: 13.5px;
+      display: none;
+      z-index: 200;
+    }
+    #loader {
+      position: fixed;
+      inset: 0;
+      background: rgba(255,255,255,0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 300;
+      font-weight: 700;
+      color: var(--navy);
+      backdrop-filter: blur(2px);
+    }
+
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidebar { flex-direction: row; overflow-x: auto; border-right: none; border-bottom: 1px solid var(--border); }
+      .sidebar-note { display: none; }
+      .grid-2 { grid-template-columns: 1fr; }
+      .main { padding: 18px; }
     }
   </style>
 </head>
 <body>
 
-  <!-- ================= PAGE 1: SECURE SIGN-IN ================= -->
-  <section id="authScreen">
-    <div class="auth-card">
-      <div class="logo-center">
-        <div class="logo-slot" id="loginLogoSlot"></div>
-        <h1 class="serif" id="loginBrandName" style="font-size:21px;color:var(--navy);margin-top:11px;letter-spacing:1.2px;">LEDGER SYSTEM</h1>
-        <div id="loginBrandSub" style="font-size:11px;font-weight:700;letter-spacing:2.4px;color:var(--royal);text-transform:uppercase;margin-top:3px;">GOLAN TRAVELS</div>
-      </div>
+  <!-- LOADER & TOAST -->
+  <div id="loader">Processing securely...</div>
+  <div id="toast"></div>
 
-      <div id="authError" class="auth-err hidden"></div>
-
-      <form id="loginForm" autocomplete="off">
-        <div style="margin-bottom:14px;">
-          <label class="label">Username (Authorized Gmail)</label>
-          <input type="email" id="loginEmail" class="input" placeholder="Enter your authorized Gmail" required />
+  <!-- LOGIN SCREEN -->
+  <section id="loginScreen">
+    <div class="login-card">
+      <div class="brand-badge">EXECUTIVE LEDGER PORTAL</div>
+      <h1 class="login-title">GOLAN INTERNATIONAL<br>TRAVELS &amp; TOURS</h1>
+      <p class="login-sub">Authorized Admin Access Only &bull; Protected by Zero-Delete Audit</p>
+      <form id="loginForm">
+        <div class="form-group">
+          <label>Admin Username</label>
+          <input type="text" id="loginUser" required placeholder="Enter username" autocomplete="username" />
         </div>
-        <div style="margin-bottom:18px;">
-          <label class="label">Password</label>
-          <div class="pass-wrap">
-            <input type="password" id="loginPassword" class="input" placeholder="Enter password" required />
-            <button type="button" class="pass-toggle" onclick="togglePass('loginPassword', this)">SHOW</button>
-          </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="loginPass" required placeholder="Enter password" autocomplete="current-password" />
         </div>
-        <button type="submit" class="btn btn-royal" style="width:100%;padding:12px;letter-spacing:.9px;text-transform:uppercase;">
-          Sign In To Dashboard →
-        </button>
+        <div id="loginError" style="color:var(--danger);font-size:12.5px;margin-bottom:12px;display:none;"></div>
+        <button type="submit" class="btn btn-primary btn-block">Sign In to Ledger System</button>
       </form>
     </div>
   </section>
 
-  <!-- ================= MAIN APP ================= -->
-  <section id="appScreen" class="hidden">
-    <header class="topbar no-print">
-      <div class="topbar-inner">
-        <!-- Clicking GOLAN Logo returns directly to Login Page -->
-        <div class="brand-row" onclick="logout()" title="Click to return to Login Page">
-          <div class="logo-slot" id="topLogoSlot"></div>
-          <div>
-            <div class="serif brand-title" id="topBrandName">LEDGER SYSTEM</div>
-            <div class="brand-sub" id="topBrandSub">GOLAN TRAVELS</div>
-          </div>
-        </div>
-
-        <div class="top-actions">
-          <div class="chip" onclick="toggleSafeLock()" style="cursor:pointer;">
-            <span id="safeDot" class="dot-g"></span>
-            <span id="safeLabel">Delete Protection: ON</span>
-          </div>
-          <div class="chip" onclick="openSettingsModal('tabCloud')" style="cursor:pointer;">
-            <span id="cloudDot" class="dot-y"></span>
-            <span id="cloudLabel">Local Saved</span>
-          </div>
-          <div class="chip"><span id="activeUserEmail"></span></div>
-          <button class="btn btn-outline" onclick="openSettingsModal()">⚙ Settings</button>
-          <button class="btn btn-danger" onclick="logout()">🔒 Lock</button>
-        </div>
+  <!-- MAIN APPLICATION -->
+  <div id="appShell">
+    <header class="topbar">
+      <div class="topbar-brand">
+        <h1>GOLAN INTERNATIONAL TRAVELS &amp; TOURS</h1>
+        <span id="backendEmailBadge">Backend Synced: golaninternational322@gmail.com</span>
+      </div>
+      <div class="topbar-actions">
+        <button class="btn btn-gold btn-sm" onclick="openTxModal()">+ New Entry</button>
+        <button class="btn btn-outline btn-sm" onclick="triggerBackupEmail()">Backup to Gmail</button>
+        <button class="btn btn-outline btn-sm" onclick="refreshData()">Refresh</button>
+        <button class="btn btn-outline btn-sm" onclick="handleLogout()">Logout</button>
       </div>
     </header>
 
-    <!-- PAGE 2: FOLDERS DASHBOARD -->
-    <div id="foldersView" class="container">
-      <div class="dir-head">
-        <div>
-          <h2 class="serif" style="font-size:21px;color:var(--navy);">Travel &amp; Executive Ledger Folders</h2>
-          <p style="font-size:12.5px;color:var(--muted);margin-top:3px;">Select a service division or customer folder below to manage bookings, descriptions, and bank receipts.</p>
+    <div class="layout">
+      <aside class="sidebar">
+        <button class="nav-btn active" data-view="dashboard" onclick="switchView('dashboard')">Dashboard</button>
+        <button class="nav-btn" data-view="customers" onclick="switchView('customers')">Customers &amp; Ledgers</button>
+        <button class="nav-btn" data-view="transactions" onclick="switchView('transactions')">All Transactions</button>
+        <button class="nav-btn" data-view="audit" onclick="switchView('audit')">Audit History (Zero-Delete)</button>
+        <div class="sidebar-note">
+          <strong>Zero-Delete Active:</strong><br>
+          Koi bhi customer ya transaction delete nahi ho sakti. Har edit ka purana aur naya record Audit History me save hota hai.
         </div>
-        <div class="tools">
-          <input type="text" id="searchFolders" class="input" style="width:220px;" placeholder="Search folders..." oninput="renderFolders()" />
-          <button class="btn btn-royal" onclick="openFolderModal()">+ Create New Folder</button>
-        </div>
-      </div>
-      <div id="foldersGrid" class="folders-grid"></div>
-    </div>
+      </aside>
 
-    <!-- PAGE 3: LEDGER INSIDE SELECTED FOLDER -->
-    <div id="ledgerView" class="container hidden">
-      <div class="print-only">
-        <div style="display:flex;justify-content:space-between;align-items:center;">
-          <div style="display:flex;align-items:center;gap:12px;">
-            <div class="logo-slot" id="printLogoSlot"></div>
-            <div>
-              <h1 class="serif" id="printBrandName" style="font-size:20px;color:#061a40;">LEDGER SYSTEM</h1>
-              <div id="printBrandSub" style="font-size:11px;color:#1a4fd6;font-weight:700;">GOLAN TRAVELS</div>
-              <div style="font-size:12px;margin-top:2px;">Folder: <strong id="printFolderName"></strong></div>
-            </div>
-          </div>
-          <div style="text-align:right;font-size:11.5px;">
-            <div><strong>Authorized:</strong> <span id="printUser"></span></div>
-            <div><strong>Date:</strong> <span id="printDate"></span></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="folder-banner no-print">
-        <div style="display:flex;align-items:center;gap:12px;">
-          <button class="btn btn-outline" onclick="goToFolders()">← All Folders</button>
-          <div>
-            <div style="font-size:17px;font-weight:800;color:var(--navy);" id="curFolderTitle">Folder</div>
-            <div style="font-size:12px;color:var(--muted);" id="curFolderDesc">Description</div>
-          </div>
-        </div>
-        <div class="tools">
-          <button class="btn btn-outline" onclick="exportCSV()">⬇ Export Excel (CSV)</button>
-          <button class="btn btn-royal" onclick="window.print()">🖨 Print / PDF</button>
-        </div>
-      </div>
-
-      <div id="countryPanel" class="country-panel no-print hidden">
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
-          <div>
-            <strong style="color:var(--navy);font-size:13.5px;">🌍 Visit Visa — Select Country to Filter or Add Visa Entry:</strong>
-            <span style="font-size:11.5px;color:var(--muted);margin-left:6px;">Click any country below to add/view records for that country</span>
-          </div>
-          <button class="btn btn-outline btn-xs" onclick="addCustomCountry()">+ Add Custom Country</button>
-        </div>
-        <div id="countryGrid" class="country-grid"></div>
-      </div>
-
-      <div class="kpi-strip">
-        <div class="kpi-box"><div class="kpi-lbl">Total Amount</div><div class="kpi-val" id="kpiTotal">0</div><div class="kpi-sub" id="kpiEntries">0 Entries</div></div>
-        <div class="kpi-box" style="border-top-color:var(--green);"><div class="kpi-lbl">Receive Amount</div><div class="kpi-val" style="color:var(--green);" id="kpiReceived">0</div><div class="kpi-sub">Total Collected</div></div>
-        <div class="kpi-box" style="border-top-color:var(--amber);"><div class="kpi-lbl">Remaining Balance</div><div class="kpi-val" style="color:var(--amber);" id="kpiRemaining">0</div><div class="kpi-sub">Outstanding Balance</div></div>
-        <div class="kpi-box" style="border-top-color:var(--gold);"><div class="kpi-lbl">Account Receive (Bank)</div><div class="kpi-val" id="kpiBankTotal">0</div><div class="kpi-sub" id="kpiBankCount">0 Deposit Logs</div></div>
-      </div>
-
-      <!-- SECTION 01: MAIN LEDGER -->
-      <div class="luxury-card">
-        <div class="card-bar">
-          <div>
-            <div class="card-title">01. Ledger Register</div>
-            <div class="card-sub">Direct auto-calculate register — all edits save automatically</div>
-          </div>
-          <div class="tools no-print">
-            <input type="text" id="searchFlight" class="input" style="width:200px;" placeholder="Search Name, PNR, Country..." oninput="renderFlights()" />
-            <button class="btn btn-royal" onclick="addFlightRow()">+ Add New Row</button>
-          </div>
-        </div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th style="width:4%;">SR</th>
-                <th style="width:13%;">Name</th>
-                <th style="width:8%;">PNR / Ref</th>
-                <th style="width:12%;" id="colFlightCountry">Flight / Service</th>
-                <th style="width:10.5%;">Date</th>
-                <th style="width:15.5%;">Description</th>
-                <th style="width:9%;text-align:right;">Total</th>
-                <th style="width:9%;text-align:right;">Receive</th>
-                <th style="width:9%;text-align:right;">Remaining</th>
-                <th class="no-print" style="width:10%;">Action</th>
-              </tr>
-            </thead>
-            <tbody id="flightTableBody"></tbody>
-          </table>
-        </div>
-      </div>
-
-      <!-- SECTION 02: BANK LOG -->
-      <div class="luxury-card">
-        <div class="card-bar">
-          <div>
-            <div class="card-title">02. Account Receive &amp; Bank Log</div>
-            <div class="card-sub">Account Receive • From (Bank Account) • Time • Description</div>
-          </div>
-          <div class="tools no-print">
-            <input type="text" id="searchBank" class="input" style="width:200px;" placeholder="Search Bank, Time, Description..." oninput="renderBanks()" />
-            <button class="btn btn-gold" onclick="addBankRow()">+ Add Bank Row</button>
-          </div>
-        </div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th style="width:5%;">#</th>
-                <th style="width:16%;text-align:right;">Account Receive</th>
-                <th style="width:26%;">From (Bank Account)</th>
-                <th style="width:18%;">Time</th>
-                <th style="width:28%;">Description / Linked PNR</th>
-                <th class="no-print" style="width:7%;">Action</th>
-              </tr>
-            </thead>
-            <tbody id="bankTableBody"></tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= MODAL: CREATE / EDIT FOLDER ================= -->
-  <div id="folderModal" class="modal-bg hidden">
-    <div class="modal" style="max-width:460px;">
-      <div class="modal-head">
-        <h3 class="serif" id="folderModalTitle" style="font-size:18px;color:var(--navy);">Create New Folder</h3>
-        <button class="btn btn-outline btn-xs" onclick="closeModal('folderModal')">✕</button>
-      </div>
-      <form id="folderForm">
-        <input type="hidden" id="editFolderId" />
-        <div style="margin-bottom:12px;">
-          <label class="label">Folder Name (Service or Customer Name)</label>
-          <input type="text" id="folderNameInput" class="input" placeholder="e.g. Mr. Usman / Corporate Account" required />
-        </div>
-        <div style="margin-bottom:12px;">
-          <label class="label">Folder Description</label>
-          <textarea id="folderDescInput" class="input" rows="2" placeholder="Description..."></textarea>
-        </div>
-        <div style="margin-bottom:16px;">
-          <label style="display:flex;align-items:center;gap:8px;font-size:12.5px;cursor:pointer;color:var(--navy);">
-            <input type="checkbox" id="folderIsVisa" /> Enable All-Countries Selector inside this folder
-          </label>
-        </div>
-        <div style="display:flex;justify-content:flex-end;gap:8px;">
-          <button type="button" class="btn btn-outline" onclick="closeModal('folderModal')">Cancel</button>
-          <button type="submit" class="btn btn-royal">Save Folder</button>
-        </div>
-      </form>
+      <main class="main">
+        <section id="view-dashboard"></section>
+        <section id="view-customers" style="display:none;"></section>
+        <section id="view-customer-detail" style="display:none;"></section>
+        <section id="view-transactions" style="display:none;"></section>
+        <section id="view-audit" style="display:none;"></section>
+      </main>
     </div>
   </div>
 
-  <!-- ================= MODAL: RECEIVE PAYMENT ================= -->
-  <div id="payModal" class="modal-bg hidden">
-    <div class="modal" style="max-width:430px;">
-      <div class="modal-head">
-        <h3 class="serif" style="font-size:18px;color:var(--navy);">Receive Payment &amp; Sync</h3>
-        <button class="btn btn-outline btn-xs" onclick="closeModal('payModal')">✕</button>
-      </div>
-      <form id="payForm">
-        <input type="hidden" id="pFlightId" />
-        <div id="paySummary" style="font-size:12px;background:var(--ice);border:1px solid var(--ice-b);padding:10px;border-radius:8px;margin-bottom:12px;"></div>
-        <div style="margin-bottom:12px;"><label class="label">Account Receive (Amount)</label><input type="number" step="0.01" id="pAmount" class="input" required /></div>
-        <div style="margin-bottom:12px;"><label class="label">From (Bank Account)</label><input type="text" id="pBank" class="input" placeholder="e.g. Meezan Bank / HBL / Cash" required /></div>
-        <div style="margin-bottom:12px;"><label class="label">Time</label><input type="text" id="pTime" class="input" required /></div>
-        <div style="margin-bottom:16px;"><label class="label">Description</label><input type="text" id="pDesc" class="input" /></div>
-        <div style="display:flex;justify-content:flex-end;gap:8px;">
-          <button type="button" class="btn btn-outline" onclick="closeModal('payModal')">Cancel</button>
-          <button type="submit" class="btn btn-royal">Confirm &amp; Sync</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- ================= MODAL: MASTER SETTINGS ================= -->
-  <div id="settingsModal" class="modal-bg hidden">
+  <!-- MODAL: CUSTOMER ADD / EDIT -->
+  <div id="customerModal" class="modal-backdrop">
     <div class="modal">
       <div class="modal-head">
-        <h3 class="serif" style="font-size:19px;color:var(--navy);">⚙ Executive System Settings</h3>
-        <button class="btn btn-outline btn-xs" onclick="closeModal('settingsModal')">✕</button>
+        <h3 id="custModalTitle">Register New Customer</h3>
+        <button class="close-x" onclick="closeModal('customerModal')">&times;</button>
       </div>
-
-      <div class="tabs">
-        <button class="tab-btn active" data-tab="tabBrand" onclick="switchTab('tabBrand',this)">Logo &amp; Brand</button>
-        <button class="tab-btn" data-tab="tabGmails" onclick="switchTab('tabGmails',this)">Usernames (Gmails)</button>
-        <button class="tab-btn" data-tab="tabSecurity" onclick="switchTab('tabSecurity',this)">Change Password</button>
-        <button class="tab-btn" data-tab="tabCloud" onclick="switchTab('tabCloud',this)">☁ Cloud Backend</button>
-        <button class="tab-btn" data-tab="tabBackup" onclick="switchTab('tabBackup',this)">Backup &amp; Recovery</button>
-      </div>
-
-      <div id="tabBrand" class="tab-pane">
-        <div style="display:flex;align-items:center;gap:14px;margin-bottom:14px;padding:12px;border-radius:10px;background:#f8fafc;border:1px solid var(--border);">
-          <div class="logo-slot" id="settingsLogoPreview"></div>
-          <div style="flex:1;">
-            <label class="label">Upload Custom Golan Travels Logo</label>
-            <input type="file" accept="image/*" class="input" style="padding:6px;" onchange="handleLogoUpload(event)" />
-            <button type="button" class="btn btn-outline btn-xs" style="margin-top:7px;" onclick="resetDefaultLogo()">Reset Default Aviation Emblem</button>
+      <form id="customerForm">
+        <input type="hidden" id="custId" />
+        <div id="custAuditBanner" class="audit-banner" style="display:none;">
+          Zero-Delete Mode: Customer updates Audit History me log honge.
+        </div>
+        <div class="form-group">
+          <label>Customer / Company Full Name *</label>
+          <input type="text" id="custName" required placeholder="e.g. Haji Muhammad Tariq" />
+        </div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label>Phone / WhatsApp Number</label>
+            <input type="text" id="custPhone" placeholder="e.g. 923001234567" />
+          </div>
+          <div class="form-group">
+            <label>Email Address (for PDF)</label>
+            <input type="email" id="custEmail" placeholder="customer@email.com" />
           </div>
         </div>
-        <form id="brandForm">
-          <div class="grid-2">
-            <div><label class="label">Header Title</label><input type="text" id="setBrandName" class="input" required /></div>
-            <div><label class="label">Currency Prefix</label><input type="text" id="setCurrency" class="input" placeholder="e.g. PKR, USD, SAR" /></div>
-            <div style="grid-column:1/-1;"><label class="label">Subtitle</label><input type="text" id="setBrandSub" class="input" required /></div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label>Passport / CNIC #</label>
+            <input type="text" id="custPassport" placeholder="Optional" />
           </div>
-          <div style="margin-top:14px;text-align:right;"><button type="submit" class="btn btn-royal">Save Brand Settings</button></div>
-        </form>
-      </div>
-
-      <div id="tabGmails" class="tab-pane hidden">
-        <form id="addGmailForm" style="display:flex;gap:8px;margin-bottom:12px;">
-          <input type="email" id="newGmailInput" class="input" placeholder="Add new authorized Gmail..." required />
-          <button type="submit" class="btn btn-royal">+ Add Username</button>
-        </form>
-        <div id="gmailListContainer"></div>
-      </div>
-
-      <div id="tabSecurity" class="tab-pane hidden">
-        <form id="passwordForm">
-          <div style="margin-bottom:10px;"><label class="label">Current Password</label><input type="password" id="curPass" class="input" required /></div>
-          <div style="margin-bottom:10px;"><label class="label">New Password (Min 6 chars)</label><input type="password" id="newPass" class="input" minlength="6" required /></div>
-          <div style="margin-bottom:14px;"><label class="label">Confirm New Password</label><input type="password" id="confirmPass" class="input" minlength="6" required /></div>
-          <button type="submit" class="btn btn-royal">Update Password</button>
-        </form>
-      </div>
-
-      <div id="tabCloud" class="tab-pane hidden">
-        <div style="padding:12px;border-radius:8px;background:var(--ice);border:1px solid var(--ice-b);margin-bottom:12px;font-size:12px;line-height:1.5;">
-          <strong>Cloud Database Sync:</strong> Connect your Firebase Realtime Database URL to sync all folders, visas, ticketing records, and bank logs live across all devices.
-        </div>
-        <form id="cloudForm">
-          <div style="margin-bottom:12px;"><label class="label">Firebase Realtime Database URL</label><input type="url" id="cloudDbUrl" class="input" placeholder="https://your-project-default-rtdb.firebaseio.com" /></div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button type="submit" class="btn btn-royal">Connect &amp; Sync Cloud</button>
-            <button type="button" class="btn btn-outline" onclick="pullFromCloud(true)">⬇ Pull Latest Data</button>
-            <button type="button" class="btn btn-danger" onclick="disconnectCloud()">Disconnect</button>
-          </div>
-        </form>
-      </div>
-
-      <div id="tabBackup" class="tab-pane hidden">
-        <div style="display:grid;gap:10px;">
-          <div style="padding:12px;border-radius:8px;background:#f8fafc;border:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-            <div><div style="font-weight:700;color:var(--navy);">Download Full Backup (.JSON)</div><div style="font-size:11.5px;color:var(--muted);">Export all folders, data, logo &amp; settings.</div></div>
-            <button class="btn btn-royal btn-xs" onclick="exportFullBackup()">⬇ Download Backup</button>
-          </div>
-          <div style="padding:12px;border-radius:8px;background:#f8fafc;border:1px solid var(--border);">
-            <div style="font-weight:700;color:var(--navy);margin-bottom:6px;">Restore From Backup (.JSON)</div>
-            <input type="file" accept=".json" class="input" style="padding:6px;" onchange="importFullBackup(event)" />
-          </div>
-          <div style="padding:12px;border-radius:8px;background:#f8fafc;border:1px solid var(--border);">
-            <div style="font-weight:700;color:var(--navy);margin-bottom:6px;">Deleted Items Recovery Bin</div>
-            <div id="trashListContainer"></div>
+          <div class="form-group">
+            <label>City / Address</label>
+            <input type="text" id="custAddress" placeholder="Optional" />
           </div>
         </div>
-      </div>
+        <div class="form-group" id="custEditReasonGroup" style="display:none;">
+          <label>Reason for Edit *</label>
+          <input type="text" id="custEditReason" placeholder="e.g. Corrected phone number" />
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:10px;">
+          <button type="button" class="btn btn-outline" onclick="closeModal('customerModal')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Customer</button>
+        </div>
+      </form>
     </div>
   </div>
 
-  <div id="toast" class="toast hidden"></div>
+  <!-- MODAL: TRANSACTION ADD / EDIT -->
+  <div id="txModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="txModalTitle">New Travel Ledger Entry</h3>
+        <button class="close-x" onclick="closeModal('txModal')">&times;</button>
+      </div>
+      <form id="txForm">
+        <input type="hidden" id="txId" />
+        <div id="txAuditBanner" class="audit-banner" style="display:none;">
+          Zero-Delete Mode: Purani values Audit History me hamesha save rahengi.
+        </div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label>Customer *</label>
+            <select id="txCustomerId" required></select>
+          </div>
+          <div class="form-group">
+            <label>Date *</label>
+            <input type="date" id="txDate" required />
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label>Service / Entry Type *</label>
+            <select id="txService">
+              <option value="Air Ticket">Air Ticket</option>
+              <option value="Umrah Package">Umrah Package</option>
+              <option value="Visa Service">Visa Service</option>
+              <option value="Hotel Booking">Hotel Booking</option>
+              <option value="Tour Package">Tour Package</option>
+              <option value="Payment Received">Payment Received</option>
+              <option value="Refund / Adjustment">Refund / Adjustment</option>
+              <option value="Other Service">Other Service</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>PNR / Ticket / Visa Ref #</label>
+            <input type="text" id="txRef" placeholder="e.g. PNR ABC123" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Description / Route / Details</label>
+          <input type="text" id="txDesc" placeholder="e.g. LHE-DXB Return Ticket Emirates / Cash Receipt" />
+        </div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label>Debit (Bill / Charge to Customer)</label>
+            <input type="number" id="txDebit" step="0.01" min="0" value="0" />
+          </div>
+          <div class="form-group">
+            <label>Credit (Payment Received)</label>
+            <input type="number" id="txCredit" step="0.01" min="0" value="0" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Payment Method</label>
+          <select id="txMethod">
+            <option value="Cash">Cash</option>
+            <option value="Bank Transfer">Bank Transfer</option>
+            <option value="JazzCash / EasyPaisa">JazzCash / EasyPaisa</option>
+            <option value="Cheque">Cheque</option>
+            <option value="Card">Card</option>
+            <option value="N/A (Billing)">N/A (Billing)</option>
+          </select>
+        </div>
+        <div class="form-group" id="txEditReasonGroup" style="display:none;">
+          <label>Reason for Edit *</label>
+          <input type="text" id="txEditReason" placeholder="e.g. Updated ticket fare after reissue" />
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:10px;">
+          <button type="button" class="btn btn-outline" onclick="closeModal('txModal')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Ledger Entry</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: EMAIL PDF STATEMENT -->
+  <div id="emailModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>Send Ledger PDF to Customer</h3>
+        <button class="close-x" onclick="closeModal('emailModal')">&times;</button>
+      </div>
+      <form id="emailForm">
+        <input type="hidden" id="emailCustId" />
+        <div class="audit-banner">
+          PDF statement direct <strong>golaninternational322@gmail.com</strong> se customer ko bheji jayegi.
+        </div>
+        <div class="form-group">
+          <label>Customer Email Address *</label>
+          <input type="email" id="emailRecipient" required placeholder="customer@example.com" />
+        </div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label>From Date (Optional)</label>
+            <input type="date" id="emailDateFrom" />
+          </div>
+          <div class="form-group">
+            <label>To Date (Optional)</label>
+            <input type="date" id="emailDateTo" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Personal Note (Optional)</label>
+          <textarea id="emailNote" rows="3" placeholder="Assalam-o-Alaikum, please find attached your updated travel ledger statement."></textarea>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:10px;">
+          <button type="button" class="btn btn-outline" onclick="closeModal('emailModal')">Cancel</button>
+          <button type="submit" class="btn btn-gold">Send PDF via Gmail</button>
+        </div>
+      </form>
+    </div>
+  </div>
 
   <script>
-    const KEYS = {
-      EMAILS:'golan_emails_v5', PASS:'golan_pass_v5', BRAND:'golan_brand_v5',
-      CLOUD:'golan_cloud_v5', FOLDERS:'golan_folders_v5', COUNTRIES:'golan_countries_v5',
-      TRASH:'golan_trash_v5', SAFELOCK:'golan_safelock_v5'
+    const STATE = {
+      token: null,
+      currency: 'PKR',
+      agencyName: 'GOLAN INTERNATIONAL TRAVELS & TOURS',
+      agencyEmail: 'golaninternational322@gmail.com',
+      spreadsheetUrl: '',
+      customers: [],
+      transactions: [],
+      auditLogs: [],
+      activeView: 'dashboard',
+      selectedCustomerId: null,
+      ledgerFrom: '',
+      ledgerTo: ''
     };
 
-    const DEFAULT_EMAILS = ['golaninternational322@gmail.com','sj3296521759@gmail.com','juttumer7754@gmail.com'];
-    const DEFAULT_BRAND = {name:'LEDGER SYSTEM',sub:'GOLAN TRAVELS',currency:'',customLogo:''};
-    const DEFAULT_COUNTRIES = [
-      'UAE (Dubai)','Saudi Arabia','United Kingdom','USA','Canada','Schengen (Europe)',
-      'Qatar','Turkey','Malaysia','Thailand','Australia','Oman','Bahrain','Azerbaijan','Singapore','China'
-    ];
-    const DEFAULT_FOLDERS = [
-      {id:'FLD-TICKETING',icon:'✈️',name:'Ticketing',description:'Domestic & international flight ticketing, PNR records & airline balances',isVisitVisa:false,flights:[],banks:[]},
-      {id:'FLD-UMRAH-VISA',icon:'🕋',name:'Umrah Visa Only',description:'Umrah visa processing, passport tracking, charges & payment receipts',isVisitVisa:false,flights:[],banks:[]},
-      {id:'FLD-UMRAH-SEATS',icon:'💺',name:'Umrah Seats Only',description:'Umrah group air seats, sector bookings, PNR & group payments',isVisitVisa:false,flights:[],banks:[]},
-      {id:'FLD-UMRAH-PKG',icon:'🌟',name:'Umrah All Package',description:'Complete Umrah packages including visa, flights, hotels & transport',isVisitVisa:false,flights:[],banks:[]},
-      {id:'FLD-VISIT-VISA',icon:'🌍',name:'Visit Visa Only',description:'All countries visit visas — click any country to add or view visa records',isVisitVisa:true,flights:[],banks:[]}
-    ];
-
-    if(!localStorage.getItem(KEYS.EMAILS)) localStorage.setItem(KEYS.EMAILS,JSON.stringify(DEFAULT_EMAILS));
-    if(!localStorage.getItem(KEYS.PASS)) localStorage.setItem(KEYS.PASS,'GOLAN@2025');
-    if(!localStorage.getItem(KEYS.BRAND)) localStorage.setItem(KEYS.BRAND,JSON.stringify(DEFAULT_BRAND));
-    if(!localStorage.getItem(KEYS.COUNTRIES)) localStorage.setItem(KEYS.COUNTRIES,JSON.stringify(DEFAULT_COUNTRIES));
-    if(!localStorage.getItem(KEYS.FOLDERS)) localStorage.setItem(KEYS.FOLDERS,JSON.stringify(DEFAULT_FOLDERS));
-    if(localStorage.getItem(KEYS.SAFELOCK)===null) localStorage.setItem(KEYS.SAFELOCK,'true');
-
-    let authorizedEmails=JSON.parse(localStorage.getItem(KEYS.EMAILS));
-    let brand=Object.assign({},DEFAULT_BRAND,JSON.parse(localStorage.getItem(KEYS.BRAND)));
-    let countries=JSON.parse(localStorage.getItem(KEYS.COUNTRIES));
-    let cloudUrl=localStorage.getItem(KEYS.CLOUD)||'';
-    let folders=JSON.parse(localStorage.getItem(KEYS.FOLDERS));
-    let trash=JSON.parse(localStorage.getItem(KEYS.TRASH)||'[]');
-    let safeLock=localStorage.getItem(KEYS.SAFELOCK)==='true';
-
-    let currentUser=null, activeFolderId=null, selectedCountry='ALL', cloudPushTimer=null;
-
-    const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
-    const fmtNum=n=>{const v=Number(n||0).toLocaleString('en-US',{maximumFractionDigits:2});return brand.currency?`${brand.currency} ${v}`:v};
-    const nowTimeStr=()=>new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})+' ('+new Date().toLocaleDateString()+')';
-
-    // NEW LUXURY GOLAN AVIATION SHIELD, MERIDIAN GLOBE & SOARING JET EMBLEM
-    function luxuryAviationLogoSvg(size,uid){
-      return `<svg width="${size}" height="${size}" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <linearGradient id="sh_${uid}" x1="12" y1="8" x2="116" y2="120" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#1E56E8"/>
-            <stop offset="55%" stop-color="#0A255E"/>
-            <stop offset="100%" stop-color="#04102B"/>
-          </linearGradient>
-          <linearGradient id="gd_${uid}" x1="16" y1="16" x2="112" y2="112" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#FFF0A8"/>
-            <stop offset="50%" stop-color="#D4AF37"/>
-            <stop offset="100%" stop-color="#9A7215"/>
-          </linearGradient>
-        </defs>
-        <!-- Outer Royal Shield Crest -->
-        <path d="M64 6L112 24V62C112 91 91 112 64 122C37 112 16 91 16 62V24L64 6Z" fill="url(#sh_${uid})" stroke="url(#gd_${uid})" stroke-width="3.5"/>
-        <path d="M64 13L105 28.5V61.5C105 86 87 104 64 113C41 104 23 86 23 61.5V28.5L64 13Z" stroke="#93C5FD" stroke-opacity="0.35" stroke-width="1.2"/>
-        <!-- Meridian Globe -->
-        <circle cx="64" cy="64" r="28" stroke="url(#gd_${uid})" stroke-width="1.8" stroke-opacity="0.85"/>
-        <ellipse cx="64" cy="64" rx="14" ry="28" stroke="#93C5FD" stroke-opacity="0.45" stroke-width="1.2"/>
-        <path d="M36 64H92" stroke="#93C5FD" stroke-opacity="0.45" stroke-width="1.2"/>
-        <!-- Soaring Jet Trail & Aircraft -->
-        <path d="M30 82C46 72 68 56 96 36" stroke="url(#gd_${uid})" stroke-width="2.5" stroke-linecap="round"/>
-        <path d="M101 32L85 38L91 43L88 51L101 32Z" fill="#FFF0A8"/>
-        <!-- Crisp GT / Golan Monogram -->
-        <text x="64" y="71" text-anchor="middle" fill="#FFFFFF" font-family="Georgia,serif" font-weight="700" font-size="25" letter-spacing="1.5">GT</text>
-      </svg>`;
+    function showLoader(show) {
+      document.getElementById('loader').style.display = show ? 'flex' : 'none';
+    }
+    function toast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.style.display = 'block';
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => { el.style.display = 'none'; }, 3800);
+    }
+    function esc(s) {
+      return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+    function money(n) {
+      return STATE.currency + ' ' + Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+    function todayISO() {
+      return new Date().toISOString().slice(0, 10);
+    }
+    function runServer(fnName, ...args) {
+      return new Promise((resolve, reject) => {
+        google.script.run
+          .withSuccessHandler(resolve)
+          .withFailureHandler(err => {
+            const msg = (err && err.message) ? err.message : String(err);
+            if (msg.indexOf('SESSION_EXPIRED') !== -1) {
+              handleLogout(true);
+              reject(new Error('Session expired. Please login again.'));
+            } else {
+              reject(new Error(msg));
+            }
+          })[fnName](...args);
+      });
     }
 
-    function applyBrandUI(){
-      const r=(sz,id)=>brand.customLogo?`<img src="${brand.customLogo}" width="${sz}" height="${sz}" alt="GOLAN"/>`:luxuryAviationLogoSvg(sz,id);
-      document.getElementById('loginLogoSlot').innerHTML=r(84,'login');
-      document.getElementById('topLogoSlot').innerHTML=r(44,'top');
-      document.getElementById('printLogoSlot').innerHTML=r(50,'print');
-      const p=document.getElementById('settingsLogoPreview'); if(p) p.innerHTML=r(62,'set');
-      ['loginBrandName','topBrandName','printBrandName'].forEach(i=>document.getElementById(i).textContent=brand.name);
-      ['loginBrandSub','topBrandSub','printBrandSub'].forEach(i=>document.getElementById(i).textContent=brand.sub);
-      document.getElementById('cloudDot').className=cloudUrl?'dot-g':'dot-y';
-      document.getElementById('cloudLabel').textContent=cloudUrl?'Cloud Synced':'Local Saved';
-      document.getElementById('safeDot').className=safeLock?'dot-g':'dot-y';
-      document.getElementById('safeLabel').textContent=safeLock?'Delete Protection: ON':'Delete Protection: OFF';
-    }
-
-    function showToast(msg){
-      const t=document.getElementById('toast'); t.textContent=msg; t.classList.remove('hidden');
-      clearTimeout(window._tt); window._tt=setTimeout(()=>t.classList.add('hidden'),2600);
-    }
-    function togglePass(id,btn){const i=document.getElementById(id);i.type=i.type==='password'?'text':'password';btn.textContent=i.type==='password'?'SHOW':'HIDE'}
-
-    /* AUTH */
-    function checkAuth(){
-      applyBrandUI();
-      if(currentUser && authorizedEmails.includes(currentUser)){
-        document.getElementById('authScreen').classList.add('hidden');
-        document.getElementById('appScreen').classList.remove('hidden');
-        document.getElementById('activeUserEmail').textContent=currentUser;
-        document.getElementById('printUser').textContent=currentUser;
-        document.getElementById('printDate').textContent=new Date().toLocaleString();
-        if(cloudUrl) pullFromCloud(false);
-        goToFolders();
-      } else {
-        document.getElementById('authScreen').classList.remove('hidden');
-        document.getElementById('appScreen').classList.add('hidden');
-      }
-    }
-
-    document.getElementById('loginForm').addEventListener('submit',function(e){
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
       e.preventDefault();
-      const email=document.getElementById('loginEmail').value.replace(/\s+/g,'').toLowerCase();
-      const pass=document.getElementById('loginPassword').value;
-      const err=document.getElementById('authError');
-      if(!authorizedEmails.includes(email) || pass!==localStorage.getItem(KEYS.PASS)){
-        err.textContent='Invalid Username (Gmail) or Password.'; err.classList.remove('hidden'); return;
-      }
-      err.classList.add('hidden');
-      currentUser=email;
-      document.getElementById('loginPassword').value='';
-      checkAuth();
-      showToast('Welcome to '+brand.sub);
-    });
-
-    function logout(){currentUser=null;activeFolderId=null;checkAuth()}
-
-    /* SAVE & CLOUD */
-    function toggleSafeLock(){
-      safeLock=!safeLock; localStorage.setItem(KEYS.SAFELOCK,String(safeLock)); applyBrandUI();
-      showToast(safeLock?'Delete Protection Enabled':'Delete Protection Disabled');
-    }
-    function saveStorageOnly(){
-      localStorage.setItem(KEYS.FOLDERS,JSON.stringify(folders));
-      localStorage.setItem(KEYS.TRASH,JSON.stringify(trash));
-      if(cloudUrl){clearTimeout(cloudPushTimer);cloudPushTimer=setTimeout(pushToCloud,700)}
-    }
-    function saveFolders(){saveStorageOnly(); if(activeFolderId) renderActiveLedger(); else renderFolders()}
-
-    const cleanCloudBase=u=>u.trim().replace(/\/+$/,'');
-    async function pushToCloud(){
-      if(!cloudUrl) return;
-      try{await fetch(`${cleanCloudBase(cloudUrl)}/golanFolders.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({folders,trash,countries,updatedAt:Date.now()})})}catch(e){}
-    }
-    async function pullFromCloud(notify=true){
-      if(!cloudUrl) return;
-      try{
-        const res=await fetch(`${cleanCloudBase(cloudUrl)}/golanFolders.json`);
-        const d=await res.json();
-        if(d && Array.isArray(d.folders)){
-          folders=d.folders; if(Array.isArray(d.trash)) trash=d.trash; if(Array.isArray(d.countries)) countries=d.countries;
-          localStorage.setItem(KEYS.FOLDERS,JSON.stringify(folders));
-          localStorage.setItem(KEYS.TRASH,JSON.stringify(trash));
-          localStorage.setItem(KEYS.COUNTRIES,JSON.stringify(countries));
-          if(activeFolderId) renderActiveLedger(); else renderFolders();
-          if(notify) showToast('Synced from Cloud!');
-        } else await pushToCloud();
-      }catch{if(notify) alert('Could not reach Cloud Database URL.')}
-    }
-
-    /* FOLDERS */
-    function goToFolders(){
-      activeFolderId=null; selectedCountry='ALL';
-      document.getElementById('ledgerView').classList.add('hidden');
-      document.getElementById('foldersView').classList.remove('hidden');
-      renderFolders();
-    }
-
-    function renderFolders(){
-      const q=document.getElementById('searchFolders').value.trim().toLowerCase();
-      const grid=document.getElementById('foldersGrid');
-      const list=folders.filter(f=>!q||f.name.toLowerCase().includes(q)||(f.description||'').toLowerCase().includes(q));
-      if(!list.length){grid.innerHTML=`<div style="grid-column:1/-1;text-align:center;padding:40px;background:#fff;border-radius:14px;border:1px solid var(--border);color:var(--muted);">No folders found.</div>`;return}
-      grid.innerHTML=list.map((fld,idx)=>{
-        const fl=fld.flights||[], total=fl.reduce((s,r)=>s+Number(r.total||0),0), recv=fl.reduce((s,r)=>s+Number(r.receive||0),0), rem=total-recv;
-        return `<div class="folder-card ${idx<5?'gold-top':''}">
-          <div>
-            <div style="display:flex;gap:12px;align-items:flex-start;">
-              <div class="folder-icon">${fld.icon||'📁'}</div>
-              <div><div class="folder-name">${esc(fld.name)}</div><div class="folder-desc">${esc(fld.description||'Executive Ledger')}</div></div>
-            </div>
-            <div class="folder-stats">
-              <div><div class="f-lbl">Entries</div><div class="f-val">${fl.length}</div></div>
-              <div><div class="f-lbl">Total</div><div class="f-val">${fmtNum(total)}</div></div>
-              <div><div class="f-lbl">Remaining</div><div class="f-val" style="color:${rem>0?'var(--amber)':'var(--green)'}">${fmtNum(rem)}</div></div>
-            </div>
-          </div>
-          <div class="folder-foot">
-            <button class="btn btn-royal" style="flex:1;" onclick="openFolder('${fld.id}')">Open Ledger →</button>
-            <button class="btn btn-outline btn-xs" onclick="openFolderModal('${fld.id}')">Edit</button>
-            <button class="btn btn-danger btn-xs" onclick="deleteFolder('${fld.id}')">Del</button>
-          </div>
-        </div>`;
-      }).join('');
-    }
-
-    function openFolderModal(id=null){
-      document.getElementById('folderForm').reset();
-      document.getElementById('editFolderId').value=id||'';
-      if(id){
-        const fld=folders.find(f=>f.id===id); if(!fld) return;
-        document.getElementById('folderModalTitle').textContent='Edit Folder';
-        document.getElementById('folderNameInput').value=fld.name;
-        document.getElementById('folderDescInput').value=fld.description||'';
-        document.getElementById('folderIsVisa').checked=Boolean(fld.isVisitVisa);
-      } else document.getElementById('folderModalTitle').textContent='Create New Folder';
-      document.getElementById('folderModal').classList.remove('hidden');
-    }
-
-    document.getElementById('folderForm').addEventListener('submit',function(e){
-      e.preventDefault();
-      const id=document.getElementById('editFolderId').value;
-      const name=document.getElementById('folderNameInput').value.trim();
-      const description=document.getElementById('folderDescInput').value.trim();
-      const isVisitVisa=document.getElementById('folderIsVisa').checked;
-      if(id){
-        const fld=folders.find(f=>f.id===id);
-        if(fld){fld.name=name;fld.description=description;fld.isVisitVisa=isVisitVisa;}
-        showToast('Folder updated!');
-      } else {
-        folders.push({id:'FLD-'+Date.now(),icon:isVisitVisa?'🌍':'📁',name,description,isVisitVisa,flights:[],banks:[]});
-        showToast('New folder created!');
-      }
-      saveFolders(); closeModal('folderModal');
-    });
-
-    function deleteFolder(id){
-      if(safeLock) return alert('Delete Protection is ON. Turn it off in the top bar to delete.');
-      const fld=folders.find(f=>f.id===id); if(!fld||!confirm(`Move "${fld.name}" to Recovery Bin?`)) return;
-      trash.unshift({type:'FOLDER',deletedAt:nowTimeStr(),item:fld});
-      folders=folders.filter(f=>f.id!==id);
-      saveFolders(); showToast('Folder moved to Recovery Bin.');
-    }
-
-    /* LEDGER VIEW & VISIT VISA COUNTRIES */
-    const getActiveFolder=()=>folders.find(f=>f.id===activeFolderId);
-
-    function openFolder(id){
-      const fld=folders.find(f=>f.id===id); if(!fld) return;
-      activeFolderId=id; selectedCountry='ALL';
-      if(!fld.flights) fld.flights=[]; if(!fld.banks) fld.banks=[];
-      document.getElementById('foldersView').classList.add('hidden');
-      document.getElementById('ledgerView').classList.remove('hidden');
-      document.getElementById('curFolderTitle').textContent=(fld.icon||'📁')+' '+fld.name;
-      document.getElementById('curFolderDesc').textContent=fld.description||'Executive Ledger Register';
-      document.getElementById('printFolderName').textContent=fld.name;
-      document.getElementById('colFlightCountry').textContent=fld.isVisitVisa?'Country / Visa':'Flight / Service';
-      document.getElementById('countryPanel').classList.toggle('hidden',!fld.isVisitVisa);
-      renderActiveLedger();
-    }
-
-    function renderCountries(){
-      const fld=getActiveFolder(); if(!fld||!fld.isVisitVisa) return;
-      const g=document.getElementById('countryGrid');
-      g.innerHTML=`<button class="c-btn ${selectedCountry==='ALL'?'active':''}" onclick="selectCountry('ALL')">All Countries</button>`+
-        countries.map(c=>`<button class="c-btn ${selectedCountry===c?'active':''}" onclick="selectCountry('${esc(c)}')">${esc(c)}</button>`).join('');
-    }
-
-    function selectCountry(country){
-      selectedCountry=country; renderCountries();
-      if(country!=='ALL'){
-        const fld=getActiveFolder();
-        const has=fld.flights.some(f=>(f.flight||'').toLowerCase()===country.toLowerCase());
-        if(!has){
-          fld.flights.push({id:'FL-'+Date.now(),sr:String(fld.flights.length+1).padStart(2,'0'),name:'',pnr:'',flight:country,date:new Date().toISOString().slice(0,10),description:'Visit Visa',total:'',receive:''});
-          saveFolders(); showToast(`Added ${country} Visit Visa row!`); return;
+      const user = document.getElementById('loginUser').value.trim();
+      const pass = document.getElementById('loginPass').value;
+      const errBox = document.getElementById('loginError');
+      errBox.style.display = 'none';
+      showLoader(true);
+      try {
+        const res = await runServer('loginUser', user, pass);
+        if (!res.success) {
+          errBox.textContent = res.message || 'Login failed.';
+          errBox.style.display = 'block';
+          return;
         }
+        STATE.token = res.token;
+        STATE.currency = res.currency || 'PKR';
+        STATE.agencyEmail = res.agencyEmail;
+        document.getElementById('loginScreen').style.display = 'none';
+        document.getElementById('appShell').style.display = 'block';
+        await refreshData();
+      } catch (err) {
+        errBox.textContent = err.message;
+        errBox.style.display = 'block';
+      } finally {
+        showLoader(false);
       }
-      renderFlights();
+    });
+
+    async function handleLogout(silent) {
+      if (!silent && STATE.token) {
+        try { await runServer('logoutUser', STATE.token); } catch (e) {}
+      }
+      STATE.token = null;
+      document.getElementById('appShell').style.display = 'none';
+      document.getElementById('loginScreen').style.display = 'flex';
+      document.getElementById('loginPass').value = '';
     }
 
-    function addCustomCountry(){
-      const c=prompt('Enter Country Name:'); if(!c) return;
-      const clean=c.trim(); if(!clean) return;
-      if(!countries.includes(clean)){countries.push(clean);localStorage.setItem(KEYS.COUNTRIES,JSON.stringify(countries));}
-      selectCountry(clean);
+    async function refreshData() {
+      showLoader(true);
+      try {
+        const data = await runServer('getAppData', STATE.token);
+        STATE.customers = data.customers || [];
+        STATE.transactions = data.transactions || [];
+        STATE.auditLogs = data.auditLogs || [];
+        STATE.currency = data.currency || 'PKR';
+        STATE.spreadsheetUrl = data.spreadsheetUrl || '';
+        renderCurrentView();
+      } catch (err) {
+        toast('Error: ' + err.message);
+      } finally {
+        showLoader(false);
+      }
     }
 
-    function renderActiveLedger(){renderCountries();renderKPIs();renderFlights();renderBanks()}
-
-    function renderKPIs(){
-      const fld=getActiveFolder(); if(!fld) return;
-      const total=fld.flights.reduce((s,f)=>s+Number(f.total||0),0), recv=fld.flights.reduce((s,f)=>s+Number(f.receive||0),0), bankSum=fld.banks.reduce((s,b)=>s+Number(b.amount||0),0);
-      document.getElementById('kpiTotal').textContent=fmtNum(total);
-      document.getElementById('kpiReceived').textContent=fmtNum(recv);
-      document.getElementById('kpiRemaining').textContent=fmtNum(total-recv);
-      document.getElementById('kpiBankTotal').textContent=fmtNum(bankSum);
-      document.getElementById('kpiEntries').textContent=`${fld.flights.length} Entries`;
-      document.getElementById('kpiBankCount').textContent=`${fld.banks.length} Deposit Logs`;
-    }
-
-    function addFlightRow(){
-      const fld=getActiveFolder(); if(!fld) return;
-      const defService=(fld.isVisitVisa && selectedCountry!=='ALL')?selectedCountry:'';
-      fld.flights.push({
-        id:'FL-'+Date.now()+Math.floor(Math.random()*99),
-        sr:String(fld.flights.length+1).padStart(2,'0'),
-        name:'',pnr:'',flight:defService,
-        date:new Date().toISOString().slice(0,10),
-        description:fld.isVisitVisa?'Visit Visa':'',total:'',receive:''
+    function getCustomerStats(customerId) {
+      const txs = STATE.transactions
+        .filter(t => t.CustomerID === customerId)
+        .sort((a, b) => a.Date !== b.Date ? (a.Date < b.Date ? -1 : 1) : (a.CreatedAt < b.CreatedAt ? -1 : 1));
+      let debit = 0, credit = 0;
+      const enriched = txs.map(t => {
+        debit += t.Debit;
+        credit += t.Credit;
+        return { ...t, runningBalance: debit - credit };
       });
-      saveFolders(); showToast('New row added!');
+      return { txs: enriched, totalDebit: debit, totalCredit: credit, balance: debit - credit };
     }
 
-    function updateFlightCell(id,field,val){
-      const fld=getActiveFolder(), f=fld?.flights.find(x=>x.id===id); if(!f) return;
-      f[field]=field==='pnr'?val.toUpperCase():val;
-      saveStorageOnly();
-      if(field==='total'||field==='receive'){
-        const rem=Number(f.total||0)-Number(f.receive||0), el=document.getElementById('rem_'+id);
-        if(el){el.textContent=fmtNum(rem);el.style.color=rem>0?'var(--amber)':'var(--green)';}
-        renderKPIs();
-      }
+    function getCustomerName(customerId) {
+      const c = STATE.customers.find(x => x.CustomerID === customerId);
+      return c ? c.Name : customerId;
     }
 
-    function deleteFlight(id){
-      if(safeLock) return alert('Delete Protection is ON. Turn it off in top bar to delete rows.');
-      const fld=getActiveFolder(), row=fld?.flights.find(f=>f.id===id); if(!row||!confirm('Move row to Recovery Bin?')) return;
-      trash.unshift({type:'FLIGHT',folderId:fld.id,folderName:fld.name,deletedAt:nowTimeStr(),item:row});
-      fld.flights=fld.flights.filter(f=>f.id!==id);
-      saveFolders(); showToast('Row moved to Recovery Bin.');
-    }
+    function switchView(view, customerId = null) {
+      STATE.activeView = view;
+      if (customerId) STATE.selectedCustomerId = customerId;
 
-    function renderFlights(){
-      const fld=getActiveFolder(); if(!fld) return;
-      const q=document.getElementById('searchFlight').value.trim().toLowerCase(), tbody=document.getElementById('flightTableBody');
-      const filtered=fld.flights.filter(f=>{
-        if(fld.isVisitVisa && selectedCountry!=='ALL' && (f.flight||'').toLowerCase()!==selectedCountry.toLowerCase()) return false;
-        return !q||[f.sr,f.name,f.pnr,f.flight,f.date,f.description].some(v=>String(v||'').toLowerCase().includes(q));
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const target = view === 'customer-detail' ? 'customers' : view;
+        btn.classList.toggle('active', btn.dataset.view === target);
       });
-      if(!filtered.length){tbody.innerHTML=`<tr><td colspan="10" style="text-align:center;padding:22px;color:var(--muted);">No entries yet. Click <strong>+ Add New Row</strong>${fld.isVisitVisa?' or select a Country above':''}.</td></tr>`;return}
-      tbody.innerHTML=filtered.map(f=>{
-        const rem=Number(f.total||0)-Number(f.receive||0);
-        return `<tr>
-          <td><input class="cell-inp" value="${esc(f.sr)}" oninput="updateFlightCell('${f.id}','sr',this.value)"/></td>
-          <td><input class="cell-inp" placeholder="Client Name" value="${esc(f.name)}" oninput="updateFlightCell('${f.id}','name',this.value)"/></td>
-          <td><input class="cell-inp cell-pnr" placeholder="PNR / PP" value="${esc(f.pnr)}" oninput="updateFlightCell('${f.id}','pnr',this.value)"/></td>
-          <td><input class="cell-inp" placeholder="${fld.isVisitVisa?'Country':'Flight / Package'}" value="${esc(f.flight)}" oninput="updateFlightCell('${f.id}','flight',this.value)"/></td>
-          <td><input type="date" class="cell-inp" value="${esc(f.date)}" oninput="updateFlightCell('${f.id}','date',this.value)"/></td>
-          <td><input class="cell-inp" placeholder="Description..." value="${esc(f.description)}" oninput="updateFlightCell('${f.id}','description',this.value)"/></td>
-          <td><input type="number" step="0.01" class="cell-inp cell-num" placeholder="0" value="${esc(f.total)}" oninput="updateFlightCell('${f.id}','total',this.value)"/></td>
-          <td><input type="number" step="0.01" class="cell-inp cell-num" style="color:var(--green);" placeholder="0" value="${esc(f.receive)}" oninput="updateFlightCell('${f.id}','receive',this.value)"/></td>
-          <td class="rem-cell" id="rem_${f.id}" style="color:${rem>0?'var(--amber)':'var(--green)'};">${fmtNum(rem)}</td>
-          <td class="no-print" style="white-space:nowrap;"><button class="btn btn-royal btn-xs" onclick="openPayModal('${f.id}')">Pay</button> <button class="btn btn-danger btn-xs" onclick="deleteFlight('${f.id}')">✕</button></td>
-        </tr>`;
-      }).join('');
+
+      ['dashboard', 'customers', 'customer-detail', 'transactions', 'audit'].forEach(v => {
+        document.getElementById('view-' + v).style.display = (v === view) ? 'block' : 'none';
+      });
+      renderCurrentView();
     }
 
-    function addBankRow(){
-      const fld=getActiveFolder(); if(!fld) return;
-      fld.banks.unshift({id:'BK-'+Date.now(),amount:'',from:'',time:nowTimeStr(),description:''});
-      saveFolders(); showToast('New bank row added!');
-    }
-    function updateBankCell(id,field,val){
-      const fld=getActiveFolder(), b=fld?.banks.find(x=>x.id===id); if(!b) return;
-      b[field]=val; saveStorageOnly(); if(field==='amount') renderKPIs();
-    }
-    function deleteBank(id){
-      if(safeLock) return alert('Delete Protection is ON.');
-      const fld=getActiveFolder(), row=fld?.banks.find(b=>b.id===id); if(!row||!confirm('Move bank entry to Recovery Bin?')) return;
-      trash.unshift({type:'BANK',folderId:fld.id,folderName:fld.name,deletedAt:nowTimeStr(),item:row});
-      fld.banks=fld.banks.filter(b=>b.id!==id); saveFolders(); showToast('Moved to Recovery Bin.');
-    }
-    function renderBanks(){
-      const fld=getActiveFolder(); if(!fld) return;
-      const q=document.getElementById('searchBank').value.trim().toLowerCase(), tbody=document.getElementById('bankTableBody');
-      const list=fld.banks.filter(b=>!q||[b.amount,b.from,b.time,b.description].some(v=>String(v||'').toLowerCase().includes(q)));
-      if(!list.length){tbody.innerHTML=`<tr><td colspan="6" style="text-align:center;padding:20px;color:var(--muted);">No bank logs yet.</td></tr>`;return}
-      tbody.innerHTML=list.map((b,i)=>`<tr>
-        <td style="padding-left:10px;font-weight:700;color:var(--navy);">${i+1}</td>
-        <td><input type="number" step="0.01" class="cell-inp cell-num" style="color:var(--green);" placeholder="0" value="${esc(b.amount)}" oninput="updateBankCell('${b.id}','amount',this.value)"/></td>
-        <td><input class="cell-inp" placeholder="Bank Account Name" value="${esc(b.from)}" oninput="updateBankCell('${b.id}','from',this.value)"/></td>
-        <td><input class="cell-inp" placeholder="Time" value="${esc(b.time)}" oninput="updateBankCell('${b.id}','time',this.value)"/></td>
-        <td><input class="cell-inp" placeholder="Description / Linked PNR" value="${esc(b.description)}" oninput="updateBankCell('${b.id}','description',this.value)"/></td>
-        <td class="no-print"><button class="btn btn-danger btn-xs" onclick="deleteBank('${b.id}')">✕</button></td>
-      </tr>`).join('');
+    function renderCurrentView() {
+      if (STATE.activeView === 'dashboard') renderDashboard();
+      else if (STATE.activeView === 'customers') renderCustomers();
+      else if (STATE.activeView === 'customer-detail') renderCustomerDetail();
+      else if (STATE.activeView === 'transactions') renderAllTransactions();
+      else if (STATE.activeView === 'audit') renderAudit();
     }
 
-    /* PAY MODAL */
-    function closeModal(id){document.getElementById(id).classList.add('hidden')}
-    function openPayModal(fid){
-      const fld=getActiveFolder(), f=fld?.flights.find(x=>x.id===fid); if(!f) return;
-      const rem=Number(f.total||0)-Number(f.receive||0);
-      document.getElementById('pFlightId').value=f.id;
-      document.getElementById('paySummary').innerHTML=`<strong>${esc(f.name||'Client')}</strong> • Ref: <strong>${esc(f.pnr||'N/A')}</strong><br/>Remaining: <strong style="color:var(--amber);">${fmtNum(rem)}</strong>`;
-      document.getElementById('pAmount').value=rem>0?rem:'';
-      document.getElementById('pBank').value=''; document.getElementById('pTime').value=nowTimeStr();
-      document.getElementById('pDesc').value=`${f.pnr||''} ${f.name?'('+f.name+')':''} ${f.flight?'- '+f.flight:''}`.trim();
-      document.getElementById('payModal').classList.remove('hidden');
-    }
-    document.getElementById('payForm').addEventListener('submit',function(e){
-      e.preventDefault();
-      const fld=getActiveFolder(), f=fld?.flights.find(x=>x.id===document.getElementById('pFlightId').value), amt=Number(document.getElementById('pAmount').value||0);
-      if(!f||amt<=0) return alert('Enter valid amount.');
-      f.receive=Number(f.receive||0)+amt;
-      fld.banks.unshift({id:'BK-'+Date.now(),amount:amt,from:document.getElementById('pBank').value.trim(),time:document.getElementById('pTime').value.trim(),description:document.getElementById('pDesc').value.trim()});
-      saveFolders(); closeModal('payModal'); showToast('Payment synced to Bank Log!');
-    });
+    function renderDashboard() {
+      const totalDebit = STATE.transactions.reduce((s, t) => s + t.Debit, 0);
+      const totalCredit = STATE.transactions.reduce((s, t) => s + t.Credit, 0);
+      const receivable = totalDebit - totalCredit;
 
-    /* SETTINGS */
-    function openSettingsModal(tab='tabBrand'){
-      document.getElementById('setBrandName').value=brand.name;
-      document.getElementById('setBrandSub').value=brand.sub;
-      document.getElementById('setCurrency').value=brand.currency||'';
-      document.getElementById('cloudDbUrl').value=cloudUrl;
-      applyBrandUI(); renderGmailList(); renderTrashList();
-      const btn=document.querySelector(`.tab-btn[data-tab="${tab}"]`); if(btn) switchTab(tab,btn);
-      document.getElementById('settingsModal').classList.remove('hidden');
-    }
-    function switchTab(id,btn){
-      document.querySelectorAll('.tab-pane').forEach(p=>p.classList.add('hidden'));
-      document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
-      document.getElementById(id).classList.remove('hidden'); btn.classList.add('active');
-    }
-    function handleLogoUpload(e){
-      const file=e.target.files[0]; if(!file) return;
-      const r=new FileReader(); r.onload=ev=>{brand.customLogo=ev.target.result;localStorage.setItem(KEYS.BRAND,JSON.stringify(brand));applyBrandUI();showToast('Logo updated!')}; r.readAsDataURL(file);
-    }
-    function resetDefaultLogo(){brand.customLogo='';localStorage.setItem(KEYS.BRAND,JSON.stringify(brand));applyBrandUI();showToast('Aviation Crest restored!')}
-    document.getElementById('brandForm').addEventListener('submit',function(e){
-      e.preventDefault();
-      brand.name=document.getElementById('setBrandName').value.trim();
-      brand.sub=document.getElementById('setBrandSub').value.trim();
-      brand.currency=document.getElementById('setCurrency').value.trim();
-      localStorage.setItem(KEYS.BRAND,JSON.stringify(brand)); applyBrandUI();
-      if(activeFolderId) renderActiveLedger(); else renderFolders();
-      showToast('Brand settings saved!');
-    });
+      const topBalances = STATE.customers.map(c => ({
+        ...c, ...getCustomerStats(c.CustomerID)
+      })).sort((a, b) => b.balance - a.balance).slice(0, 6);
 
-    function renderGmailList(){
-      document.getElementById('gmailListContainer').innerHTML=authorizedEmails.map((em,i)=>`<div class="list-row"><span>${esc(em)}</span><div style="display:flex;gap:6px;"><button class="btn btn-outline btn-xs" onclick="editGmail(${i})">Edit</button><button class="btn btn-danger btn-xs" onclick="removeGmail(${i})">Del</button></div></div>`).join('');
-    }
-    document.getElementById('addGmailForm').addEventListener('submit',function(e){
-      e.preventDefault(); const em=document.getElementById('newGmailInput').value.replace(/\s+/g,'').toLowerCase();
-      if(!em||authorizedEmails.includes(em)) return alert('Invalid or duplicate.');
-      authorizedEmails.push(em); localStorage.setItem(KEYS.EMAILS,JSON.stringify(authorizedEmails));
-      document.getElementById('newGmailInput').value=''; renderGmailList(); showToast('Username added!');
-    });
-    function editGmail(i){
-      const u=prompt('Edit Gmail:',authorizedEmails[i]); if(!u) return; const c=u.replace(/\s+/g,'').toLowerCase();
-      if(!c.includes('@')) return alert('Invalid email.');
-      if(authorizedEmails[i]===currentUser) currentUser=c;
-      authorizedEmails[i]=c; localStorage.setItem(KEYS.EMAILS,JSON.stringify(authorizedEmails));
-      renderGmailList(); document.getElementById('activeUserEmail').textContent=currentUser; showToast('Updated!');
-    }
-    function removeGmail(i){
-      if(authorizedEmails.length<=1) return alert('At least 1 user must remain!');
-      if(!confirm(`Remove ${authorizedEmails[i]}?`)) return;
-      const rem=authorizedEmails.splice(i,1)[0]; localStorage.setItem(KEYS.EMAILS,JSON.stringify(authorizedEmails));
-      renderGmailList(); if(currentUser===rem) logout(); showToast('Removed.');
+      const recentTx = [...STATE.transactions]
+        .sort((a, b) => b.CreatedAt.localeCompare(a.CreatedAt))
+        .slice(0, 8);
+
+      document.getElementById('view-dashboard').innerHTML = `
+        <div class="page-header">
+          <div>
+            <h2>Executive Dashboard</h2>
+            <p style="color:var(--muted);font-size:13px;">Live financial overview &bull; All records backed up in ${esc(STATE.agencyEmail)}</p>
+          </div>
+          <div class="toolbar">
+            <button class="btn btn-outline" onclick="openCustomerModal()">+ New Customer</button>
+            <button class="btn btn-primary" onclick="openTxModal()">+ Add Payment / Bill</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Total Customers</div>
+            <div class="kpi-value">${STATE.customers.length}</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Total Billed (Debit)</div>
+            <div class="kpi-value">${money(totalDebit)}</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Total Received (Credit)</div>
+            <div class="kpi-value" style="color:var(--success);">${money(totalCredit)}</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Net Receivable Balance</div>
+            <div class="kpi-value" style="color:${receivable > 0 ? 'var(--danger)' : 'var(--success)'};">${money(receivable)}</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3>Customer Balances Overview</h3>
+            <button class="btn btn-outline btn-sm" onclick="switchView('customers')">View All Customers</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Customer</th><th>Phone</th><th class="num">Billed</th><th class="num">Paid</th><th class="num">Balance</th><th>Action</th></tr>
+              </thead>
+              <tbody>
+                ${topBalances.length ? topBalances.map(c => `
+                  <tr>
+                    <td><strong>${esc(c.Name)}</strong><br><span style="font-size:11px;color:var(--muted);">${esc(c.CustomerID)}</span></td>
+                    <td>${esc(c.Phone || '-')}</td>
+                    <td class="num">${money(c.totalDebit)}</td>
+                    <td class="num" style="color:var(--success);">${money(c.totalCredit)}</td>
+                    <td class="num"><strong>${money(c.balance)}</strong></td>
+                    <td><button class="btn btn-primary btn-sm" onclick="switchView('customer-detail','${esc(c.CustomerID)}')">Open Ledger</button></td>
+                  </tr>
+                `).join('') : '<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:24px;">Abhi koi customer add nahi hua. "+ New Customer" se shuru karen.</td></tr>'}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3>Recent Ledger Entries</h3>
+            <button class="btn btn-outline btn-sm" onclick="switchView('transactions')">All Entries</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Date</th><th>Customer</th><th>Service / Ref</th><th class="num">Debit</th><th class="num">Credit</th></tr>
+              </thead>
+              <tbody>
+                ${recentTx.length ? recentTx.map(t => `
+                  <tr>
+                    <td>${esc(t.Date)}</td>
+                    <td><strong>${esc(getCustomerName(t.CustomerID))}</strong></td>
+                    <td>${esc(t.ServiceType)} ${t.ReferenceNo ? `<span class="badge badge-gold">${esc(t.ReferenceNo)}</span>` : ''}</td>
+                    <td class="num" style="color:var(--danger);">${t.Debit > 0 ? money(t.Debit) : '-'}</td>
+                    <td class="num" style="color:var(--success);">${t.Credit > 0 ? money(t.Credit) : '-'}</td>
+                  </tr>
+                `).join('') : '<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:24px;">No transactions recorded yet.</td></tr>'}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
     }
 
-    document.getElementById('passwordForm').addEventListener('submit',function(e){
-      e.preventDefault();
-      if(document.getElementById('curPass').value!==localStorage.getItem(KEYS.PASS)) return alert('Current password incorrect!');
-      const nw=document.getElementById('newPass').value;
-      if(nw!==document.getElementById('confirmPass').value) return alert('Passwords do not match!');
-      localStorage.setItem(KEYS.PASS,nw); document.getElementById('passwordForm').reset(); showToast('Password updated!');
-    });
+    function renderCustomers() {
+      const q = (document.getElementById('custSearch')?.value || '').toLowerCase();
+      const rows = STATE.customers
+        .map(c => ({ ...c, ...getCustomerStats(c.CustomerID) }))
+        .filter(c => !q || c.Name.toLowerCase().includes(q) || c.Phone.toLowerCase().includes(q) || c.CustomerID.toLowerCase().includes(q));
 
-    document.getElementById('cloudForm').addEventListener('submit',async function(e){
-      e.preventDefault(); const u=cleanCloudBase(document.getElementById('cloudDbUrl').value); if(!u) return;
-      cloudUrl=u; localStorage.setItem(KEYS.CLOUD,cloudUrl); applyBrandUI(); await pushToCloud(); showToast('Cloud Synced!');
-    });
-    function disconnectCloud(){cloudUrl='';localStorage.removeItem(KEYS.CLOUD);document.getElementById('cloudDbUrl').value='';applyBrandUI();showToast('Disconnected.')}
-
-    function renderTrashList(){
-      const b=document.getElementById('trashListContainer');
-      if(!trash.length){b.innerHTML=`<div style="font-size:12px;color:var(--muted);">Recovery Bin is empty.</div>`;return}
-      b.innerHTML=trash.slice(0,20).map((t,i)=>`<div class="list-row"><div><strong>${esc(t.type)}</strong>: ${esc(t.type==='FOLDER'?t.item.name:(t.item.name||t.item.from||t.item.pnr||'Entry'))}<div style="font-size:10.5px;color:var(--muted);">${esc(t.deletedAt)}</div></div><button class="btn btn-royal btn-xs" onclick="restoreTrash(${i})">Restore</button></div>`).join('');
+      document.getElementById('view-customers').innerHTML = `
+        <div class="page-header">
+          <h2>Customers &amp; Accounts</h2>
+          <div class="toolbar">
+            <input type="text" id="custSearch" placeholder="Search name, phone, ID..." value="${esc(q)}" oninput="renderCustomers()" />
+            <button class="btn btn-primary" onclick="openCustomerModal()">+ New Customer</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Customer</th><th>Contact</th><th>Passport/CNIC</th><th class="num">Total Billed</th><th class="num">Total Paid</th><th class="num">Status / Balance</th><th>Actions</th></tr>
+              </thead>
+              <tbody>
+                ${rows.length ? rows.map(c => {
+                  const badge = c.balance > 0 ? `<span class="badge badge-due">Due: ${money(c.balance)}</span>`
+                    : (c.balance < 0 ? `<span class="badge badge-adv">Adv: ${money(Math.abs(c.balance))}</span>` : `<span class="badge badge-paid">Settled</span>`);
+                  return `
+                    <tr>
+                      <td><strong>${esc(c.Name)}</strong><br><span style="font-size:11px;color:var(--muted);">${esc(c.CustomerID)}</span></td>
+                      <td>${esc(c.Phone || '-')}<br><span style="font-size:11px;color:var(--muted);">${esc(c.Email || 'No email')}</span></td>
+                      <td>${esc(c.PassportOrCNIC || '-')}</td>
+                      <td class="num">${money(c.totalDebit)}</td>
+                      <td class="num" style="color:var(--success);">${money(c.totalCredit)}</td>
+                      <td class="num">${badge}</td>
+                      <td>
+                        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                          <button class="btn btn-primary btn-sm" onclick="switchView('customer-detail','${esc(c.CustomerID)}')">Ledger</button>
+                          <button class="btn btn-outline btn-sm" onclick="openCustomerModal('${esc(c.CustomerID)}')">Edit</button>
+                        </div>
+                      </td>
+                    </tr>`;
+                }).join('') : '<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:28px;">No matching customers found.</td></tr>'}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
     }
-    function restoreTrash(i){
-      const r=trash.splice(i,1)[0]; if(!r) return;
-      if(r.type==='FOLDER') folders.unshift(r.item);
-      else{
-        let target=folders.find(f=>f.id===r.folderId);
-        if(!target){target={id:r.folderId||'FLD-'+Date.now(),icon:'📁',name:r.folderName||'Restored',description:'Restored',flights:[],banks:[]};folders.unshift(target);}
-        if(r.type==='FLIGHT') target.flights.push(r.item);
-        if(r.type==='BANK') target.banks.unshift(r.item);
+
+    function renderCustomerDetail() {
+      const cust = STATE.customers.find(c => c.CustomerID === STATE.selectedCustomerId);
+      if (!cust) { switchView('customers'); return; }
+
+      const stats = getCustomerStats(cust.CustomerID);
+      const from = STATE.ledgerFrom;
+      const to = STATE.ledgerTo;
+      const filtered = stats.txs.filter(t => (!from || t.Date >= from) && (!to || t.Date <= to));
+
+      document.getElementById('view-customer-detail').innerHTML = `
+        <div class="page-header">
+          <div>
+            <button class="btn btn-outline btn-sm" style="margin-bottom:8px;" onclick="switchView('customers')">&larr; Back to Customers</button>
+            <h2>${esc(cust.Name)}</h2>
+            <p style="color:var(--muted);font-size:13px;">
+              ID: ${esc(cust.CustomerID)} &bull; Phone: ${esc(cust.Phone || '-')} &bull; Email: ${esc(cust.Email || 'Not set')}
+            </p>
+          </div>
+          <div class="toolbar">
+            <button class="btn btn-outline btn-sm" onclick="openCustomerModal('${esc(cust.CustomerID)}')">Edit Profile</button>
+            <button class="btn btn-primary btn-sm" onclick="openTxModal(null,'${esc(cust.CustomerID)}')">+ Add Entry</button>
+            <button class="btn btn-gold btn-sm" onclick="downloadCustomerPdf('${esc(cust.CustomerID)}')">Download PDF</button>
+            <button class="btn btn-success btn-sm" onclick="openEmailModal('${esc(cust.CustomerID)}')">Email PDF</button>
+            <button class="btn btn-outline btn-sm" onclick="shareWhatsApp('${esc(cust.CustomerID)}')">WhatsApp</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Total Billed</div>
+            <div class="kpi-value">${money(stats.totalDebit)}</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Total Paid</div>
+            <div class="kpi-value" style="color:var(--success);">${money(stats.totalCredit)}</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Current Balance Due</div>
+            <div class="kpi-value" style="color:${stats.balance > 0 ? 'var(--danger)' : 'var(--success)'};">${money(stats.balance)}</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3>Statement Ledger</h3>
+            <div class="toolbar">
+              <input type="date" value="${esc(from)}" onchange="STATE.ledgerFrom=this.value;renderCustomerDetail();" title="From Date" />
+              <input type="date" value="${esc(to)}" onchange="STATE.ledgerTo=this.value;renderCustomerDetail();" title="To Date" />
+              <button class="btn btn-outline btn-sm" onclick="STATE.ledgerFrom='';STATE.ledgerTo='';renderCustomerDetail();">Clear Dates</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Date</th><th>Service &amp; Ref</th><th>Description / Method</th><th class="num">Debit</th><th class="num">Credit</th><th class="num">Balance</th><th>Action</th></tr>
+              </thead>
+              <tbody>
+                ${filtered.length ? filtered.map(t => `
+                  <tr>
+                    <td>${esc(t.Date)}</td>
+                    <td><strong>${esc(t.ServiceType)}</strong><br><span style="font-size:11px;color:var(--muted);">${esc(t.ReferenceNo || t.TxID)}</span></td>
+                    <td>${esc(t.Description || '-')}<br><span style="font-size:11px;color:var(--muted);">Method: ${esc(t.PaymentMethod)}</span></td>
+                    <td class="num" style="color:var(--danger);">${t.Debit > 0 ? money(t.Debit) : '-'}</td>
+                    <td class="num" style="color:var(--success);">${t.Credit > 0 ? money(t.Credit) : '-'}</td>
+                    <td class="num"><strong>${money(t.runningBalance)}</strong></td>
+                    <td><button class="btn btn-outline btn-sm" onclick="openTxModal('${esc(t.TxID)}')">Edit</button></td>
+                  </tr>
+                `).join('') : '<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:28px;">Is customer ki abhi koi ledger entry nahi hai.</td></tr>'}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAllTransactions() {
+      const q = (document.getElementById('txSearch')?.value || '').toLowerCase();
+      const srv = document.getElementById('txServiceFilter')?.value || '';
+      const rows = [...STATE.transactions]
+        .sort((a, b) => b.Date.localeCompare(a.Date) || b.CreatedAt.localeCompare(a.CreatedAt))
+        .filter(t => (!srv || t.ServiceType === srv) &&
+          (!q || getCustomerName(t.CustomerID).toLowerCase().includes(q) || t.Description.toLowerCase().includes(q) || t.ReferenceNo.toLowerCase().includes(q)));
+
+      document.getElementById('view-transactions').innerHTML = `
+        <div class="page-header">
+          <h2>All Ledger Transactions</h2>
+          <div class="toolbar">
+            <input type="text" id="txSearch" placeholder="Search customer, PNR, desc..." value="${esc(q)}" oninput="renderAllTransactions()" />
+            <select id="txServiceFilter" onchange="renderAllTransactions()">
+              <option value="">All Services</option>
+              <option ${srv==='Air Ticket'?'selected':''}>Air Ticket</option>
+              <option ${srv==='Umrah Package'?'selected':''}>Umrah Package</option>
+              <option ${srv==='Visa Service'?'selected':''}>Visa Service</option>
+              <option ${srv==='Hotel Booking'?'selected':''}>Hotel Booking</option>
+              <option ${srv==='Tour Package'?'selected':''}>Tour Package</option>
+              <option ${srv==='Payment Received'?'selected':''}>Payment Received</option>
+              <option ${srv==='Refund / Adjustment'?'selected':''}>Refund / Adjustment</option>
+            </select>
+            <button class="btn btn-primary" onclick="openTxModal()">+ New Entry</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Date</th><th>Customer</th><th>Service / Ref</th><th>Description</th><th class="num">Debit</th><th class="num">Credit</th><th>Action</th></tr>
+              </thead>
+              <tbody>
+                ${rows.length ? rows.map(t => `
+                  <tr>
+                    <td>${esc(t.Date)}</td>
+                    <td><a href="#" onclick="switchView('customer-detail','${esc(t.CustomerID)}');return false;" style="color:var(--navy);font-weight:700;">${esc(getCustomerName(t.CustomerID))}</a></td>
+                    <td>${esc(t.ServiceType)}<br><span style="font-size:11px;color:var(--muted);">${esc(t.ReferenceNo || t.TxID)}</span></td>
+                    <td>${esc(t.Description || '-')}</td>
+                    <td class="num" style="color:var(--danger);">${t.Debit > 0 ? money(t.Debit) : '-'}</td>
+                    <td class="num" style="color:var(--success);">${t.Credit > 0 ? money(t.Credit) : '-'}</td>
+                    <td><button class="btn btn-outline btn-sm" onclick="openTxModal('${esc(t.TxID)}')">Edit</button></td>
+                  </tr>
+                `).join('') : '<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:26px;">No matching transactions.</td></tr>'}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAudit() {
+      document.getElementById('view-audit').innerHTML = `
+        <div class="page-header">
+          <div>
+            <h2>Zero-Delete Audit History</h2>
+            <p style="color:var(--muted);font-size:13px;">Har create, edit aur emailed PDF ka permanent record</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Timestamp</th><th>Action</th><th>Target</th><th>Reason / Details</th><th>Previous Data</th><th>New Data</th></tr>
+              </thead>
+              <tbody>
+                ${STATE.auditLogs.length ? STATE.auditLogs.map(l => `
+                  <tr>
+                    <td style="white-space:nowrap;">${esc(l.Timestamp)}</td>
+                    <td><span class="badge badge-gold">${esc(l.Action)}</span></td>
+                    <td>${esc(l.TargetType)}<br><span style="font-size:11px;color:var(--muted);">${esc(l.TargetID)}</span></td>
+                    <td>${esc(l.Reason)}</td>
+                    <td style="max-width:240px;font-size:11px;word-break:break-word;color:var(--muted);">${esc(l.PreviousData || '-')}</td>
+                    <td style="max-width:240px;font-size:11px;word-break:break-word;">${esc(l.NewData || '-')}</td>
+                  </tr>
+                `).join('') : '<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:26px;">No audit logs yet.</td></tr>'}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+    function openCustomerModal(custId = null) {
+      const form = document.getElementById('customerForm');
+      form.reset();
+      const isEdit = Boolean(custId);
+      document.getElementById('custModalTitle').textContent = isEdit ? 'Edit Customer Profile' : 'Register New Customer';
+      document.getElementById('custAuditBanner').style.display = isEdit ? 'block' : 'none';
+      document.getElementById('custEditReasonGroup').style.display = isEdit ? 'block' : 'none';
+      document.getElementById('custEditReason').required = isEdit;
+
+      if (isEdit) {
+        const c = STATE.customers.find(x => x.CustomerID === custId);
+        document.getElementById('custId').value = c.CustomerID;
+        document.getElementById('custName').value = c.Name;
+        document.getElementById('custPhone').value = c.Phone;
+        document.getElementById('custEmail').value = c.Email;
+        document.getElementById('custPassport').value = c.PassportOrCNIC;
+        document.getElementById('custAddress').value = c.Address;
+      } else {
+        document.getElementById('custId').value = '';
       }
-      saveFolders(); renderTrashList(); showToast('Restored!');
+      openModal('customerModal');
     }
 
-    function exportFullBackup(){
-      const blob=new Blob([JSON.stringify({folders,trash,countries,brand,authorizedEmails,exportedAt:new Date().toISOString()},null,2)],{type:'application/json'});
-      const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=`GOLAN-TRAVELS-Backup-${new Date().toISOString().slice(0,10)}.json`; a.click(); showToast('Backup downloaded!');
-    }
-    function importFullBackup(e){
-      const f=e.target.files[0]; if(!f) return;
-      const r=new FileReader(); r.onload=ev=>{try{
-        const d=JSON.parse(ev.target.result);
-        if(Array.isArray(d.folders)) folders=d.folders;
-        if(Array.isArray(d.trash)) trash=d.trash;
-        if(Array.isArray(d.countries)) countries=d.countries;
-        if(d.brand){brand=Object.assign({},DEFAULT_BRAND,d.brand);localStorage.setItem(KEYS.BRAND,JSON.stringify(brand));}
-        if(Array.isArray(d.authorizedEmails)&&d.authorizedEmails.length){authorizedEmails=d.authorizedEmails;localStorage.setItem(KEYS.EMAILS,JSON.stringify(authorizedEmails));}
-        saveFolders(); applyBrandUI(); renderGmailList(); renderTrashList(); showToast('Backup restored!');
-      }catch{alert('Invalid JSON file.')}}; r.readAsText(f);
+    document.getElementById('customerForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const id = document.getElementById('custId').value;
+      const payload = {
+        CustomerID: id,
+        Name: document.getElementById('custName').value.trim(),
+        Phone: document.getElementById('custPhone').value.trim(),
+        Email: document.getElementById('custEmail').value.trim(),
+        PassportOrCNIC: document.getElementById('custPassport').value.trim(),
+        Address: document.getElementById('custAddress').value.trim(),
+        EditReason: document.getElementById('custEditReason').value.trim()
+      };
+      showLoader(true);
+      try {
+        await runServer(id ? 'updateCustomer' : 'addCustomer', STATE.token, payload);
+        closeModal('customerModal');
+        toast(id ? 'Customer updated & logged in Audit History.' : 'Customer registered successfully!');
+        await refreshData();
+      } catch (err) {
+        toast('Error: ' + err.message);
+      } finally {
+        showLoader(false);
+      }
+    });
+
+    function openTxModal(txId = null, preselectedCustomerId = null) {
+      if (!STATE.customers.length) {
+        toast('Pehle kam az kam ek Customer register karen.');
+        openCustomerModal();
+        return;
+      }
+      const select = document.getElementById('txCustomerId');
+      select.innerHTML = STATE.customers.map(c => `<option value="${esc(c.CustomerID)}">${esc(c.Name)} (${esc(c.CustomerID)})</option>`).join('');
+
+      const isEdit = Boolean(txId);
+      document.getElementById('txModalTitle').textContent = isEdit ? 'Edit Ledger Entry' : 'New Travel Ledger Entry';
+      document.getElementById('txAuditBanner').style.display = isEdit ? 'block' : 'none';
+      document.getElementById('txEditReasonGroup').style.display = isEdit ? 'block' : 'none';
+      document.getElementById('txEditReason').required = isEdit;
+      select.disabled = isEdit;
+
+      if (isEdit) {
+        const t = STATE.transactions.find(x => x.TxID === txId);
+        document.getElementById('txId').value = t.TxID;
+        select.value = t.CustomerID;
+        document.getElementById('txDate').value = t.Date;
+        document.getElementById('txService').value = t.ServiceType;
+        document.getElementById('txRef').value = t.ReferenceNo;
+        document.getElementById('txDesc').value = t.Description;
+        document.getElementById('txDebit').value = t.Debit;
+        document.getElementById('txCredit').value = t.Credit;
+        document.getElementById('txMethod').value = t.PaymentMethod;
+        document.getElementById('txEditReason').value = '';
+      } else {
+        document.getElementById('txForm').reset();
+        document.getElementById('txId').value = '';
+        document.getElementById('txDate').value = todayISO();
+        document.getElementById('txDebit').value = 0;
+        document.getElementById('txCredit').value = 0;
+        if (preselectedCustomerId) select.value = preselectedCustomerId;
+      }
+      openModal('txModal');
     }
 
-    function exportCSV(){
-      const fld=getActiveFolder(); if(!fld) return;
-      const rows=[
-        [`${brand.name} - ${brand.sub} (${fld.name})`],
-        ['SR No','Name','PNR / Ref',fld.isVisitVisa?'Country':'Flight / Service','Date','Description','Total','Receive','Remaining'],
-        ...fld.flights.map(f=>[f.sr,f.name,f.pnr,f.flight,f.date,f.description,f.total,f.receive,Number(f.total||0)-Number(f.receive||0)]),
-        [],['ACCOUNT RECEIVE & BANK LOG'],['#','Account Receive','From (Bank Account)','Time','Description'],
-        ...fld.banks.map((b,i)=>[i+1,b.amount,b.from,b.time,b.description])
-      ];
-      const csv=rows.map(r=>r.map(v=>`"${String(v??'').replace(/"/g,'""')}"`).join(',')).join('\n');
-      const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8;'})); a.download=`${fld.name.replace(/\s+/g,'-')}-${new Date().toISOString().slice(0,10)}.csv`; a.click(); showToast('Excel CSV downloaded!');
+    document.getElementById('txForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const id = document.getElementById('txId').value;
+      const payload = {
+        TxID: id,
+        CustomerID: document.getElementById('txCustomerId').value,
+        Date: document.getElementById('txDate').value,
+        ServiceType: document.getElementById('txService').value,
+        ReferenceNo: document.getElementById('txRef').value.trim(),
+        Description: document.getElementById('txDesc').value.trim(),
+        Debit: Number(document.getElementById('txDebit').value) || 0,
+        Credit: Number(document.getElementById('txCredit').value) || 0,
+        PaymentMethod: document.getElementById('txMethod').value,
+        EditReason: document.getElementById('txEditReason').value.trim()
+      };
+      showLoader(true);
+      try {
+        await runServer(id ? 'updateTransaction' : 'addTransaction', STATE.token, payload);
+        closeModal('txModal');
+        toast(id ? 'Entry updated & old record preserved in Audit Log.' : 'Ledger entry saved!');
+        await refreshData();
+      } catch (err) {
+        toast('Error: ' + err.message);
+      } finally {
+        showLoader(false);
+      }
+    });
+
+    async function downloadCustomerPdf(customerId) {
+      showLoader(true);
+      try {
+        const res = await runServer('generateStatementPdfBase64', STATE.token, {
+          CustomerID: customerId,
+          DateFrom: STATE.ledgerFrom,
+          DateTo: STATE.ledgerTo
+        });
+        const byteChars = atob(res.base64);
+        const bytes = new Uint8Array(byteChars.length);
+        for (let i = 0; i < byteChars.length; i++) bytes[i] = byteChars.charCodeAt(i);
+        const blob = new Blob([bytes], { type: 'application/pdf' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = res.fileName;
+        a.click();
+        URL.revokeObjectURL(url);
+        toast('Luxury PDF downloaded!');
+      } catch (err) {
+        toast('PDF Error: ' + err.message);
+      } finally {
+        showLoader(false);
+      }
     }
 
-    checkAuth();
+    function openEmailModal(customerId) {
+      const cust = STATE.customers.find(c => c.CustomerID === customerId);
+      document.getElementById('emailCustId').value = customerId;
+      document.getElementById('emailRecipient').value = cust?.Email || '';
+      document.getElementById('emailDateFrom').value = STATE.ledgerFrom || '';
+      document.getElementById('emailDateTo').value = STATE.ledgerTo || '';
+      document.getElementById('emailNote').value = '';
+      openModal('emailModal');
+    }
+
+    document.getElementById('emailForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const payload = {
+        CustomerID: document.getElementById('emailCustId').value,
+        RecipientEmail: document.getElementById('emailRecipient').value.trim(),
+        DateFrom: document.getElementById('emailDateFrom').value,
+        DateTo: document.getElementById('emailDateTo').value,
+        CustomMessage: document.getElementById('emailNote').value.trim()
+      };
+      showLoader(true);
+      try {
+        const res = await runServer('sendStatementEmail', STATE.token, payload);
+        closeModal('emailModal');
+        toast('PDF successfully sent to ' + res.sentTo);
+        await refreshData();
+      } catch (err) {
+        toast('Email Error: ' + err.message);
+      } finally {
+        showLoader(false);
+      }
+    });
+
+    function shareWhatsApp(customerId) {
+      const cust = STATE.customers.find(c => c.CustomerID === customerId);
+      const stats = getCustomerStats(customerId);
+      const phone = (cust.Phone || '').replace(/[^0-9]/g, '');
+      const text = encodeURIComponent(
+        `*${STATE.agencyName}*\n` +
+        `Ledger Summary for *${cust.Name}*\n\n` +
+        `Total Billed: ${money(stats.totalDebit)}\n` +
+        `Total Paid: ${money(stats.totalCredit)}\n` +
+        `*Balance Due: ${money(stats.balance)}*\n\n` +
+        `Thank you for travelling with us.`
+      );
+      window.open(`https://wa.me/${phone}?text=${text}`, '_blank');
+    }
+
+    async function triggerBackupEmail() {
+      showLoader(true);
+      try {
+        const res = await runServer('sendBackupToAdminEmail', STATE.token);
+        toast('Full backup emailed to ' + res.sentTo);
+      } catch (err) {
+        toast('Backup Error: ' + err.message);
+      } finally {
+        showLoader(false);
+      }
+    }
   </script>
 </body>
 </html>
