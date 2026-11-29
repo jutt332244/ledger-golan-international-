@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>GOLAN INTERNATIONAL TRAVELS & TOURS | Ledger System</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GOLAN INTERNATIONAL TRAVELS & TOURS | Executive Ledger System</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -117,6 +118,8 @@
       position: sticky;
       top: 0;
       z-index: 40;
+      gap: 12px;
+      flex-wrap: wrap;
     }
     .topbar-brand h1 { font-size: 19px; color: var(--white); letter-spacing: 0.4px; }
     .topbar-brand span { font-size: 11px; color: var(--gold-soft); letter-spacing: 1px; }
@@ -542,6 +545,8 @@
   </div>
 
   <script>
+    const API_URL = 'https://script.google.com/macros/s/AKfycbyokWPvbTTxA1GfR-DYpQOZDFXbSTnfbL5y9S7qgOkoIXVe1Rtlj03xqQ0tBccxOMCY/exec';
+
     const STATE = {
       token: null,
       currency: 'PKR',
@@ -576,21 +581,35 @@
     function todayISO() {
       return new Date().toISOString().slice(0, 10);
     }
-    function runServer(fnName, ...args) {
-      return new Promise((resolve, reject) => {
-        google.script.run
-          .withSuccessHandler(resolve)
-          .withFailureHandler(err => {
-            const msg = (err && err.message) ? err.message : String(err);
-            if (msg.indexOf('SESSION_EXPIRED') !== -1) {
-              handleLogout(true);
-              reject(new Error('Session expired. Please login again.'));
-            } else {
-              reject(new Error(msg));
-            }
-          })[fnName](...args);
+
+    async function apiCall(action, data = {}) {
+      const res = await fetch(API_URL, {
+        method: 'POST',
+        redirect: 'follow',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action, ...data })
       });
+      const json = await res.json();
+      if (json && json.message && json.message.indexOf('SESSION_EXPIRED') !== -1) {
+        handleLogout(true);
+        throw new Error('Session expired. Please login again.');
+      }
+      if (!json || json.success === false) {
+        if (action === 'loginUser') return json;
+        throw new Error((json && json.message) ? json.message : 'Request failed.');
+      }
+      return json;
     }
+
+    window.addEventListener('DOMContentLoaded', async () => {
+      const savedToken = sessionStorage.getItem('golan_token');
+      if (savedToken) {
+        STATE.token = savedToken;
+        document.getElementById('loginScreen').style.display = 'none';
+        document.getElementById('appShell').style.display = 'block';
+        await refreshData();
+      }
+    });
 
     document.getElementById('loginForm').addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -600,13 +619,14 @@
       errBox.style.display = 'none';
       showLoader(true);
       try {
-        const res = await runServer('loginUser', user, pass);
+        const res = await apiCall('loginUser', { username: user, password: pass });
         if (!res.success) {
-          errBox.textContent = res.message || 'Login failed.';
+          errBox.textContent = res.message || 'Invalid username or password.';
           errBox.style.display = 'block';
           return;
         }
         STATE.token = res.token;
+        sessionStorage.setItem('golan_token', res.token);
         STATE.currency = res.currency || 'PKR';
         STATE.agencyEmail = res.agencyEmail;
         document.getElementById('loginScreen').style.display = 'none';
@@ -622,9 +642,10 @@
 
     async function handleLogout(silent) {
       if (!silent && STATE.token) {
-        try { await runServer('logoutUser', STATE.token); } catch (e) {}
+        try { await apiCall('logoutUser', { token: STATE.token }); } catch (e) {}
       }
       STATE.token = null;
+      sessionStorage.removeItem('golan_token');
       document.getElementById('appShell').style.display = 'none';
       document.getElementById('loginScreen').style.display = 'flex';
       document.getElementById('loginPass').value = '';
@@ -633,7 +654,7 @@
     async function refreshData() {
       showLoader(true);
       try {
-        const data = await runServer('getAppData', STATE.token);
+        const data = await apiCall('getAppData', { token: STATE.token });
         STATE.customers = data.customers || [];
         STATE.transactions = data.transactions || [];
         STATE.auditLogs = data.auditLogs || [];
@@ -1030,7 +1051,7 @@
       };
       showLoader(true);
       try {
-        await runServer(id ? 'updateCustomer' : 'addCustomer', STATE.token, payload);
+        await apiCall(id ? 'updateCustomer' : 'addCustomer', { token: STATE.token, payload });
         closeModal('customerModal');
         toast(id ? 'Customer updated & logged in Audit History.' : 'Customer registered successfully!');
         await refreshData();
@@ -1097,7 +1118,7 @@
       };
       showLoader(true);
       try {
-        await runServer(id ? 'updateTransaction' : 'addTransaction', STATE.token, payload);
+        await apiCall(id ? 'updateTransaction' : 'addTransaction', { token: STATE.token, payload });
         closeModal('txModal');
         toast(id ? 'Entry updated & old record preserved in Audit Log.' : 'Ledger entry saved!');
         await refreshData();
@@ -1111,10 +1132,13 @@
     async function downloadCustomerPdf(customerId) {
       showLoader(true);
       try {
-        const res = await runServer('generateStatementPdfBase64', STATE.token, {
-          CustomerID: customerId,
-          DateFrom: STATE.ledgerFrom,
-          DateTo: STATE.ledgerTo
+        const res = await apiCall('generateStatementPdfBase64', {
+          token: STATE.token,
+          payload: {
+            CustomerID: customerId,
+            DateFrom: STATE.ledgerFrom,
+            DateTo: STATE.ledgerTo
+          }
         });
         const byteChars = atob(res.base64);
         const bytes = new Uint8Array(byteChars.length);
@@ -1155,7 +1179,7 @@
       };
       showLoader(true);
       try {
-        const res = await runServer('sendStatementEmail', STATE.token, payload);
+        const res = await apiCall('sendStatementEmail', { token: STATE.token, payload });
         closeModal('emailModal');
         toast('PDF successfully sent to ' + res.sentTo);
         await refreshData();
@@ -1184,7 +1208,7 @@
     async function triggerBackupEmail() {
       showLoader(true);
       try {
-        const res = await runServer('sendBackupToAdminEmail', STATE.token);
+        const res = await apiCall('sendBackupToAdminEmail', { token: STATE.token });
         toast('Full backup emailed to ' + res.sentTo);
       } catch (err) {
         toast('Backup Error: ' + err.message);
