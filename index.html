@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GOLAN INTERNATIONAL TRAVELS & TOURS | Executive Ledger System</title>
+  <title>GOLAN INTERNATIONAL TRAVELS & TOURS | Luxury Ledger System</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -34,6 +34,32 @@
     }
     h1, h2, h3, .serif { font-family: 'Playfair Display', serif; }
 
+    /* LOGO CREST */
+    .brand-logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-logo-img {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 2px solid var(--gold);
+      background: var(--navy-light);
+      flex-shrink: 0;
+    }
+    .brand-logo-lg {
+      width: 68px;
+      height: 68px;
+      border-radius: 16px;
+      object-fit: cover;
+      border: 2.5px solid var(--gold);
+      background: var(--navy);
+      margin: 0 auto 14px;
+      display: block;
+    }
+
     /* LOGIN SCREEN */
     #loginScreen {
       min-height: 100vh;
@@ -45,12 +71,13 @@
     }
     .login-card {
       width: 100%;
-      max-width: 440px;
+      max-width: 450px;
       background: var(--white);
-      border-radius: 16px;
-      padding: 40px 34px;
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.35);
+      border-radius: 18px;
+      padding: 38px 34px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.4);
       border-top: 5px solid var(--gold);
+      text-align: center;
     }
     .brand-badge {
       display: inline-block;
@@ -59,23 +86,24 @@
       font-size: 11px;
       font-weight: 700;
       letter-spacing: 1.5px;
-      padding: 6px 12px;
+      padding: 5px 12px;
       border-radius: 99px;
-      margin-bottom: 14px;
+      margin-bottom: 10px;
     }
-    .login-title { font-size: 24px; color: var(--navy); line-height: 1.25; }
-    .login-sub { font-size: 13px; color: var(--muted); margin-top: 6px; margin-bottom: 26px; }
+    .login-title { font-size: 22px; color: var(--navy); line-height: 1.3; }
+    .login-sub { font-size: 12.5px; color: var(--muted); margin-top: 6px; margin-bottom: 24px; }
+    .login-card form { text-align: left; }
 
     /* FORMS & BUTTONS */
-    .form-group { margin-bottom: 16px; }
-    label { display: block; font-size: 12px; font-weight: 600; color: var(--navy); margin-bottom: 6px; }
+    .form-group { margin-bottom: 14px; }
+    label { display: block; font-size: 12px; font-weight: 600; color: var(--navy); margin-bottom: 5px; }
     input, select, textarea {
       width: 100%;
-      padding: 11px 13px;
+      padding: 10px 12px;
       border: 1.5px solid var(--border);
       border-radius: 9px;
       font-family: inherit;
-      font-size: 14px;
+      font-size: 13.5px;
       color: var(--text);
       background: var(--white);
       transition: border 0.2s;
@@ -85,8 +113,8 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      padding: 10px 18px;
+      gap: 7px;
+      padding: 10px 16px;
       border-radius: 9px;
       font-size: 13px;
       font-weight: 600;
@@ -94,10 +122,11 @@
       cursor: pointer;
       transition: all 0.2s;
       font-family: inherit;
+      text-decoration: none;
     }
     .btn-primary { background: var(--navy); color: var(--gold-soft); }
     .btn-primary:hover { background: var(--navy-light); }
-    .btn-gold { background: linear-gradient(135deg, #C9A227, #DFBA4B); color: var(--navy); }
+    .btn-gold { background: linear-gradient(135deg, #C9A227, #E5C158); color: var(--navy); }
     .btn-gold:hover { filter: brightness(0.96); }
     .btn-outline { background: var(--white); border: 1.5px solid var(--border); color: var(--navy); }
     .btn-outline:hover { border-color: var(--navy); }
@@ -110,7 +139,7 @@
     .topbar {
       background: var(--navy);
       color: var(--white);
-      padding: 14px 28px;
+      padding: 12px 26px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -121,15 +150,15 @@
       gap: 12px;
       flex-wrap: wrap;
     }
-    .topbar-brand h1 { font-size: 19px; color: var(--white); letter-spacing: 0.4px; }
-    .topbar-brand span { font-size: 11px; color: var(--gold-soft); letter-spacing: 1px; }
-    .topbar-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .topbar-brand h1 { font-size: 18px; color: var(--white); letter-spacing: 0.4px; }
+    .topbar-brand span { font-size: 11px; color: var(--gold-soft); letter-spacing: 0.8px; display: block; }
+    .topbar-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
-    .layout { display: grid; grid-template-columns: 240px 1fr; min-height: calc(100vh - 68px); }
+    .layout { display: grid; grid-template-columns: 245px 1fr; min-height: calc(100vh - 74px); }
     .sidebar {
       background: var(--white);
       border-right: 1px solid var(--border);
-      padding: 22px 14px;
+      padding: 20px 14px;
       display: flex;
       flex-direction: column;
       gap: 6px;
@@ -163,7 +192,7 @@
       line-height: 1.45;
     }
 
-    .main { padding: 26px 30px; max-width: 1360px; width: 100%; }
+    .main { padding: 26px 28px; max-width: 1460px; width: 100%; }
     .page-header {
       display: flex;
       align-items: center;
@@ -174,23 +203,79 @@
     }
     .page-header h2 { font-size: 26px; color: var(--navy); }
 
+    /* FOLDERS GRID */
+    .folder-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 20px;
+      margin-bottom: 26px;
+    }
+    .folder-card {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 22px;
+      border: 1.5px solid var(--border);
+      border-top: 5px solid var(--gold);
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: transform 0.18s, box-shadow 0.18s, border-color 0.18s;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .folder-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 36px rgba(11, 19, 43, 0.14);
+      border-color: var(--gold);
+    }
+    .folder-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .folder-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #0B132B, #1C2541);
+      color: var(--gold-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .folder-title { font-size: 19px; color: var(--navy); font-family: 'Playfair Display', serif; font-weight: 700; }
+    .folder-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .folder-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: var(--ivory);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+    }
+    .folder-stat-lbl { color: var(--muted); font-size: 10.5px; text-transform: uppercase; }
+    .folder-stat-val { font-weight: 700; color: var(--navy); margin-top: 2px; }
+
     /* KPI CARDS */
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 18px;
-      margin-bottom: 24px;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+      margin-bottom: 22px;
     }
     .kpi-card {
       background: var(--white);
       border-radius: 14px;
-      padding: 20px;
+      padding: 18px 20px;
       box-shadow: var(--shadow);
       border: 1px solid var(--border);
       border-left: 4px solid var(--gold);
     }
-    .kpi-label { font-size: 12px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.6px; }
-    .kpi-value { font-size: 24px; font-weight: 700; color: var(--navy); margin-top: 8px; }
+    .kpi-label { font-size: 11.5px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.6px; }
+    .kpi-value { font-size: 22px; font-weight: 700; color: var(--navy); margin-top: 6px; }
 
     /* CARDS & TABLES */
     .card {
@@ -212,41 +297,55 @@
     }
     .card-head h3 { font-size: 18px; color: var(--navy); }
     .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
     th {
-      background: #F8FAFC;
-      color: var(--muted);
-      font-size: 11.5px;
+      background: var(--navy);
+      color: var(--gold-soft);
+      font-size: 11px;
       text-transform: uppercase;
       letter-spacing: 0.5px;
-      padding: 12px 16px;
+      padding: 12px 12px;
       text-align: left;
-      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
     }
-    td { padding: 13px 16px; border-bottom: 1px solid #F1F5F9; vertical-align: middle; }
+    td { padding: 12px 12px; border-bottom: 1px solid #F1F5F9; vertical-align: top; }
     tr:hover td { background: #FCFBF7; }
-    .num { text-align: right; font-variant-numeric: tabular-nums; }
+    .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
     .badge {
       display: inline-block;
       padding: 4px 10px;
       border-radius: 99px;
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
+      white-space: nowrap;
     }
     .badge-due { background: var(--danger-bg); color: var(--danger); }
     .badge-paid { background: var(--success-bg); color: var(--success); }
     .badge-adv { background: #EFF6FF; color: #1D4ED8; }
     .badge-gold { background: var(--gold-bg); color: #8A6B11; }
 
-    /* TOOLBAR */
+    /* TOOLBAR & SEARCH */
     .toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
-    .toolbar input, .toolbar select { width: auto; min-width: 190px; padding: 8px 12px; font-size: 13px; }
+    .toolbar input, .toolbar select { width: auto; min-width: 210px; padding: 9px 12px; font-size: 13px; }
+    .search-hero {
+      background: var(--white);
+      border: 1.5px solid var(--gold);
+      border-radius: 14px;
+      padding: 14px 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .search-hero input { flex: 1; min-width: 240px; }
 
     /* MODAL */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(11, 19, 43, 0.65);
+      background: rgba(11, 19, 43, 0.7);
       display: none;
       align-items: center;
       justify-content: center;
@@ -256,19 +355,20 @@
     .modal-backdrop.open { display: flex; }
     .modal {
       width: 100%;
-      max-width: 540px;
+      max-width: 660px;
       background: var(--white);
       border-radius: 16px;
       padding: 24px;
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.3);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.35);
       max-height: 92vh;
       overflow-y: auto;
       border-top: 4px solid var(--gold);
     }
-    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
     .modal-head h3 { font-size: 20px; color: var(--navy); }
-    .close-x { background: none; border: none; font-size: 22px; cursor: pointer; color: var(--muted); }
+    .close-x { background: none; border: none; font-size: 24px; cursor: pointer; color: var(--muted); }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
     .audit-banner {
       background: var(--gold-bg);
       border: 1px solid #E7D28B;
@@ -277,6 +377,32 @@
       border-radius: 8px;
       font-size: 12px;
       margin-bottom: 14px;
+    }
+    .quick-cust-box {
+      background: var(--ivory);
+      border: 1px solid var(--border);
+      padding: 12px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+    }
+    .remaining-preview {
+      background: var(--navy);
+      color: var(--gold-soft);
+      padding: 10px 14px;
+      border-radius: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      margin-bottom: 14px;
+      font-size: 13.5px;
+    }
+
+    /* SETTINGS GRID */
+    .settings-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 20px;
     }
 
     /* TOAST & LOADER */
@@ -297,7 +423,7 @@
     #loader {
       position: fixed;
       inset: 0;
-      background: rgba(255,255,255,0.72);
+      background: rgba(255,255,255,0.75);
       display: none;
       align-items: center;
       justify-content: center;
@@ -311,23 +437,23 @@
       .layout { grid-template-columns: 1fr; }
       .sidebar { flex-direction: row; overflow-x: auto; border-right: none; border-bottom: 1px solid var(--border); }
       .sidebar-note { display: none; }
-      .grid-2 { grid-template-columns: 1fr; }
-      .main { padding: 18px; }
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .main { padding: 16px; }
     }
   </style>
 </head>
 <body>
 
-  <!-- LOADER & TOAST -->
   <div id="loader">Processing securely...</div>
   <div id="toast"></div>
 
   <!-- LOGIN SCREEN -->
   <section id="loginScreen">
     <div class="login-card">
-      <div class="brand-badge">EXECUTIVE LEDGER PORTAL</div>
+      <div id="loginLogoContainer"></div>
+      <div class="brand-badge">LUXURY TRAVEL LEDGER SYSTEM</div>
       <h1 class="login-title">GOLAN INTERNATIONAL<br>TRAVELS &amp; TOURS</h1>
-      <p class="login-sub">Authorized Admin Access Only &bull; Protected by Zero-Delete Audit</p>
+      <p class="login-sub" id="loginTagline">Executive Travel, Visa &amp; Umrah Ledger &bull; Zero-Delete Audit</p>
       <form id="loginForm">
         <div class="form-group">
           <label>Admin Username</label>
@@ -338,7 +464,7 @@
           <input type="password" id="loginPass" required placeholder="Enter password" autocomplete="current-password" />
         </div>
         <div id="loginError" style="color:var(--danger);font-size:12.5px;margin-bottom:12px;display:none;"></div>
-        <button type="submit" class="btn btn-primary btn-block">Sign In to Ledger System</button>
+        <button type="submit" class="btn btn-primary btn-block">Sign In to Admin Panel</button>
       </form>
     </div>
   </section>
@@ -346,13 +472,16 @@
   <!-- MAIN APPLICATION -->
   <div id="appShell">
     <header class="topbar">
-      <div class="topbar-brand">
-        <h1>GOLAN INTERNATIONAL TRAVELS &amp; TOURS</h1>
-        <span id="backendEmailBadge">Backend Synced: golaninternational322@gmail.com</span>
+      <div class="brand-logo-wrap">
+        <div id="topbarLogoContainer"></div>
+        <div class="topbar-brand">
+          <h1>GOLAN INTERNATIONAL TRAVELS &amp; TOURS</h1>
+          <span id="topbarSubtitle">Luxury Ledger System &bull; Synced: golaninternational322@gmail.com</span>
+        </div>
       </div>
       <div class="topbar-actions">
-        <button class="btn btn-gold btn-sm" onclick="openTxModal()">+ New Entry</button>
-        <button class="btn btn-outline btn-sm" onclick="triggerBackupEmail()">Backup to Gmail</button>
+        <button class="btn btn-gold btn-sm" onclick="openTxModal()">+ Quick Entry</button>
+        <button class="btn btn-outline btn-sm" onclick="switchView('settings')">Settings</button>
         <button class="btn btn-outline btn-sm" onclick="refreshData()">Refresh</button>
         <button class="btn btn-outline btn-sm" onclick="handleLogout()">Logout</button>
       </div>
@@ -360,22 +489,27 @@
 
     <div class="layout">
       <aside class="sidebar">
-        <button class="nav-btn active" data-view="dashboard" onclick="switchView('dashboard')">Dashboard</button>
-        <button class="nav-btn" data-view="customers" onclick="switchView('customers')">Customers &amp; Ledgers</button>
-        <button class="nav-btn" data-view="transactions" onclick="switchView('transactions')">All Transactions</button>
+        <button class="nav-btn active" data-view="folders" onclick="switchView('folders')">Service Folders (Home)</button>
+        <button class="nav-btn" data-view="dashboard" onclick="switchView('dashboard')">Executive Dashboard</button>
+        <button class="nav-btn" data-view="customers" onclick="switchView('customers')">Customers &amp; Passports</button>
+        <button class="nav-btn" data-view="transactions" onclick="switchView('transactions')">All Register Entries</button>
         <button class="nav-btn" data-view="audit" onclick="switchView('audit')">Audit History (Zero-Delete)</button>
+        <button class="nav-btn" data-view="settings" onclick="switchView('settings')">Settings &amp; Logo</button>
         <div class="sidebar-note">
           <strong>Zero-Delete Active:</strong><br>
-          Koi bhi customer ya transaction delete nahi ho sakti. Har edit ka purana aur naya record Audit History me save hota hai.
+          Koi bhi customer ya entry delete nahi ho sakti. Har change Audit History me save hota hai.
         </div>
       </aside>
 
       <main class="main">
-        <section id="view-dashboard"></section>
+        <section id="view-folders"></section>
+        <section id="view-folder-detail" style="display:none;"></section>
+        <section id="view-dashboard" style="display:none;"></section>
         <section id="view-customers" style="display:none;"></section>
         <section id="view-customer-detail" style="display:none;"></section>
         <section id="view-transactions" style="display:none;"></section>
         <section id="view-audit" style="display:none;"></section>
+        <section id="view-settings" style="display:none;"></section>
       </main>
     </div>
   </div>
@@ -390,26 +524,26 @@
       <form id="customerForm">
         <input type="hidden" id="custId" />
         <div id="custAuditBanner" class="audit-banner" style="display:none;">
-          Zero-Delete Mode: Customer updates Audit History me log honge.
+          Zero-Delete Mode: Customer updates Audit History me save honge.
         </div>
         <div class="form-group">
-          <label>Customer / Company Full Name *</label>
-          <input type="text" id="custName" required placeholder="e.g. Haji Muhammad Tariq" />
+          <label>Customer / Passenger Full Name *</label>
+          <input type="text" id="custName" required placeholder="e.g. Muhammad Tariq" />
         </div>
         <div class="grid-2">
+          <div class="form-group">
+            <label>Passport # / CNIC (Searchable)</label>
+            <input type="text" id="custPassport" placeholder="e.g. AB1234567" />
+          </div>
           <div class="form-group">
             <label>Phone / WhatsApp Number</label>
             <input type="text" id="custPhone" placeholder="e.g. 923001234567" />
           </div>
-          <div class="form-group">
-            <label>Email Address (for PDF)</label>
-            <input type="email" id="custEmail" placeholder="customer@email.com" />
-          </div>
         </div>
         <div class="grid-2">
           <div class="form-group">
-            <label>Passport / CNIC #</label>
-            <input type="text" id="custPassport" placeholder="Optional" />
+            <label>Email Address (for PDF Statement)</label>
+            <input type="email" id="custEmail" placeholder="customer@email.com" />
           </div>
           <div class="form-group">
             <label>City / Address</label>
@@ -418,7 +552,7 @@
         </div>
         <div class="form-group" id="custEditReasonGroup" style="display:none;">
           <label>Reason for Edit *</label>
-          <input type="text" id="custEditReason" placeholder="e.g. Corrected phone number" />
+          <input type="text" id="custEditReason" placeholder="e.g. Updated passport number" />
         </div>
         <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:10px;">
           <button type="button" class="btn btn-outline" onclick="closeModal('customerModal')">Cancel</button>
@@ -428,11 +562,11 @@
     </div>
   </div>
 
-  <!-- MODAL: TRANSACTION ADD / EDIT -->
+  <!-- MODAL: REGISTER ENTRY (EXACT PAPER STRUCTURE) -->
   <div id="txModal" class="modal-backdrop">
     <div class="modal">
       <div class="modal-head">
-        <h3 id="txModalTitle">New Travel Ledger Entry</h3>
+        <h3 id="txModalTitle">New Register Entry</h3>
         <button class="close-x" onclick="closeModal('txModal')">&times;</button>
       </div>
       <form id="txForm">
@@ -440,67 +574,125 @@
         <div id="txAuditBanner" class="audit-banner" style="display:none;">
           Zero-Delete Mode: Purani values Audit History me hamesha save rahengi.
         </div>
-        <div class="grid-2">
+
+        <div class="grid-3">
           <div class="form-group">
-            <label>Customer *</label>
-            <select id="txCustomerId" required></select>
+            <label>SR NO</label>
+            <input type="text" id="txSrNo" placeholder="Auto" />
           </div>
           <div class="form-group">
-            <label>Date *</label>
-            <input type="date" id="txDate" required />
-          </div>
-        </div>
-        <div class="grid-2">
-          <div class="form-group">
-            <label>Service / Entry Type *</label>
-            <select id="txService">
-              <option value="Air Ticket">Air Ticket</option>
-              <option value="Umrah Package">Umrah Package</option>
-              <option value="Visa Service">Visa Service</option>
-              <option value="Hotel Booking">Hotel Booking</option>
-              <option value="Tour Package">Tour Package</option>
-              <option value="Payment Received">Payment Received</option>
-              <option value="Refund / Adjustment">Refund / Adjustment</option>
+            <label>Folder / Category *</label>
+            <select id="txService" required>
+              <option value="Airline Ticket">Airline Ticket</option>
+              <option value="Umrah Ticket">Umrah Ticket</option>
+              <option value="Umrah Visa">Umrah Visa</option>
+              <option value="Umrah All Package">Umrah All Package</option>
+              <option value="KSA Visa">KSA Visa</option>
               <option value="Other Service">Other Service</option>
             </select>
           </div>
           <div class="form-group">
-            <label>PNR / Ticket / Visa Ref #</label>
-            <input type="text" id="txRef" placeholder="e.g. PNR ABC123" />
+            <label>Customer *</label>
+            <select id="txCustomerId" required onchange="toggleQuickCustomerBox()"></select>
           </div>
         </div>
-        <div class="form-group">
-          <label>Description / Route / Details</label>
-          <input type="text" id="txDesc" placeholder="e.g. LHE-DXB Return Ticket Emirates / Cash Receipt" />
+
+        <!-- INLINE QUICK NEW CUSTOMER -->
+        <div id="quickCustomerBox" class="quick-cust-box" style="display:none;">
+          <div style="font-size:12px;font-weight:700;color:var(--navy);margin-bottom:8px;">+ New Customer Quick Details</div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label>Customer Name *</label>
+              <input type="text" id="quickCustName" placeholder="Full Name" />
+            </div>
+            <div class="form-group">
+              <label>Passport # / CNIC</label>
+              <input type="text" id="quickCustPassport" placeholder="Passport Number" />
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="form-group" style="margin-bottom:0;">
+              <label>Phone / WhatsApp</label>
+              <input type="text" id="quickCustPhone" placeholder="92300..." />
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label>Email (Optional)</label>
+              <input type="email" id="quickCustEmail" placeholder="email@example.com" />
+            </div>
+          </div>
         </div>
+
         <div class="grid-2">
           <div class="form-group">
-            <label>Debit (Bill / Charge to Customer)</label>
-            <input type="number" id="txDebit" step="0.01" min="0" value="0" />
+            <label>PNR / Visa #</label>
+            <input type="text" id="txPnr" placeholder="e.g. PNR XYZ123 / Visa #" />
           </div>
           <div class="form-group">
-            <label>Credit (Payment Received)</label>
-            <input type="number" id="txCredit" step="0.01" min="0" value="0" />
+            <label>Flight Name / Package</label>
+            <input type="text" id="txFlightName" placeholder="e.g. Saudia SV-737 / 15 Days Umrah" />
           </div>
         </div>
-        <div class="form-group">
-          <label>Payment Method</label>
-          <select id="txMethod">
-            <option value="Cash">Cash</option>
-            <option value="Bank Transfer">Bank Transfer</option>
-            <option value="JazzCash / EasyPaisa">JazzCash / EasyPaisa</option>
-            <option value="Cheque">Cheque</option>
-            <option value="Card">Card</option>
-            <option value="N/A (Billing)">N/A (Billing)</option>
-          </select>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label>Date *</label>
+            <input type="date" id="txDate" required />
+          </div>
+          <div class="form-group">
+            <label>Time *</label>
+            <input type="time" id="txTime" required />
+          </div>
         </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label>Total Amount</label>
+            <input type="number" id="txDebit" step="0.01" min="0" value="0" oninput="updateRemainingPreview()" />
+          </div>
+          <div class="form-group">
+            <label>Receive Amount</label>
+            <input type="number" id="txCredit" step="0.01" min="0" value="0" oninput="updateRemainingPreview()" />
+          </div>
+        </div>
+
+        <div class="remaining-preview">
+          <span>Remaining Balance (This Entry):</span>
+          <span id="txRemainingPreview">PKR 0.00</span>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label>Account Receive (Kis Account Me Aaya)</label>
+            <input type="text" id="txAccountReceive" list="accountReceiveList" placeholder="e.g. Cash Counter / Meezan Bank" />
+            <datalist id="accountReceiveList">
+              <option value="Cash Counter"></option>
+              <option value="Meezan Bank"></option>
+              <option value="HBL Bank"></option>
+              <option value="UBL Bank"></option>
+              <option value="Bank Alfalah"></option>
+              <option value="MCB Bank"></option>
+              <option value="JazzCash / EasyPaisa"></option>
+            </datalist>
+          </div>
+          <div class="form-group">
+            <label>From (Bank Account / Sender)</label>
+            <input type="text" id="txFromAccount" placeholder="e.g. Ali HBL #1234 / Cash Hand" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Description / Full Details</label>
+          <textarea id="txDesc" rows="2" placeholder="Route, hotel, visa remarks, receipt notes..."></textarea>
+        </div>
+
         <div class="form-group" id="txEditReasonGroup" style="display:none;">
           <label>Reason for Edit *</label>
-          <input type="text" id="txEditReason" placeholder="e.g. Updated ticket fare after reissue" />
+          <input type="text" id="txEditReason" placeholder="e.g. Updated flight fare or received partial payment" />
         </div>
-        <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:10px;">
+
+        <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:8px;">
           <button type="button" class="btn btn-outline" onclick="closeModal('txModal')">Cancel</button>
-          <button type="submit" class="btn btn-primary">Save Ledger Entry</button>
+          <button type="submit" class="btn btn-primary">Save Entry</button>
         </div>
       </form>
     </div>
@@ -515,6 +707,7 @@
       </div>
       <form id="emailForm">
         <input type="hidden" id="emailCustId" />
+        <input type="hidden" id="emailFolderFilter" />
         <div class="audit-banner">
           PDF statement direct <strong>golaninternational322@gmail.com</strong> se customer ko bheji jayegi.
         </div>
@@ -547,21 +740,76 @@
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbyokWPvbTTxA1GfR-DYpQOZDFXbSTnfbL5y9S7qgOkoIXVe1Rtlj03xqQ0tBccxOMCY/exec';
 
+    const FOLDERS = [
+      { id: 'Airline Ticket', label: 'Airline Ticket', desc: 'Domestic & International Flights' },
+      { id: 'Umrah Ticket', label: 'Umrah Ticket', desc: 'Umrah Return Air Tickets' },
+      { id: 'Umrah Visa', label: 'Umrah Visa', desc: 'Umrah Visa Processing & Fees' },
+      { id: 'Umrah All Package', label: 'Umrah All Package', desc: 'Complete Ticket, Visa, Hotel & Transport' },
+      { id: 'KSA Visa', label: 'KSA Visa', desc: 'Saudi Work, Visit & Family Visas' },
+      { id: 'Other Service', label: 'Other Service', desc: 'Hotels, Insurance & General Ledger' }
+    ];
+
     const STATE = {
       token: null,
+      currentUsername: 'golan_admin',
       currency: 'PKR',
       agencyName: 'GOLAN INTERNATIONAL TRAVELS & TOURS',
       agencyEmail: 'golaninternational322@gmail.com',
+      settings: {
+        TAGLINE: 'Luxury Travel, Visa Consultancy & Executive Tours',
+        CURRENCY: 'PKR',
+        OFFICE_PHONE: '',
+        OFFICE_ADDRESS: '',
+        LOGO_DATA: ''
+      },
       spreadsheetUrl: '',
       customers: [],
       transactions: [],
       auditLogs: [],
-      activeView: 'dashboard',
+      activeView: 'folders',
+      selectedFolder: 'Airline Ticket',
       selectedCustomerId: null,
+      globalSearch: '',
+      folderSearch: '',
       ledgerFrom: '',
-      ledgerTo: ''
+      ledgerTo: '',
+      pendingLogoData: undefined
     };
 
+    /* ==================== LOGO SVG & RENDER ==================== */
+    function defaultLogoSvg(sizeClass) {
+      return `
+        <svg class="${sizeClass}" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#E5C158"/>
+              <stop offset="100%" stop-color="#B88918"/>
+            </linearGradient>
+          </defs>
+          <rect width="80" height="80" rx="16" fill="#0B132B"/>
+          <circle cx="40" cy="40" r="28" fill="none" stroke="url(#goldGrad)" stroke-width="2.5"/>
+          <ellipse cx="40" cy="40" rx="13" ry="28" fill="none" stroke="url(#goldGrad)" stroke-width="1.4" opacity="0.65"/>
+          <line x1="12" y1="40" x2="68" y2="40" stroke="url(#goldGrad)" stroke-width="1.4" opacity="0.65"/>
+          <path d="M22 46 L40 20 L58 46 L40 38 Z" fill="url(#goldGrad)"/>
+          <circle cx="40" cy="14" r="2.5" fill="#E5C158"/>
+        </svg>
+      `;
+    }
+
+    function renderBrandLogos() {
+      const custom = STATE.settings && STATE.settings.LOGO_DATA;
+      document.getElementById('loginLogoContainer').innerHTML = custom
+        ? `<img src="${custom}" class="brand-logo-lg" alt="Logo" />`
+        : defaultLogoSvg('brand-logo-lg');
+      document.getElementById('topbarLogoContainer').innerHTML = custom
+        ? `<img src="${custom}" class="brand-logo-img" alt="Logo" />`
+        : defaultLogoSvg('brand-logo-img');
+      if (STATE.settings && STATE.settings.TAGLINE) {
+        document.getElementById('loginTagline').textContent = STATE.settings.TAGLINE + ' • Zero-Delete Audit';
+      }
+    }
+
+    /* ==================== UTILITIES ==================== */
     function showLoader(show) {
       document.getElementById('loader').style.display = show ? 'flex' : 'none';
     }
@@ -580,6 +828,19 @@
     }
     function todayISO() {
       return new Date().toISOString().slice(0, 10);
+    }
+    function nowTimeHHMM() {
+      return new Date().toTimeString().slice(0, 5);
+    }
+    function formatTime12(hhmm) {
+      if (!hhmm || hhmm.indexOf(':') === -1) return hhmm || '-';
+      const parts = hhmm.split(':');
+      let h = parseInt(parts[0], 10);
+      const m = parts[1];
+      if (isNaN(h)) return hhmm;
+      const ampm = h >= 12 ? 'PM' : 'AM';
+      h = h % 12 || 12;
+      return h + ':' + m + ' ' + ampm;
     }
 
     async function apiCall(action, data = {}) {
@@ -601,7 +862,18 @@
       return json;
     }
 
+    /* ==================== STARTUP & AUTH ==================== */
     window.addEventListener('DOMContentLoaded', async () => {
+      renderBrandLogos();
+      try {
+        const brand = await apiCall('getPublicBrand');
+        if (brand && brand.success) {
+          STATE.settings.LOGO_DATA = brand.logoData || '';
+          STATE.settings.TAGLINE = brand.tagline || STATE.settings.TAGLINE;
+          renderBrandLogos();
+        }
+      } catch (e) {}
+
       const savedToken = sessionStorage.getItem('golan_token');
       if (savedToken) {
         STATE.token = savedToken;
@@ -626,11 +898,13 @@
           return;
         }
         STATE.token = res.token;
+        STATE.currentUsername = res.username || user;
         sessionStorage.setItem('golan_token', res.token);
         STATE.currency = res.currency || 'PKR';
         STATE.agencyEmail = res.agencyEmail;
         document.getElementById('loginScreen').style.display = 'none';
         document.getElementById('appShell').style.display = 'block';
+        STATE.activeView = 'folders';
         await refreshData();
       } catch (err) {
         errBox.textContent = err.message;
@@ -658,9 +932,12 @@
         STATE.customers = data.customers || [];
         STATE.transactions = data.transactions || [];
         STATE.auditLogs = data.auditLogs || [];
+        STATE.settings = data.settings || STATE.settings;
         STATE.currency = data.currency || 'PKR';
+        STATE.currentUsername = data.currentUsername || STATE.currentUsername;
         STATE.spreadsheetUrl = data.spreadsheetUrl || '';
-        renderCurrentView();
+        renderBrandLogos();
+        switchView(STATE.activeView, STATE.selectedCustomerId, STATE.selectedFolder, true);
       } catch (err) {
         toast('Error: ' + err.message);
       } finally {
@@ -668,9 +945,13 @@
       }
     }
 
-    function getCustomerStats(customerId) {
+    /* ==================== HELPERS ==================== */
+    function getCustomer(customerId) {
+      return STATE.customers.find(x => x.CustomerID === customerId) || null;
+    }
+    function getCustomerStats(customerId, folderFilter = '') {
       const txs = STATE.transactions
-        .filter(t => t.CustomerID === customerId)
+        .filter(t => t.CustomerID === customerId && (!folderFilter || t.ServiceType === folderFilter))
         .sort((a, b) => a.Date !== b.Date ? (a.Date < b.Date ? -1 : 1) : (a.CreatedAt < b.CreatedAt ? -1 : 1));
       let debit = 0, credit = 0;
       const enriched = txs.map(t => {
@@ -680,35 +961,287 @@
       });
       return { txs: enriched, totalDebit: debit, totalCredit: credit, balance: debit - credit };
     }
-
-    function getCustomerName(customerId) {
-      const c = STATE.customers.find(x => x.CustomerID === customerId);
-      return c ? c.Name : customerId;
+    function getFolderStats(folderId) {
+      const list = STATE.transactions.filter(t => t.ServiceType === folderId);
+      const total = list.reduce((s, t) => s + t.Debit, 0);
+      const received = list.reduce((s, t) => s + t.Credit, 0);
+      return { count: list.length, total, received, remaining: total - received };
     }
 
-    function switchView(view, customerId = null) {
+    /* ==================== NAVIGATION ==================== */
+    function switchView(view, customerId = null, folderId = null, skipNavCheck = false) {
       STATE.activeView = view;
       if (customerId) STATE.selectedCustomerId = customerId;
+      if (folderId) STATE.selectedFolder = folderId;
 
+      const navMap = view === 'folder-detail' ? 'folders' : (view === 'customer-detail' ? 'customers' : view);
       document.querySelectorAll('.nav-btn').forEach(btn => {
-        const target = view === 'customer-detail' ? 'customers' : view;
-        btn.classList.toggle('active', btn.dataset.view === target);
+        btn.classList.toggle('active', btn.dataset.view === navMap);
       });
 
-      ['dashboard', 'customers', 'customer-detail', 'transactions', 'audit'].forEach(v => {
+      ['folders', 'folder-detail', 'dashboard', 'customers', 'customer-detail', 'transactions', 'audit', 'settings'].forEach(v => {
         document.getElementById('view-' + v).style.display = (v === view) ? 'block' : 'none';
       });
       renderCurrentView();
     }
 
+    function openFolder(folderId) {
+      STATE.folderSearch = '';
+      switchView('folder-detail', null, folderId);
+    }
+
     function renderCurrentView() {
-      if (STATE.activeView === 'dashboard') renderDashboard();
+      if (STATE.activeView === 'folders') renderFoldersHome();
+      else if (STATE.activeView === 'folder-detail') renderFolderDetail();
+      else if (STATE.activeView === 'dashboard') renderDashboard();
       else if (STATE.activeView === 'customers') renderCustomers();
       else if (STATE.activeView === 'customer-detail') renderCustomerDetail();
       else if (STATE.activeView === 'transactions') renderAllTransactions();
       else if (STATE.activeView === 'audit') renderAudit();
+      else if (STATE.activeView === 'settings') renderSettings();
     }
 
+    /* ==================== VIEW: FOLDERS HOME (POST-LOGIN) ==================== */
+    function renderFoldersHome() {
+      const q = STATE.globalSearch.trim().toLowerCase();
+      let searchHtml = '';
+
+      if (q) {
+        const matchedCustomers = STATE.customers.filter(c =>
+          c.Name.toLowerCase().includes(q) ||
+          c.PassportOrCNIC.toLowerCase().includes(q) ||
+          c.Phone.toLowerCase().includes(q) ||
+          c.CustomerID.toLowerCase().includes(q)
+        );
+        const matchedTx = STATE.transactions.filter(t => {
+          const c = getCustomer(t.CustomerID);
+          return (t.PNR || '').toLowerCase().includes(q) ||
+            (t.FlightName || '').toLowerCase().includes(q) ||
+            (t.Description || '').toLowerCase().includes(q) ||
+            (c && (c.Name.toLowerCase().includes(q) || c.PassportOrCNIC.toLowerCase().includes(q)));
+        });
+
+        searchHtml = `
+          <div class="card">
+            <div class="card-head">
+              <h3>Search Results for "${esc(STATE.globalSearch)}"</h3>
+              <button class="btn btn-outline btn-sm" onclick="STATE.globalSearch='';renderFoldersHome();">Clear Search</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Customer Name</th><th>Passport / CNIC</th><th>Phone</th><th class="num">Total Amount</th><th class="num">Receive Amount</th><th class="num">Remaining</th><th>Actions</th></tr>
+                </thead>
+                <tbody>
+                  ${matchedCustomers.length ? matchedCustomers.map(c => {
+                    const st = getCustomerStats(c.CustomerID);
+                    return `
+                      <tr>
+                        <td><strong>${esc(c.Name)}</strong><br><span style="font-size:11px;color:var(--muted);">${esc(c.CustomerID)}</span></td>
+                        <td><strong>${esc(c.PassportOrCNIC || '-')}</strong></td>
+                        <td>${esc(c.Phone || '-')}</td>
+                        <td class="num">${money(st.totalDebit)}</td>
+                        <td class="num" style="color:var(--success);">${money(st.totalCredit)}</td>
+                        <td class="num"><strong>${money(st.balance)}</strong></td>
+                        <td>
+                          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                            <button class="btn btn-primary btn-sm" onclick="switchView('customer-detail','${esc(c.CustomerID)}')">Open Ledger</button>
+                            <button class="btn btn-gold btn-sm" onclick="downloadCustomerPdf('${esc(c.CustomerID)}')">PDF</button>
+                          </div>
+                        </td>
+                      </tr>
+                    `;
+                  }).join('') : `<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:18px;">Koi matching customer nahi mila (${matchedTx.length} register entries match huin).</td></tr>`}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      }
+
+      document.getElementById('view-folders').innerHTML = `
+        <div class="page-header">
+          <div>
+            <h2>Travel Service Folders</h2>
+            <p style="color:var(--muted);font-size:13px;">Kisi bhi folder ko open kar ke us me entries add karen ya Passport / Name se search karen</p>
+          </div>
+          <div class="toolbar">
+            <button class="btn btn-outline" onclick="openCustomerModal()">+ New Customer</button>
+            <button class="btn btn-gold" onclick="openTxModal()">+ Quick Register Entry</button>
+          </div>
+        </div>
+
+        <div class="search-hero">
+          <strong style="color:var(--navy);font-size:13.5px;">Quick Search:</strong>
+          <input type="text" id="globalSearchInput" value="${esc(STATE.globalSearch)}"
+            placeholder="Customer Name, Passport #, CNIC, Phone ya PNR likh kar search karen..."
+            oninput="STATE.globalSearch=this.value;renderFoldersHome();" />
+          ${STATE.globalSearch ? `<button class="btn btn-outline btn-sm" onclick="STATE.globalSearch='';renderFoldersHome();">Clear</button>` : ''}
+        </div>
+
+        ${searchHtml}
+
+        <div class="folder-grid">
+          ${FOLDERS.map(f => {
+            const st = getFolderStats(f.id);
+            return `
+              <div class="folder-card" onclick="openFolder('${esc(f.id)}')">
+                <div class="folder-top">
+                  <div>
+                    <div class="folder-title">${esc(f.label)}</div>
+                    <div class="folder-sub">${esc(f.desc)}</div>
+                  </div>
+                  <div class="folder-icon">
+                    <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/>
+                    </svg>
+                  </div>
+                </div>
+                <div class="folder-stats">
+                  <div>
+                    <div class="folder-stat-lbl">Entries</div>
+                    <div class="folder-stat-val">${st.count}</div>
+                  </div>
+                  <div>
+                    <div class="folder-stat-lbl">Total Amount</div>
+                    <div class="folder-stat-val">${money(st.total)}</div>
+                  </div>
+                  <div>
+                    <div class="folder-stat-lbl">Receive Amount</div>
+                    <div class="folder-stat-val" style="color:var(--success);">${money(st.received)}</div>
+                  </div>
+                  <div>
+                    <div class="folder-stat-lbl">Remaining</div>
+                    <div class="folder-stat-val" style="color:${st.remaining > 0 ? 'var(--danger)' : 'var(--success)'};">${money(st.remaining)}</div>
+                  </div>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+
+      const inp = document.getElementById('globalSearchInput');
+      if (inp && document.activeElement !== inp && STATE.globalSearch) {
+        inp.focus();
+        inp.setSelectionRange(inp.value.length, inp.value.length);
+      }
+    }
+
+    /* ==================== VIEW: INSIDE FOLDER (EXACT PAPER REGISTER) ==================== */
+    function renderFolderDetail() {
+      const folder = FOLDERS.find(f => f.id === STATE.selectedFolder) || FOLDERS[0];
+      const st = getFolderStats(folder.id);
+      const q = STATE.folderSearch.trim().toLowerCase();
+
+      const rows = STATE.transactions
+        .filter(t => t.ServiceType === folder.id)
+        .sort((a, b) => (Number(a.SrNo) || 0) - (Number(b.SrNo) || 0) || a.Date.localeCompare(b.Date))
+        .filter(t => {
+          if (!q) return true;
+          const c = getCustomer(t.CustomerID);
+          return (c && (c.Name.toLowerCase().includes(q) || c.PassportOrCNIC.toLowerCase().includes(q) || c.Phone.toLowerCase().includes(q))) ||
+            (t.PNR || '').toLowerCase().includes(q) ||
+            (t.FlightName || '').toLowerCase().includes(q) ||
+            (t.Description || '').toLowerCase().includes(q) ||
+            (t.SrNo || '').toLowerCase().includes(q);
+        });
+
+      document.getElementById('view-folder-detail').innerHTML = `
+        <div class="page-header">
+          <div>
+            <button class="btn btn-outline btn-sm" style="margin-bottom:8px;" onclick="switchView('folders')">&larr; Back to All Folders</button>
+            <h2>${esc(folder.label)} Register</h2>
+            <p style="color:var(--muted);font-size:13px;">${esc(folder.desc)}</p>
+          </div>
+          <div class="toolbar">
+            <input type="text" id="folderSearchInput" placeholder="Search Name, Passport #, PNR..."
+              value="${esc(STATE.folderSearch)}" oninput="STATE.folderSearch=this.value;renderFolderDetail();" />
+            <button class="btn btn-gold" onclick="openTxModal(null, null, '${esc(folder.id)}')">+ Add Entry in ${esc(folder.label)}</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Folder Entries</div>
+            <div class="kpi-value">${st.count}</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Total Amount</div>
+            <div class="kpi-value">${money(st.total)}</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Receive Amount</div>
+            <div class="kpi-value" style="color:var(--success);">${money(st.received)}</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Remaining Balance</div>
+            <div class="kpi-value" style="color:${st.remaining > 0 ? 'var(--danger)' : 'var(--success)'};">${money(st.remaining)}</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>SR NO</th>
+                  <th>Name / Passport #</th>
+                  <th>PNR</th>
+                  <th>Flight Name</th>
+                  <th>Date &amp; Time</th>
+                  <th class="num">Total Amount</th>
+                  <th class="num">Receive Amount</th>
+                  <th class="num">Remaining</th>
+                  <th>Account Receive</th>
+                  <th>From (Bank Account)</th>
+                  <th>Description</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${rows.length ? rows.map((t, idx) => {
+                  const c = getCustomer(t.CustomerID);
+                  const rem = t.Debit - t.Credit;
+                  return `
+                    <tr>
+                      <td><strong>${esc(t.SrNo || (idx + 1))}</strong></td>
+                      <td>
+                        <a href="#" onclick="switchView('customer-detail','${esc(t.CustomerID)}','${esc(folder.id)}');return false;" style="color:var(--navy);font-weight:700;">
+                          ${esc(c ? c.Name : t.CustomerID)}
+                        </a>
+                        ${c && c.PassportOrCNIC ? `<br><span style="font-size:11px;color:var(--muted);">PP: ${esc(c.PassportOrCNIC)}</span>` : ''}
+                      </td>
+                      <td><span class="badge badge-gold">${esc(t.PNR || '-')}</span></td>
+                      <td>${esc(t.FlightName || '-')}</td>
+                      <td style="white-space:nowrap;"><strong>${esc(t.Date)}</strong><br><span style="font-size:11.5px;color:var(--muted);">${esc(formatTime12(t.Time))}</span></td>
+                      <td class="num" style="color:var(--danger);">${money(t.Debit)}</td>
+                      <td class="num" style="color:var(--success);">${money(t.Credit)}</td>
+                      <td class="num"><span class="badge ${rem > 0 ? 'badge-due' : 'badge-paid'}">${money(rem)}</span></td>
+                      <td>${esc(t.AccountReceive || '-')}</td>
+                      <td>${esc(t.FromAccount || '-')}</td>
+                      <td style="min-width:160px;">${esc(t.Description || '-')}</td>
+                      <td style="white-space:nowrap;">
+                        <button class="btn btn-outline btn-sm" onclick="openTxModal('${esc(t.TxID)}')">Edit</button>
+                        <button class="btn btn-primary btn-sm" onclick="switchView('customer-detail','${esc(t.CustomerID)}','${esc(folder.id)}')">PDF</button>
+                      </td>
+                    </tr>
+                  `;
+                }).join('') : `<tr><td colspan="12" style="text-align:center;color:var(--muted);padding:32px;">Is folder me abhi koi entry nahi hai. "+ Add Entry in ${esc(folder.label)}" par click kar ke shuru karen.</td></tr>`}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+
+      const inp = document.getElementById('folderSearchInput');
+      if (inp && document.activeElement !== inp && STATE.folderSearch) {
+        inp.focus();
+        inp.setSelectionRange(inp.value.length, inp.value.length);
+      }
+    }
+
+    /* ==================== VIEW: DASHBOARD ==================== */
     function renderDashboard() {
       const totalDebit = STATE.transactions.reduce((s, t) => s + t.Debit, 0);
       const totalCredit = STATE.transactions.reduce((s, t) => s + t.Credit, 0);
@@ -726,11 +1259,11 @@
         <div class="page-header">
           <div>
             <h2>Executive Dashboard</h2>
-            <p style="color:var(--muted);font-size:13px;">Live financial overview &bull; All records backed up in ${esc(STATE.agencyEmail)}</p>
+            <p style="color:var(--muted);font-size:13px;">Overall agency financial report &bull; Saved in ${esc(STATE.agencyEmail)}</p>
           </div>
           <div class="toolbar">
             <button class="btn btn-outline" onclick="openCustomerModal()">+ New Customer</button>
-            <button class="btn btn-primary" onclick="openTxModal()">+ Add Payment / Bill</button>
+            <button class="btn btn-primary" onclick="openTxModal()">+ Add Entry</button>
           </div>
         </div>
 
@@ -740,15 +1273,15 @@
             <div class="kpi-value">${STATE.customers.length}</div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-label">Total Billed (Debit)</div>
+            <div class="kpi-label">Total Amount (Billed)</div>
             <div class="kpi-value">${money(totalDebit)}</div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-label">Total Received (Credit)</div>
+            <div class="kpi-label">Receive Amount (Paid)</div>
             <div class="kpi-value" style="color:var(--success);">${money(totalCredit)}</div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-label">Net Receivable Balance</div>
+            <div class="kpi-label">Total Remaining Due</div>
             <div class="kpi-value" style="color:${receivable > 0 ? 'var(--danger)' : 'var(--success)'};">${money(receivable)}</div>
           </div>
         </div>
@@ -761,19 +1294,20 @@
           <div class="table-wrap">
             <table>
               <thead>
-                <tr><th>Customer</th><th>Phone</th><th class="num">Billed</th><th class="num">Paid</th><th class="num">Balance</th><th>Action</th></tr>
+                <tr><th>Customer</th><th>Passport #</th><th>Phone</th><th class="num">Total Amount</th><th class="num">Receive Amount</th><th class="num">Remaining</th><th>Action</th></tr>
               </thead>
               <tbody>
                 ${topBalances.length ? topBalances.map(c => `
                   <tr>
                     <td><strong>${esc(c.Name)}</strong><br><span style="font-size:11px;color:var(--muted);">${esc(c.CustomerID)}</span></td>
+                    <td>${esc(c.PassportOrCNIC || '-')}</td>
                     <td>${esc(c.Phone || '-')}</td>
                     <td class="num">${money(c.totalDebit)}</td>
                     <td class="num" style="color:var(--success);">${money(c.totalCredit)}</td>
                     <td class="num"><strong>${money(c.balance)}</strong></td>
                     <td><button class="btn btn-primary btn-sm" onclick="switchView('customer-detail','${esc(c.CustomerID)}')">Open Ledger</button></td>
                   </tr>
-                `).join('') : '<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:24px;">Abhi koi customer add nahi hua. "+ New Customer" se shuru karen.</td></tr>'}
+                `).join('') : '<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:24px;">No customers registered yet.</td></tr>'}
               </tbody>
             </table>
           </div>
@@ -781,24 +1315,27 @@
 
         <div class="card">
           <div class="card-head">
-            <h3>Recent Ledger Entries</h3>
+            <h3>Recent Register Entries</h3>
             <button class="btn btn-outline btn-sm" onclick="switchView('transactions')">All Entries</button>
           </div>
           <div class="table-wrap">
             <table>
               <thead>
-                <tr><th>Date</th><th>Customer</th><th>Service / Ref</th><th class="num">Debit</th><th class="num">Credit</th></tr>
+                <tr><th>Date &amp; Time</th><th>Folder</th><th>Customer</th><th>PNR / Flight</th><th class="num">Total</th><th class="num">Received</th></tr>
               </thead>
               <tbody>
-                ${recentTx.length ? recentTx.map(t => `
-                  <tr>
-                    <td>${esc(t.Date)}</td>
-                    <td><strong>${esc(getCustomerName(t.CustomerID))}</strong></td>
-                    <td>${esc(t.ServiceType)} ${t.ReferenceNo ? `<span class="badge badge-gold">${esc(t.ReferenceNo)}</span>` : ''}</td>
-                    <td class="num" style="color:var(--danger);">${t.Debit > 0 ? money(t.Debit) : '-'}</td>
-                    <td class="num" style="color:var(--success);">${t.Credit > 0 ? money(t.Credit) : '-'}</td>
-                  </tr>
-                `).join('') : '<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:24px;">No transactions recorded yet.</td></tr>'}
+                ${recentTx.length ? recentTx.map(t => {
+                  const c = getCustomer(t.CustomerID);
+                  return `
+                    <tr>
+                      <td>${esc(t.Date)}<br><span style="font-size:11px;color:var(--muted);">${esc(formatTime12(t.Time))}</span></td>
+                      <td><span class="badge badge-gold">${esc(t.ServiceType)}</span></td>
+                      <td><strong>${esc(c ? c.Name : t.CustomerID)}</strong></td>
+                      <td>${esc(t.PNR || '-')} &bull; ${esc(t.FlightName || '-')}</td>
+                      <td class="num" style="color:var(--danger);">${money(t.Debit)}</td>
+                      <td class="num" style="color:var(--success);">${money(t.Credit)}</td>
+                    </tr>`;
+                }).join('') : '<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:24px;">No transactions recorded yet.</td></tr>'}
               </tbody>
             </table>
           </div>
@@ -806,17 +1343,18 @@
       `;
     }
 
+    /* ==================== VIEW: CUSTOMERS ==================== */
     function renderCustomers() {
       const q = (document.getElementById('custSearch')?.value || '').toLowerCase();
       const rows = STATE.customers
         .map(c => ({ ...c, ...getCustomerStats(c.CustomerID) }))
-        .filter(c => !q || c.Name.toLowerCase().includes(q) || c.Phone.toLowerCase().includes(q) || c.CustomerID.toLowerCase().includes(q));
+        .filter(c => !q || c.Name.toLowerCase().includes(q) || c.PassportOrCNIC.toLowerCase().includes(q) || c.Phone.toLowerCase().includes(q) || c.CustomerID.toLowerCase().includes(q));
 
       document.getElementById('view-customers').innerHTML = `
         <div class="page-header">
-          <h2>Customers &amp; Accounts</h2>
+          <h2>Customers &amp; Passports Directory</h2>
           <div class="toolbar">
-            <input type="text" id="custSearch" placeholder="Search name, phone, ID..." value="${esc(q)}" oninput="renderCustomers()" />
+            <input type="text" id="custSearch" placeholder="Search Name, Passport #, Phone..." value="${esc(q)}" oninput="renderCustomers()" />
             <button class="btn btn-primary" onclick="openCustomerModal()">+ New Customer</button>
           </div>
         </div>
@@ -824,7 +1362,7 @@
           <div class="table-wrap">
             <table>
               <thead>
-                <tr><th>Customer</th><th>Contact</th><th>Passport/CNIC</th><th class="num">Total Billed</th><th class="num">Total Paid</th><th class="num">Status / Balance</th><th>Actions</th></tr>
+                <tr><th>Customer</th><th>Passport / CNIC</th><th>Contact</th><th class="num">Total Amount</th><th class="num">Receive Amount</th><th class="num">Remaining</th><th>Actions</th></tr>
               </thead>
               <tbody>
                 ${rows.length ? rows.map(c => {
@@ -833,14 +1371,14 @@
                   return `
                     <tr>
                       <td><strong>${esc(c.Name)}</strong><br><span style="font-size:11px;color:var(--muted);">${esc(c.CustomerID)}</span></td>
+                      <td><strong>${esc(c.PassportOrCNIC || '-')}</strong></td>
                       <td>${esc(c.Phone || '-')}<br><span style="font-size:11px;color:var(--muted);">${esc(c.Email || 'No email')}</span></td>
-                      <td>${esc(c.PassportOrCNIC || '-')}</td>
                       <td class="num">${money(c.totalDebit)}</td>
                       <td class="num" style="color:var(--success);">${money(c.totalCredit)}</td>
                       <td class="num">${badge}</td>
                       <td>
                         <div style="display:flex;gap:6px;flex-wrap:wrap;">
-                          <button class="btn btn-primary btn-sm" onclick="switchView('customer-detail','${esc(c.CustomerID)}')">Ledger</button>
+                          <button class="btn btn-primary btn-sm" onclick="switchView('customer-detail','${esc(c.CustomerID)}')">Ledger &amp; PDF</button>
                           <button class="btn btn-outline btn-sm" onclick="openCustomerModal('${esc(c.CustomerID)}')">Edit</button>
                         </div>
                       </td>
@@ -853,11 +1391,13 @@
       `;
     }
 
+    /* ==================== VIEW: SINGLE CUSTOMER LEDGER & PDF ==================== */
     function renderCustomerDetail() {
-      const cust = STATE.customers.find(c => c.CustomerID === STATE.selectedCustomerId);
+      const cust = getCustomer(STATE.selectedCustomerId);
       if (!cust) { switchView('customers'); return; }
 
-      const stats = getCustomerStats(cust.CustomerID);
+      const folderFilter = document.getElementById('custFolderFilter')?.value || '';
+      const stats = getCustomerStats(cust.CustomerID, folderFilter);
       const from = STATE.ledgerFrom;
       const to = STATE.ledgerTo;
       const filtered = stats.txs.filter(t => (!from || t.Date >= from) && (!to || t.Date <= to));
@@ -868,7 +1408,7 @@
             <button class="btn btn-outline btn-sm" style="margin-bottom:8px;" onclick="switchView('customers')">&larr; Back to Customers</button>
             <h2>${esc(cust.Name)}</h2>
             <p style="color:var(--muted);font-size:13px;">
-              ID: ${esc(cust.CustomerID)} &bull; Phone: ${esc(cust.Phone || '-')} &bull; Email: ${esc(cust.Email || 'Not set')}
+              Passport/CNIC: <strong>${esc(cust.PassportOrCNIC || '-')}</strong> &bull; Phone: ${esc(cust.Phone || '-')} &bull; Email: ${esc(cust.Email || 'Not set')}
             </p>
           </div>
           <div class="toolbar">
@@ -882,45 +1422,64 @@
 
         <div class="kpi-grid">
           <div class="kpi-card">
-            <div class="kpi-label">Total Billed</div>
+            <div class="kpi-label">Total Amount</div>
             <div class="kpi-value">${money(stats.totalDebit)}</div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-label">Total Paid</div>
+            <div class="kpi-label">Receive Amount</div>
             <div class="kpi-value" style="color:var(--success);">${money(stats.totalCredit)}</div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-label">Current Balance Due</div>
+            <div class="kpi-label">Remaining Balance</div>
             <div class="kpi-value" style="color:${stats.balance > 0 ? 'var(--danger)' : 'var(--success)'};">${money(stats.balance)}</div>
           </div>
         </div>
 
         <div class="card">
           <div class="card-head">
-            <h3>Statement Ledger</h3>
+            <h3>Customer Ledger Statement</h3>
             <div class="toolbar">
-              <input type="date" value="${esc(from)}" onchange="STATE.ledgerFrom=this.value;renderCustomerDetail();" title="From Date" />
-              <input type="date" value="${esc(to)}" onchange="STATE.ledgerTo=this.value;renderCustomerDetail();" title="To Date" />
-              <button class="btn btn-outline btn-sm" onclick="STATE.ledgerFrom='';STATE.ledgerTo='';renderCustomerDetail();">Clear Dates</button>
+              <select id="custFolderFilter" onchange="renderCustomerDetail()">
+                <option value="">All Folders</option>
+                ${FOLDERS.map(f => `<option value="${esc(f.id)}" ${folderFilter===f.id?'selected':''}>${esc(f.label)}</option>`).join('')}
+              </select>
+              <input type="date" value="${esc(from)}" onchange="STATE.ledgerFrom=this.value;renderCustomerDetail();" />
+              <input type="date" value="${esc(to)}" onchange="STATE.ledgerTo=this.value;renderCustomerDetail();" />
+              <button class="btn btn-outline btn-sm" onclick="STATE.ledgerFrom='';STATE.ledgerTo='';renderCustomerDetail();">Clear</button>
             </div>
           </div>
           <div class="table-wrap">
             <table>
               <thead>
-                <tr><th>Date</th><th>Service &amp; Ref</th><th>Description / Method</th><th class="num">Debit</th><th class="num">Credit</th><th class="num">Balance</th><th>Action</th></tr>
+                <tr>
+                  <th>SR NO</th>
+                  <th>Date &amp; Time</th>
+                  <th>Folder / PNR / Flight</th>
+                  <th>Account Receive / From</th>
+                  <th>Description</th>
+                  <th class="num">Total Amount</th>
+                  <th class="num">Receive Amount</th>
+                  <th class="num">Running Balance</th>
+                  <th>Action</th>
+                </tr>
               </thead>
               <tbody>
-                ${filtered.length ? filtered.map(t => `
+                ${filtered.length ? filtered.map((t, idx) => `
                   <tr>
-                    <td>${esc(t.Date)}</td>
-                    <td><strong>${esc(t.ServiceType)}</strong><br><span style="font-size:11px;color:var(--muted);">${esc(t.ReferenceNo || t.TxID)}</span></td>
-                    <td>${esc(t.Description || '-')}<br><span style="font-size:11px;color:var(--muted);">Method: ${esc(t.PaymentMethod)}</span></td>
-                    <td class="num" style="color:var(--danger);">${t.Debit > 0 ? money(t.Debit) : '-'}</td>
-                    <td class="num" style="color:var(--success);">${t.Credit > 0 ? money(t.Credit) : '-'}</td>
+                    <td><strong>${esc(t.SrNo || (idx + 1))}</strong></td>
+                    <td style="white-space:nowrap;">${esc(t.Date)}<br><span style="font-size:11px;color:var(--muted);">${esc(formatTime12(t.Time))}</span></td>
+                    <td>
+                      <span class="badge badge-gold">${esc(t.ServiceType)}</span><br>
+                      <strong>${esc(t.PNR || '-')}</strong> &bull; ${esc(t.FlightName || '-')}
+                    </td>
+                    <td>${esc(t.AccountReceive || '-')}<br><span style="font-size:11px;color:var(--muted);">From: ${esc(t.FromAccount || '-')}</span></td>
+                    <td>${esc(t.Description || '-')}</td>
+                    <td class="num" style="color:var(--danger);">${money(t.Debit)}</td>
+                    <td class="num" style="color:var(--success);">${money(t.Credit)}</td>
                     <td class="num"><strong>${money(t.runningBalance)}</strong></td>
                     <td><button class="btn btn-outline btn-sm" onclick="openTxModal('${esc(t.TxID)}')">Edit</button></td>
                   </tr>
-                `).join('') : '<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:28px;">Is customer ki abhi koi ledger entry nahi hai.</td></tr>'}
+                `).join('') : '<tr><td colspan="9" style="text-align:center;color:var(--muted);padding:28px;">Is customer ki abhi koi entry nahi hai.</td></tr>'}
               </tbody>
             </table>
           </div>
@@ -928,28 +1487,29 @@
       `;
     }
 
+    /* ==================== VIEW: ALL TRANSACTIONS ==================== */
     function renderAllTransactions() {
       const q = (document.getElementById('txSearch')?.value || '').toLowerCase();
       const srv = document.getElementById('txServiceFilter')?.value || '';
       const rows = [...STATE.transactions]
         .sort((a, b) => b.Date.localeCompare(a.Date) || b.CreatedAt.localeCompare(a.CreatedAt))
-        .filter(t => (!srv || t.ServiceType === srv) &&
-          (!q || getCustomerName(t.CustomerID).toLowerCase().includes(q) || t.Description.toLowerCase().includes(q) || t.ReferenceNo.toLowerCase().includes(q)));
+        .filter(t => {
+          const c = getCustomer(t.CustomerID);
+          return (!srv || t.ServiceType === srv) &&
+            (!q || (c && (c.Name.toLowerCase().includes(q) || c.PassportOrCNIC.toLowerCase().includes(q))) ||
+              (t.PNR || '').toLowerCase().includes(q) ||
+              (t.FlightName || '').toLowerCase().includes(q) ||
+              (t.Description || '').toLowerCase().includes(q));
+        });
 
       document.getElementById('view-transactions').innerHTML = `
         <div class="page-header">
-          <h2>All Ledger Transactions</h2>
+          <h2>All Register Entries</h2>
           <div class="toolbar">
-            <input type="text" id="txSearch" placeholder="Search customer, PNR, desc..." value="${esc(q)}" oninput="renderAllTransactions()" />
+            <input type="text" id="txSearch" placeholder="Search Name, Passport #, PNR..." value="${esc(q)}" oninput="renderAllTransactions()" />
             <select id="txServiceFilter" onchange="renderAllTransactions()">
-              <option value="">All Services</option>
-              <option ${srv==='Air Ticket'?'selected':''}>Air Ticket</option>
-              <option ${srv==='Umrah Package'?'selected':''}>Umrah Package</option>
-              <option ${srv==='Visa Service'?'selected':''}>Visa Service</option>
-              <option ${srv==='Hotel Booking'?'selected':''}>Hotel Booking</option>
-              <option ${srv==='Tour Package'?'selected':''}>Tour Package</option>
-              <option ${srv==='Payment Received'?'selected':''}>Payment Received</option>
-              <option ${srv==='Refund / Adjustment'?'selected':''}>Refund / Adjustment</option>
+              <option value="">All Folders</option>
+              ${FOLDERS.map(f => `<option value="${esc(f.id)}" ${srv===f.id?'selected':''}>${esc(f.label)}</option>`).join('')}
             </select>
             <button class="btn btn-primary" onclick="openTxModal()">+ New Entry</button>
           </div>
@@ -958,20 +1518,29 @@
           <div class="table-wrap">
             <table>
               <thead>
-                <tr><th>Date</th><th>Customer</th><th>Service / Ref</th><th>Description</th><th class="num">Debit</th><th class="num">Credit</th><th>Action</th></tr>
+                <tr><th>SR NO</th><th>Folder</th><th>Name / Passport #</th><th>PNR / Flight</th><th>Date &amp; Time</th><th class="num">Total</th><th class="num">Received</th><th class="num">Remaining</th><th>Account / From</th><th>Action</th></tr>
               </thead>
               <tbody>
-                ${rows.length ? rows.map(t => `
-                  <tr>
-                    <td>${esc(t.Date)}</td>
-                    <td><a href="#" onclick="switchView('customer-detail','${esc(t.CustomerID)}');return false;" style="color:var(--navy);font-weight:700;">${esc(getCustomerName(t.CustomerID))}</a></td>
-                    <td>${esc(t.ServiceType)}<br><span style="font-size:11px;color:var(--muted);">${esc(t.ReferenceNo || t.TxID)}</span></td>
-                    <td>${esc(t.Description || '-')}</td>
-                    <td class="num" style="color:var(--danger);">${t.Debit > 0 ? money(t.Debit) : '-'}</td>
-                    <td class="num" style="color:var(--success);">${t.Credit > 0 ? money(t.Credit) : '-'}</td>
-                    <td><button class="btn btn-outline btn-sm" onclick="openTxModal('${esc(t.TxID)}')">Edit</button></td>
-                  </tr>
-                `).join('') : '<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:26px;">No matching transactions.</td></tr>'}
+                ${rows.length ? rows.map((t, idx) => {
+                  const c = getCustomer(t.CustomerID);
+                  const rem = t.Debit - t.Credit;
+                  return `
+                    <tr>
+                      <td>${esc(t.SrNo || (idx + 1))}</td>
+                      <td><span class="badge badge-gold">${esc(t.ServiceType)}</span></td>
+                      <td>
+                        <a href="#" onclick="switchView('customer-detail','${esc(t.CustomerID)}');return false;" style="color:var(--navy);font-weight:700;">${esc(c ? c.Name : t.CustomerID)}</a>
+                        ${c && c.PassportOrCNIC ? `<br><span style="font-size:11px;color:var(--muted);">PP: ${esc(c.PassportOrCNIC)}</span>` : ''}
+                      </td>
+                      <td><strong>${esc(t.PNR || '-')}</strong><br><span style="font-size:11px;color:var(--muted);">${esc(t.FlightName || '-')}</span></td>
+                      <td style="white-space:nowrap;">${esc(t.Date)}<br><span style="font-size:11px;color:var(--muted);">${esc(formatTime12(t.Time))}</span></td>
+                      <td class="num" style="color:var(--danger);">${money(t.Debit)}</td>
+                      <td class="num" style="color:var(--success);">${money(t.Credit)}</td>
+                      <td class="num"><span class="badge ${rem > 0 ? 'badge-due' : 'badge-paid'}">${money(rem)}</span></td>
+                      <td>${esc(t.AccountReceive || '-')}<br><span style="font-size:11px;color:var(--muted);">${esc(t.FromAccount || '-')}</span></td>
+                      <td><button class="btn btn-outline btn-sm" onclick="openTxModal('${esc(t.TxID)}')">Edit</button></td>
+                    </tr>`;
+                }).join('') : '<tr><td colspan="10" style="text-align:center;color:var(--muted);padding:26px;">No matching entries found.</td></tr>'}
               </tbody>
             </table>
           </div>
@@ -979,12 +1548,13 @@
       `;
     }
 
+    /* ==================== VIEW: AUDIT HISTORY ==================== */
     function renderAudit() {
       document.getElementById('view-audit').innerHTML = `
         <div class="page-header">
           <div>
             <h2>Zero-Delete Audit History</h2>
-            <p style="color:var(--muted);font-size:13px;">Har create, edit aur emailed PDF ka permanent record</p>
+            <p style="color:var(--muted);font-size:13px;">Har create, edit, settings change aur emailed PDF ka permanent record</p>
           </div>
         </div>
         <div class="card">
@@ -1011,6 +1581,187 @@
       `;
     }
 
+    /* ==================== VIEW: SETTINGS (LOGO, CREDENTIALS, CURRENCY, BACKUP) ==================== */
+    function renderSettings() {
+      STATE.pendingLogoData = undefined;
+      const previewHtml = STATE.settings.LOGO_DATA
+        ? `<img src="${STATE.settings.LOGO_DATA}" class="brand-logo-lg" style="margin:0;" alt="Logo" />`
+        : defaultLogoSvg('brand-logo-lg');
+
+      document.getElementById('view-settings').innerHTML = `
+        <div class="page-header">
+          <div>
+            <h2>System Settings &amp; Luxury Branding</h2>
+            <p style="color:var(--muted);font-size:13px;">Logo, Username/Password, Currency, Office Info aur Gmail Backup control</p>
+          </div>
+        </div>
+
+        <div class="settings-grid">
+          <!-- CARD 1: LOGO & AGENCY BRANDING -->
+          <div class="card" style="padding:22px;">
+            <h3 style="margin-bottom:14px;color:var(--navy);">Logo &amp; Agency Branding</h3>
+            <div style="display:flex;align-items:center;gap:16px;margin-bottom:16px;padding:12px;background:var(--ivory);border-radius:12px;">
+              <div id="settingsLogoPreview">${previewHtml}</div>
+              <div>
+                <div style="font-size:13px;font-weight:700;color:var(--navy);">Agency Logo</div>
+                <div style="font-size:11.5px;color:var(--muted);margin-bottom:8px;">Login, Header aur PDF Statements par nazar aayega</div>
+                <input type="file" id="logoFileInput" accept="image/*" style="padding:6px;font-size:12px;" onchange="handleLogoUpload(event)" />
+                <button type="button" class="btn btn-outline btn-sm" style="margin-top:6px;" onclick="resetDefaultLogo()">Use Default Luxury Crest</button>
+              </div>
+            </div>
+            <form id="settingsForm">
+              <div class="form-group">
+                <label>Agency Tagline</label>
+                <input type="text" id="setTagline" value="${esc(STATE.settings.TAGLINE || '')}" />
+              </div>
+              <div class="grid-2">
+                <div class="form-group">
+                  <label>Currency</label>
+                  <select id="setCurrency">
+                    ${['PKR','SAR','AED','USD','GBP','EUR'].map(c => `<option value="${c}" ${STATE.currency===c?'selected':''}>${c}</option>`).join('')}
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>Office Phone (Shown on PDF)</label>
+                  <input type="text" id="setPhone" value="${esc(STATE.settings.OFFICE_PHONE || '')}" placeholder="e.g. +92 300 0000000" />
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Office Address (Shown on PDF)</label>
+                <input type="text" id="setAddress" value="${esc(STATE.settings.OFFICE_ADDRESS || '')}" placeholder="e.g. Office #12, Gulberg, Lahore" />
+              </div>
+              <button type="submit" class="btn btn-primary btn-block">Save Logo &amp; Branding Settings</button>
+            </form>
+          </div>
+
+          <!-- CARD 2: USERNAME & PASSWORD + BACKUP -->
+          <div style="display:flex;flex-direction:column;gap:20px;">
+            <div class="card" style="padding:22px;margin-bottom:0;">
+              <h3 style="margin-bottom:6px;color:var(--navy);">Change Username &amp; Password</h3>
+              <p style="font-size:12px;color:var(--muted);margin-bottom:14px;">Current Username: <strong>${esc(STATE.currentUsername)}</strong></p>
+              <form id="credForm">
+                <div class="form-group">
+                  <label>Current Password *</label>
+                  <input type="password" id="credCurrentPass" required placeholder="Current password likhen" />
+                </div>
+                <div class="form-group">
+                  <label>New Username *</label>
+                  <input type="text" id="credNewUser" required value="${esc(STATE.currentUsername)}" minlength="3" />
+                </div>
+                <div class="grid-2">
+                  <div class="form-group">
+                    <label>New Password *</label>
+                    <input type="password" id="credNewPass" required minlength="6" placeholder="Min 6 characters" />
+                  </div>
+                  <div class="form-group">
+                    <label>Confirm New Password *</label>
+                    <input type="password" id="credConfirmPass" required minlength="6" placeholder="Confirm password" />
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-gold btn-block">Update Login Credentials</button>
+              </form>
+            </div>
+
+            <div class="card" style="padding:22px;margin-bottom:0;">
+              <h3 style="margin-bottom:8px;color:var(--navy);">Backend Database &amp; Backup</h3>
+              <p style="font-size:12.5px;color:var(--muted);margin-bottom:14px;">
+                Aap ka tamam data <strong>${esc(STATE.agencyEmail)}</strong> ke Google Drive Sheet me save hai.
+              </p>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                ${STATE.spreadsheetUrl ? `<a href="${esc(STATE.spreadsheetUrl)}" target="_blank" class="btn btn-outline">Open Google Sheet</a>` : ''}
+                <button class="btn btn-primary" onclick="triggerBackupEmail()">Email Full CSV Backup</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('settingsForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const payload = {
+          TAGLINE: document.getElementById('setTagline').value.trim(),
+          CURRENCY: document.getElementById('setCurrency').value,
+          OFFICE_PHONE: document.getElementById('setPhone').value.trim(),
+          OFFICE_ADDRESS: document.getElementById('setAddress').value.trim()
+        };
+        if (STATE.pendingLogoData !== undefined) {
+          payload.LOGO_DATA = STATE.pendingLogoData;
+        }
+        showLoader(true);
+        try {
+          await apiCall('saveSettings', { token: STATE.token, payload });
+          toast('Settings & Logo saved successfully!');
+          await refreshData();
+        } catch (err) {
+          toast('Error: ' + err.message);
+        } finally {
+          showLoader(false);
+        }
+      });
+
+      document.getElementById('credForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const newPass = document.getElementById('credNewPass').value;
+        const confPass = document.getElementById('credConfirmPass').value;
+        if (newPass !== confPass) {
+          toast('New Password aur Confirm Password match nahi kar rahe!');
+          return;
+        }
+        showLoader(true);
+        try {
+          const res = await apiCall('changeCredentials', {
+            token: STATE.token,
+            payload: {
+              currentPassword: document.getElementById('credCurrentPass').value,
+              newUsername: document.getElementById('credNewUser').value.trim(),
+              newPassword: newPass
+            }
+          });
+          STATE.currentUsername = res.username;
+          toast('Username & Password updated! Next login me naya password use karen.');
+          document.getElementById('credForm').reset();
+          document.getElementById('credNewUser').value = res.username;
+        } catch (err) {
+          toast('Error: ' + err.message);
+        } finally {
+          showLoader(false);
+        }
+      });
+    }
+
+    function handleLogoUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (ev) {
+        const img = new Image();
+        img.onload = function () {
+          const maxDim = 180;
+          let w = img.width, h = img.height;
+          if (w > h && w > maxDim) { h = Math.round(h * maxDim / w); w = maxDim; }
+          else if (h > maxDim) { w = Math.round(w * maxDim / h); h = maxDim; }
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.85);
+          STATE.pendingLogoData = dataUrl;
+          document.getElementById('settingsLogoPreview').innerHTML = `<img src="${dataUrl}" class="brand-logo-lg" style="margin:0;" alt="Preview" />`;
+          toast('Logo ready! Neeche "Save Logo & Branding Settings" dabayen.');
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function resetDefaultLogo() {
+      STATE.pendingLogoData = '';
+      document.getElementById('settingsLogoPreview').innerHTML = defaultLogoSvg('brand-logo-lg');
+      toast('Default Luxury Crest selected! Save button dabayen.');
+    }
+
+    /* ==================== MODALS & SUBMISSIONS ==================== */
     function openModal(id) { document.getElementById(id).classList.add('open'); }
     function closeModal(id) { document.getElementById(id).classList.remove('open'); }
 
@@ -1024,7 +1775,7 @@
       document.getElementById('custEditReason').required = isEdit;
 
       if (isEdit) {
-        const c = STATE.customers.find(x => x.CustomerID === custId);
+        const c = getCustomer(custId);
         document.getElementById('custId').value = c.CustomerID;
         document.getElementById('custName').value = c.Name;
         document.getElementById('custPhone').value = c.Phone;
@@ -1062,17 +1813,32 @@
       }
     });
 
-    function openTxModal(txId = null, preselectedCustomerId = null) {
-      if (!STATE.customers.length) {
-        toast('Pehle kam az kam ek Customer register karen.');
-        openCustomerModal();
-        return;
-      }
+    function toggleQuickCustomerBox() {
+      const val = document.getElementById('txCustomerId').value;
+      const box = document.getElementById('quickCustomerBox');
+      const isNew = (val === '__NEW__');
+      box.style.display = isNew ? 'block' : 'none';
+      document.getElementById('quickCustName').required = isNew;
+    }
+
+    function updateRemainingPreview() {
+      const debit = Number(document.getElementById('txDebit').value) || 0;
+      const credit = Number(document.getElementById('txCredit').value) || 0;
+      document.getElementById('txRemainingPreview').textContent = money(debit - credit);
+    }
+
+    function openTxModal(txId = null, preselectedCustomerId = null, preselectedFolder = null) {
       const select = document.getElementById('txCustomerId');
-      select.innerHTML = STATE.customers.map(c => `<option value="${esc(c.CustomerID)}">${esc(c.Name)} (${esc(c.CustomerID)})</option>`).join('');
+      const custOptions = STATE.customers.map(c =>
+        `<option value="${esc(c.CustomerID)}">${esc(c.Name)}${c.PassportOrCNIC ? ' (' + esc(c.PassportOrCNIC) + ')' : ''}</option>`
+      ).join('');
 
       const isEdit = Boolean(txId);
-      document.getElementById('txModalTitle').textContent = isEdit ? 'Edit Ledger Entry' : 'New Travel Ledger Entry';
+      select.innerHTML = isEdit
+        ? custOptions
+        : `<option value="__NEW__">+ Add New Customer...</option>` + custOptions;
+
+      document.getElementById('txModalTitle').textContent = isEdit ? 'Edit Register Entry' : 'New Register Entry';
       document.getElementById('txAuditBanner').style.display = isEdit ? 'block' : 'none';
       document.getElementById('txEditReasonGroup').style.display = isEdit ? 'block' : 'none';
       document.getElementById('txEditReason').required = isEdit;
@@ -1081,46 +1847,72 @@
       if (isEdit) {
         const t = STATE.transactions.find(x => x.TxID === txId);
         document.getElementById('txId').value = t.TxID;
+        document.getElementById('txSrNo').value = t.SrNo || '';
         select.value = t.CustomerID;
-        document.getElementById('txDate').value = t.Date;
-        document.getElementById('txService').value = t.ServiceType;
-        document.getElementById('txRef').value = t.ReferenceNo;
-        document.getElementById('txDesc').value = t.Description;
+        document.getElementById('txService').value = t.ServiceType || 'Airline Ticket';
+        document.getElementById('txPnr').value = t.PNR || '';
+        document.getElementById('txFlightName').value = t.FlightName || '';
+        document.getElementById('txDate').value = t.Date || todayISO();
+        document.getElementById('txTime').value = t.Time || nowTimeHHMM();
         document.getElementById('txDebit').value = t.Debit;
         document.getElementById('txCredit').value = t.Credit;
-        document.getElementById('txMethod').value = t.PaymentMethod;
+        document.getElementById('txAccountReceive').value = t.AccountReceive || '';
+        document.getElementById('txFromAccount').value = t.FromAccount || '';
+        document.getElementById('txDesc').value = t.Description || '';
         document.getElementById('txEditReason').value = '';
       } else {
         document.getElementById('txForm').reset();
         document.getElementById('txId').value = '';
+        const folderToUse = preselectedFolder || (STATE.activeView === 'folder-detail' ? STATE.selectedFolder : 'Airline Ticket');
+        document.getElementById('txService').value = folderToUse;
+        const folderCount = STATE.transactions.filter(t => t.ServiceType === folderToUse).length;
+        document.getElementById('txSrNo').value = folderCount + 1;
         document.getElementById('txDate').value = todayISO();
+        document.getElementById('txTime').value = nowTimeHHMM();
         document.getElementById('txDebit').value = 0;
         document.getElementById('txCredit').value = 0;
-        if (preselectedCustomerId) select.value = preselectedCustomerId;
+        if (preselectedCustomerId) {
+          select.value = preselectedCustomerId;
+        } else if (STATE.customers.length > 0) {
+          select.value = STATE.customers[0].CustomerID;
+        } else {
+          select.value = '__NEW__';
+        }
       }
+      toggleQuickCustomerBox();
+      updateRemainingPreview();
       openModal('txModal');
     }
 
     document.getElementById('txForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const id = document.getElementById('txId').value;
+      const custVal = document.getElementById('txCustomerId').value;
       const payload = {
         TxID: id,
-        CustomerID: document.getElementById('txCustomerId').value,
-        Date: document.getElementById('txDate').value,
+        SrNo: document.getElementById('txSrNo').value.trim(),
+        CustomerID: custVal,
+        NewCustomerName: document.getElementById('quickCustName').value.trim(),
+        NewCustomerPassport: document.getElementById('quickCustPassport').value.trim(),
+        NewCustomerPhone: document.getElementById('quickCustPhone').value.trim(),
+        NewCustomerEmail: document.getElementById('quickCustEmail').value.trim(),
         ServiceType: document.getElementById('txService').value,
-        ReferenceNo: document.getElementById('txRef').value.trim(),
-        Description: document.getElementById('txDesc').value.trim(),
+        PNR: document.getElementById('txPnr').value.trim(),
+        FlightName: document.getElementById('txFlightName').value.trim(),
+        Date: document.getElementById('txDate').value,
+        Time: document.getElementById('txTime').value,
         Debit: Number(document.getElementById('txDebit').value) || 0,
         Credit: Number(document.getElementById('txCredit').value) || 0,
-        PaymentMethod: document.getElementById('txMethod').value,
+        AccountReceive: document.getElementById('txAccountReceive').value.trim(),
+        FromAccount: document.getElementById('txFromAccount').value.trim(),
+        Description: document.getElementById('txDesc').value.trim(),
         EditReason: document.getElementById('txEditReason').value.trim()
       };
       showLoader(true);
       try {
         await apiCall(id ? 'updateTransaction' : 'addTransaction', { token: STATE.token, payload });
         closeModal('txModal');
-        toast(id ? 'Entry updated & old record preserved in Audit Log.' : 'Ledger entry saved!');
+        toast(id ? 'Entry updated & old values preserved in Audit History.' : 'Register entry saved!');
         await refreshData();
       } catch (err) {
         toast('Error: ' + err.message);
@@ -1129,7 +1921,9 @@
       }
     });
 
+    /* ==================== PDF, EMAIL & WHATSAPP ==================== */
     async function downloadCustomerPdf(customerId) {
+      const folderFilter = document.getElementById('custFolderFilter')?.value || '';
       showLoader(true);
       try {
         const res = await apiCall('generateStatementPdfBase64', {
@@ -1137,7 +1931,8 @@
           payload: {
             CustomerID: customerId,
             DateFrom: STATE.ledgerFrom,
-            DateTo: STATE.ledgerTo
+            DateTo: STATE.ledgerTo,
+            FolderFilter: folderFilter
           }
         });
         const byteChars = atob(res.base64);
@@ -1159,8 +1954,10 @@
     }
 
     function openEmailModal(customerId) {
-      const cust = STATE.customers.find(c => c.CustomerID === customerId);
+      const cust = getCustomer(customerId);
+      const folderFilter = document.getElementById('custFolderFilter')?.value || '';
       document.getElementById('emailCustId').value = customerId;
+      document.getElementById('emailFolderFilter').value = folderFilter;
       document.getElementById('emailRecipient').value = cust?.Email || '';
       document.getElementById('emailDateFrom').value = STATE.ledgerFrom || '';
       document.getElementById('emailDateTo').value = STATE.ledgerTo || '';
@@ -1172,6 +1969,7 @@
       e.preventDefault();
       const payload = {
         CustomerID: document.getElementById('emailCustId').value,
+        FolderFilter: document.getElementById('emailFolderFilter').value,
         RecipientEmail: document.getElementById('emailRecipient').value.trim(),
         DateFrom: document.getElementById('emailDateFrom').value,
         DateTo: document.getElementById('emailDateTo').value,
@@ -1191,15 +1989,15 @@
     });
 
     function shareWhatsApp(customerId) {
-      const cust = STATE.customers.find(c => c.CustomerID === customerId);
+      const cust = getCustomer(customerId);
       const stats = getCustomerStats(customerId);
       const phone = (cust.Phone || '').replace(/[^0-9]/g, '');
       const text = encodeURIComponent(
         `*${STATE.agencyName}*\n` +
-        `Ledger Summary for *${cust.Name}*\n\n` +
-        `Total Billed: ${money(stats.totalDebit)}\n` +
-        `Total Paid: ${money(stats.totalCredit)}\n` +
-        `*Balance Due: ${money(stats.balance)}*\n\n` +
+        `Ledger Summary for *${cust.Name}*` + (cust.PassportOrCNIC ? ` (PP: ${cust.PassportOrCNIC})` : '') + `\n\n` +
+        `Total Amount: ${money(stats.totalDebit)}\n` +
+        `Receive Amount: ${money(stats.totalCredit)}\n` +
+        `*Remaining Balance: ${money(stats.balance)}*\n\n` +
         `Thank you for travelling with us.`
       );
       window.open(`https://wa.me/${phone}?text=${text}`, '_blank');
