@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -35,6 +35,23 @@
       overflow-x: hidden;
     }
     h1, h2, h3, .serif { font-family: 'Playfair Display', serif; }
+
+    /* ULTRA-FAST NON-BLOCKING TOP PROGRESS BAR */
+    #topProgress {
+      position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+      background: linear-gradient(90deg, #C9A227, #FFE28A, #C9A227);
+      z-index: 999; transition: width 0.25s ease, opacity 0.2s ease; opacity: 0;
+    }
+    #topProgress.active { width: 85%; opacity: 1; }
+    #topProgress.done { width: 100%; opacity: 0; }
+
+    .sync-badge {
+      display: none; align-items: center; gap: 6px;
+      background: rgba(229, 193, 88, 0.16); color: var(--gold-soft);
+      border: 1px solid rgba(229, 193, 88, 0.4);
+      padding: 4px 10px; border-radius: 99px; font-size: 11px; font-weight: 600;
+    }
+    .sync-badge.active { display: inline-flex; }
 
     .brand-logo-wrap { display: flex; align-items: center; gap: 12px; min-width: 0; }
     .brand-logo-img {
@@ -78,19 +95,20 @@
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
       padding: 9px 14px; border-radius: 9px; font-size: 12.5px; font-weight: 600;
-      border: none; cursor: pointer; transition: all 0.2s; font-family: inherit; text-decoration: none;
+      border: none; cursor: pointer; transition: all 0.15s; font-family: inherit; text-decoration: none;
       white-space: nowrap;
     }
+    .btn:disabled { opacity: 0.65; cursor: not-allowed; }
     .btn-primary { background: var(--navy); color: var(--gold-soft); }
-    .btn-primary:hover { background: var(--navy-light); }
+    .btn-primary:hover:not(:disabled) { background: var(--navy-light); }
     .btn-gold { background: linear-gradient(135deg, #C9A227, #E5C158); color: var(--navy); }
-    .btn-gold:hover { filter: brightness(0.96); }
+    .btn-gold:hover:not(:disabled) { filter: brightness(0.96); }
     .btn-outline { background: var(--white); border: 1.5px solid var(--border); color: var(--navy); }
-    .btn-outline:hover { border-color: var(--navy); }
+    .btn-outline:hover:not(:disabled) { border-color: var(--navy); }
     .btn-success { background: var(--success); color: var(--white); }
     .btn-danger { background: var(--danger-bg); color: var(--danger); border: 1px solid #FECACA; }
-    .btn-danger:hover { background: #FEE2E2; }
-    .btn-sm { padding: 5px 8px; font-size: 11px; border-radius: 6px; }
+    .btn-danger:hover:not(:disabled) { background: #FEE2E2; }
+    .btn-sm { padding: 5px 9px; font-size: 11px; border-radius: 6px; }
     .btn-block { width: 100%; padding: 13px; font-size: 14px; }
 
     /* APP SHELL */
@@ -109,19 +127,14 @@
       border-radius: 8px; padding: 7px 11px; cursor: pointer; font-size: 15px; font-weight: 700;
     }
 
-    /* FIXED GRID WITH MINMAX(0, 1FR) SO NOTHING OVERFLOWS SCREEN */
     .layout {
       display: grid;
       grid-template-columns: 225px minmax(0, 1fr);
       min-height: calc(100vh - 72px);
       width: 100%;
     }
-    .layout.sidebar-hidden {
-      grid-template-columns: minmax(0, 1fr);
-    }
-    .layout.sidebar-hidden .sidebar {
-      display: none;
-    }
+    .layout.sidebar-hidden { grid-template-columns: minmax(0, 1fr); }
+    .layout.sidebar-hidden .sidebar { display: none; }
     .sidebar {
       background: var(--white); border-right: 1px solid var(--border);
       padding: 18px 12px; display: flex; flex-direction: column; gap: 6px;
@@ -138,11 +151,7 @@
       border: 1px solid #EFE3B8; font-size: 11px; color: #7A5C0C; line-height: 1.45;
     }
 
-    .main {
-      min-width: 0;
-      width: 100%;
-      padding: 22px 22px;
-    }
+    .main { min-width: 0; width: 100%; padding: 22px 22px; }
     .page-header {
       display: flex; align-items: center; justify-content: space-between;
       gap: 12px; flex-wrap: wrap; margin-bottom: 18px;
@@ -158,7 +167,7 @@
       background: var(--white); border-radius: 16px; padding: 20px;
       border: 1.5px solid var(--border); border-top: 5px solid var(--gold);
       box-shadow: var(--shadow); cursor: pointer;
-      transition: transform 0.18s, box-shadow 0.18s, border-color 0.18s;
+      transition: transform 0.16s, box-shadow 0.16s, border-color 0.16s;
       display: flex; flex-direction: column; gap: 14px;
     }
     .folder-card:hover { transform: translateY(-4px); box-shadow: 0 18px 36px rgba(11, 19, 43, 0.14); border-color: var(--gold); }
@@ -257,11 +266,6 @@
       padding: 13px 18px; border-radius: 10px; border-left: 4px solid var(--gold);
       box-shadow: 0 12px 30px rgba(0,0,0,0.25); font-size: 13.5px; display: none; z-index: 200;
     }
-    #loader {
-      position: fixed; inset: 0; background: rgba(255,255,255,0.75);
-      display: none; align-items: center; justify-content: center;
-      z-index: 300; font-weight: 700; color: var(--navy); backdrop-filter: blur(2px);
-    }
     #printFrame { position: fixed; width: 0; height: 0; border: 0; visibility: hidden; }
 
     @media (max-width: 900px) {
@@ -275,7 +279,7 @@
 </head>
 <body>
 
-  <div id="loader">Processing securely...</div>
+  <div id="topProgress"></div>
   <div id="toast"></div>
   <iframe id="printFrame"></iframe>
 
@@ -296,7 +300,7 @@
           <input type="password" id="loginPass" required placeholder="Enter password" autocomplete="current-password" />
         </div>
         <div id="loginError" style="color:var(--danger);font-size:12.5px;margin-bottom:12px;display:none;"></div>
-        <button type="submit" class="btn btn-primary btn-block">Sign In to Admin Panel</button>
+        <button type="submit" id="loginSubmitBtn" class="btn btn-primary btn-block">Sign In to Admin Panel</button>
       </form>
     </div>
   </section>
@@ -313,10 +317,11 @@
         </div>
       </div>
       <div class="topbar-actions">
-        <button class="btn btn-gold btn-sm" onclick="openTxModal()">+ Quick Entry</button>
-        <button class="btn btn-outline btn-sm" onclick="downloadFullLedgerPdfBackup()">Backup PDF</button>
+        <span id="syncBadge" class="sync-badge">Syncing...</span>
+        <button id="topbarBackupBtn" class="btn btn-gold btn-sm" onclick="triggerBackupEmail(this)">Backup Your Data</button>
+        <button class="btn btn-outline btn-sm" onclick="openTxModal()">+ Quick Entry</button>
         <button class="btn btn-outline btn-sm" onclick="switchView('settings')">Settings</button>
-        <button class="btn btn-outline btn-sm" onclick="refreshData()">Refresh</button>
+        <button class="btn btn-outline btn-sm" onclick="refreshData(false)">Refresh</button>
         <button class="btn btn-outline btn-sm" onclick="handleLogout()">Logout</button>
       </div>
     </header>
@@ -390,7 +395,7 @@
         </div>
         <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:10px;">
           <button type="button" class="btn btn-outline" onclick="closeModal('customerModal')">Cancel</button>
-          <button type="submit" class="btn btn-primary">Save Customer</button>
+          <button type="submit" id="custSubmitBtn" class="btn btn-primary">Save Customer</button>
         </div>
       </form>
     </div>
@@ -525,7 +530,7 @@
 
         <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:8px;">
           <button type="button" class="btn btn-outline" onclick="closeModal('txModal')">Cancel</button>
-          <button type="submit" class="btn btn-primary">Save Entry</button>
+          <button type="submit" id="txSubmitBtn" class="btn btn-primary">Save Entry</button>
         </div>
       </form>
     </div>
@@ -580,7 +585,7 @@
 
         <div style="display:flex;justify-content:flex-end;gap:10px;">
           <button type="button" class="btn btn-outline" onclick="closeModal('installmentModal')">Cancel</button>
-          <button type="submit" class="btn btn-gold">Save Next Payment</button>
+          <button type="submit" id="instSubmitBtn" class="btn btn-gold">Save Next Payment</button>
         </div>
       </form>
     </div>
@@ -606,7 +611,7 @@
         </div>
         <div style="display:flex;justify-content:flex-end;gap:10px;">
           <button type="button" class="btn btn-outline" onclick="closeModal('deleteModal')">Cancel</button>
-          <button type="submit" class="btn btn-danger">Yes, Delete</button>
+          <button type="submit" id="delSubmitBtn" class="btn btn-danger">Yes, Delete</button>
         </div>
       </form>
     </div>
@@ -645,7 +650,7 @@
         </div>
         <div style="display:flex;justify-content:flex-end;gap:10px;">
           <button type="button" class="btn btn-outline" onclick="closeModal('emailModal')">Cancel</button>
-          <button type="submit" class="btn btn-gold">Send PDF via Gmail</button>
+          <button type="submit" id="emailSubmitBtn" class="btn btn-gold">Send PDF via Gmail</button>
         </div>
       </form>
     </div>
@@ -653,6 +658,7 @@
 
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbyokWPvbTTxA1GfR-DYpQOZDFXbSTnfbL5y9S7qgOkoIXVe1Rtlj03xqQ0tBccxOMCY/exec';
+    const CACHE_KEY = 'golan_app_cache_v1';
 
     const FOLDERS = [
       { id: 'Airline Ticket', label: 'Airline Ticket', desc: 'Domestic & International Flights' },
@@ -687,14 +693,70 @@
       selectedCustomerId: null,
       globalSearch: '',
       folderSearch: '',
+      custSearch: '',
+      txSearch: '',
+      txServiceFilter: '',
       ledgerFrom: '',
       ledgerTo: '',
       pendingLogoData: undefined,
-      instCurrentRemaining: 0
+      instCurrentRemaining: 0,
+      idx: {
+        custMap: new Map(),
+        custStats: new Map(),
+        folderStats: new Map(),
+        groupStats: new Map(),
+        totals: { debit: 0, credit: 0, receivable: 0 }
+      }
     };
 
     function toggleSidebar() {
       document.getElementById('mainLayout').classList.toggle('sidebar-hidden');
+    }
+
+    function setBusy(isBusy, label) {
+      const bar = document.getElementById('topProgress');
+      const badge = document.getElementById('syncBadge');
+      if (isBusy) {
+        bar.className = 'active';
+        if (label) {
+          badge.textContent = label;
+          badge.classList.add('active');
+        }
+      } else {
+        bar.className = 'done';
+        badge.classList.remove('active');
+        setTimeout(() => { if (!bar.classList.contains('active')) bar.className = ''; }, 250);
+      }
+    }
+
+    function toast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.style.display = 'block';
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => { el.style.display = 'none'; }, 3800);
+    }
+
+    function esc(s) {
+      return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+
+    function money(n) {
+      return STATE.currency + ' ' + Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function todayISO() { return new Date().toISOString().slice(0, 10); }
+    function nowTimeHHMM() { return new Date().toTimeString().slice(0, 5); }
+    function formatTime12(hhmm) {
+      if (!hhmm) return '-';
+      const match = String(hhmm).match(/(\d{1,2}):(\d{2})/);
+      if (!match) return hhmm;
+      let h = parseInt(match[1], 10);
+      const m = match[2];
+      if (isNaN(h)) return hhmm;
+      const ampm = h >= 12 ? 'PM' : 'AM';
+      h = h % 12 || 12;
+      return h + ':' + m + ' ' + ampm;
     }
 
     function defaultLogoSvg(sizeClass) {
@@ -723,33 +785,6 @@
       }
     }
 
-    function showLoader(show) { document.getElementById('loader').style.display = show ? 'flex' : 'none'; }
-    function toast(msg) {
-      const el = document.getElementById('toast');
-      el.textContent = msg;
-      el.style.display = 'block';
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => { el.style.display = 'none'; }, 3800);
-    }
-    function esc(s) {
-      return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-    }
-    function money(n) {
-      return STATE.currency + ' ' + Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    }
-    function todayISO() { return new Date().toISOString().slice(0, 10); }
-    function nowTimeHHMM() { return new Date().toTimeString().slice(0, 5); }
-    function formatTime12(hhmm) {
-      if (!hhmm || hhmm.indexOf(':') === -1) return hhmm || '-';
-      const parts = hhmm.split(':');
-      let h = parseInt(parts[0], 10);
-      const m = parts[1];
-      if (isNaN(h)) return hhmm;
-      const ampm = h >= 12 ? 'PM' : 'AM';
-      h = h % 12 || 12;
-      return h + ':' + m + ' ' + ampm;
-    }
-
     async function apiCall(action, data = {}) {
       const res = await fetch(API_URL, {
         method: 'POST',
@@ -769,24 +804,165 @@
       return json;
     }
 
+    /* ==================== FAST O(N) INDEXING & CACHE ==================== */
+    function rebuildIndexes() {
+      const custMap = new Map();
+      STATE.customers.forEach(c => custMap.set(c.CustomerID, c));
+
+      const custTxBuckets = new Map();
+      const folderStats = new Map();
+      FOLDERS.forEach(f => folderStats.set(f.id, { count: 0, total: 0, received: 0, remaining: 0 }));
+
+      const groupStats = new Map();
+      let grandDebit = 0;
+      let grandCredit = 0;
+
+      for (let i = 0; i < STATE.transactions.length; i++) {
+        const t = STATE.transactions[i];
+        const deb = Number(t.Debit) || 0;
+        const cred = Number(t.Credit) || 0;
+        t.Debit = deb;
+        t.Credit = cred;
+
+        grandDebit += deb;
+        grandCredit += cred;
+
+        // Customer bucket
+        let arr = custTxBuckets.get(t.CustomerID);
+        if (!arr) { arr = []; custTxBuckets.set(t.CustomerID, arr); }
+        arr.push(t);
+
+        // Folder stats
+        const fst = folderStats.get(t.ServiceType);
+        if (fst) {
+          fst.count++;
+          fst.total += deb;
+          fst.received += cred;
+          fst.remaining = fst.total - fst.received;
+        }
+
+        // Booking group stats
+        const rootId = t.ParentTxID || t.TxID;
+        let gst = groupStats.get(rootId);
+        if (!gst) {
+          gst = { rootId, groupTotal: 0, groupReceived: 0, groupRemaining: 0, count: 0 };
+          groupStats.set(rootId, gst);
+        }
+        gst.count++;
+        gst.groupTotal += deb;
+        gst.groupReceived += cred;
+        gst.groupRemaining = gst.groupTotal - gst.groupReceived;
+      }
+
+      const custStats = new Map();
+      custTxBuckets.forEach((txs, cid) => {
+        txs.sort((a, b) => a.Date !== b.Date ? (a.Date < b.Date ? -1 : 1) : (a.CreatedAt < b.CreatedAt ? -1 : 1));
+        let d = 0, cr = 0;
+        const enriched = txs.map(t => {
+          d += t.Debit;
+          cr += t.Credit;
+          return { ...t, runningBalance: d - cr };
+        });
+        custStats.set(cid, { txs: enriched, totalDebit: d, totalCredit: cr, balance: d - cr });
+      });
+
+      STATE.idx = {
+        custMap,
+        custStats,
+        folderStats,
+        groupStats,
+        totals: { debit: grandDebit, credit: grandCredit, receivable: grandDebit - grandCredit }
+      };
+    }
+
+    function saveLocalCache() {
+      try {
+        const snapshot = {
+          customers: STATE.customers,
+          deletedCustomers: STATE.deletedCustomers,
+          transactions: STATE.transactions,
+          deletedTransactions: STATE.deletedTransactions,
+          auditLogs: STATE.auditLogs.slice(0, 120),
+          settings: STATE.settings,
+          currency: STATE.currency,
+          currentUsername: STATE.currentUsername,
+          spreadsheetUrl: STATE.spreadsheetUrl
+        };
+        localStorage.setItem(CACHE_KEY, JSON.stringify(snapshot));
+      } catch (e) {}
+    }
+
+    function applyAppData(data) {
+      STATE.customers = data.customers || [];
+      STATE.deletedCustomers = data.deletedCustomers || [];
+      STATE.transactions = data.transactions || [];
+      STATE.deletedTransactions = data.deletedTransactions || [];
+      STATE.auditLogs = data.auditLogs || [];
+      STATE.settings = data.settings || STATE.settings;
+      STATE.currency = data.currency || 'PKR';
+      STATE.currentUsername = data.currentUsername || STATE.currentUsername;
+      STATE.spreadsheetUrl = data.spreadsheetUrl || '';
+      rebuildIndexes();
+      saveLocalCache();
+      renderBrandLogos();
+      switchView(STATE.activeView, STATE.selectedCustomerId, STATE.selectedFolder);
+    }
+
+    function getCustomer(customerId) {
+      return STATE.idx.custMap.get(customerId) || null;
+    }
+
+    function getCustomerStats(customerId, folderFilter = '') {
+      const base = STATE.idx.custStats.get(customerId);
+      if (!folderFilter) {
+        return base || { txs: [], totalDebit: 0, totalCredit: 0, balance: 0 };
+      }
+      if (!base) return { txs: [], totalDebit: 0, totalCredit: 0, balance: 0 };
+      let d = 0, cr = 0;
+      const txs = base.txs.filter(t => t.ServiceType === folderFilter).map(t => {
+        d += t.Debit;
+        cr += t.Credit;
+        return { ...t, runningBalance: d - cr };
+      });
+      return { txs, totalDebit: d, totalCredit: cr, balance: d - cr };
+    }
+
+    function getFolderStats(folderId) {
+      return STATE.idx.folderStats.get(folderId) || { count: 0, total: 0, received: 0, remaining: 0 };
+    }
+
+    function getBookingGroupStats(tx) {
+      const rootId = tx.ParentTxID || tx.TxID;
+      return STATE.idx.groupStats.get(rootId) || { rootId, groupTotal: tx.Debit, groupReceived: tx.Credit, groupRemaining: tx.Debit - tx.Credit, count: 1 };
+    }
+
     /* ==================== STARTUP & AUTH ==================== */
     window.addEventListener('DOMContentLoaded', async () => {
       renderBrandLogos();
-      try {
-        const brand = await apiCall('getPublicBrand');
-        if (brand && brand.success) {
-          STATE.settings.LOGO_DATA = brand.logoData || '';
-          STATE.settings.TAGLINE = brand.tagline || STATE.settings.TAGLINE;
-          renderBrandLogos();
-        }
-      } catch (e) {}
-
       const savedToken = sessionStorage.getItem('golan_token');
       if (savedToken) {
         STATE.token = savedToken;
         document.getElementById('loginScreen').style.display = 'none';
         document.getElementById('appShell').style.display = 'block';
-        await refreshData();
+
+        // Instant zero-delay load from local cache
+        const cachedRaw = localStorage.getItem(CACHE_KEY);
+        if (cachedRaw) {
+          try {
+            applyAppData(JSON.parse(cachedRaw));
+          } catch (e) {}
+        }
+        // Background sync without blocking UI
+        refreshData(true);
+      } else {
+        try {
+          const brand = await apiCall('getPublicBrand');
+          if (brand && brand.success) {
+            STATE.settings.LOGO_DATA = brand.logoData || '';
+            STATE.settings.TAGLINE = brand.tagline || STATE.settings.TAGLINE;
+            renderBrandLogos();
+          }
+        } catch (e) {}
       }
     });
 
@@ -795,8 +971,11 @@
       const user = document.getElementById('loginUser').value.trim();
       const pass = document.getElementById('loginPass').value;
       const errBox = document.getElementById('loginError');
+      const btn = document.getElementById('loginSubmitBtn');
       errBox.style.display = 'none';
-      showLoader(true);
+      btn.disabled = true;
+      btn.textContent = 'Signing in...';
+      setBusy(true);
       try {
         const res = await apiCall('loginUser', { username: user, password: pass });
         if (!res.success) {
@@ -812,76 +991,44 @@
         document.getElementById('loginScreen').style.display = 'none';
         document.getElementById('appShell').style.display = 'block';
         STATE.activeView = 'folders';
-        await refreshData();
+        if (res.appData) {
+          applyAppData(res.appData);
+        } else {
+          await refreshData(false);
+        }
       } catch (err) {
         errBox.textContent = err.message;
         errBox.style.display = 'block';
       } finally {
-        showLoader(false);
+        btn.disabled = false;
+        btn.textContent = 'Sign In to Admin Panel';
+        setBusy(false);
       }
     });
 
     async function handleLogout(silent) {
       if (!silent && STATE.token) {
-        try { await apiCall('logoutUser', { token: STATE.token }); } catch (e) {}
+        try { apiCall('logoutUser', { token: STATE.token }); } catch (e) {}
       }
       STATE.token = null;
       sessionStorage.removeItem('golan_token');
+      localStorage.removeItem(CACHE_KEY);
       document.getElementById('appShell').style.display = 'none';
       document.getElementById('loginScreen').style.display = 'flex';
       document.getElementById('loginPass').value = '';
     }
 
-    async function refreshData() {
-      showLoader(true);
+    async function refreshData(silent = false) {
+      setBusy(true, silent ? 'Syncing...' : 'Refreshing...');
       try {
         const data = await apiCall('getAppData', { token: STATE.token });
-        STATE.customers = data.customers || [];
-        STATE.deletedCustomers = data.deletedCustomers || [];
-        STATE.transactions = data.transactions || [];
-        STATE.deletedTransactions = data.deletedTransactions || [];
-        STATE.auditLogs = data.auditLogs || [];
-        STATE.settings = data.settings || STATE.settings;
-        STATE.currency = data.currency || 'PKR';
-        STATE.currentUsername = data.currentUsername || STATE.currentUsername;
-        STATE.spreadsheetUrl = data.spreadsheetUrl || '';
-        renderBrandLogos();
-        switchView(STATE.activeView, STATE.selectedCustomerId, STATE.selectedFolder);
+        applyAppData(data);
+        if (!silent) toast('Data synced!');
       } catch (err) {
-        toast('Error: ' + err.message);
+        toast('Sync Error: ' + err.message);
       } finally {
-        showLoader(false);
+        setBusy(false);
       }
-    }
-
-    /* ==================== CALCULATIONS ==================== */
-    function getCustomer(customerId) {
-      return STATE.customers.find(x => x.CustomerID === customerId) || null;
-    }
-    function getCustomerStats(customerId, folderFilter = '') {
-      const txs = STATE.transactions
-        .filter(t => t.CustomerID === customerId && (!folderFilter || t.ServiceType === folderFilter))
-        .sort((a, b) => a.Date !== b.Date ? (a.Date < b.Date ? -1 : 1) : (a.CreatedAt < b.CreatedAt ? -1 : 1));
-      let debit = 0, credit = 0;
-      const enriched = txs.map(t => {
-        debit += t.Debit;
-        credit += t.Credit;
-        return { ...t, runningBalance: debit - credit };
-      });
-      return { txs: enriched, totalDebit: debit, totalCredit: credit, balance: debit - credit };
-    }
-    function getFolderStats(folderId) {
-      const list = STATE.transactions.filter(t => t.ServiceType === folderId);
-      const total = list.reduce((s, t) => s + t.Debit, 0);
-      const received = list.reduce((s, t) => s + t.Credit, 0);
-      return { count: list.length, total, received, remaining: total - received };
-    }
-    function getBookingGroupStats(tx) {
-      const rootId = tx.ParentTxID || tx.TxID;
-      const group = STATE.transactions.filter(t => t.TxID === rootId || t.ParentTxID === rootId);
-      const groupTotal = group.reduce((s, t) => s + t.Debit, 0);
-      const groupReceived = group.reduce((s, t) => s + t.Credit, 0);
-      return { rootId, groupTotal, groupReceived, groupRemaining: groupTotal - groupReceived, count: group.length };
     }
 
     /* ==================== NAVIGATION ==================== */
@@ -918,55 +1065,61 @@
     }
 
     /* ==================== VIEW: FOLDERS HOME ==================== */
-    function renderFoldersHome() {
+    function buildGlobalSearchHtml() {
       const q = STATE.globalSearch.trim().toLowerCase();
-      let searchHtml = '';
-
-      if (q) {
-        const matchedCustomers = STATE.customers.filter(c =>
-          c.Name.toLowerCase().includes(q) ||
-          c.PassportOrCNIC.toLowerCase().includes(q) ||
-          c.Phone.toLowerCase().includes(q) ||
-          c.CustomerID.toLowerCase().includes(q)
-        );
-        searchHtml = `
-          <div class="card">
-            <div class="card-head">
-              <h3>Search Results for "${esc(STATE.globalSearch)}"</h3>
-              <button class="btn btn-outline btn-sm" onclick="STATE.globalSearch='';renderFoldersHome();">Clear</button>
-            </div>
-            <div class="table-wrap">
-              <table>
-                <thead>
-                  <tr><th>Customer Name</th><th>Passport / CNIC</th><th>Phone</th><th class="num">Total Amount</th><th class="num">Receive Amount</th><th class="num">Remaining</th><th>Actions</th></tr>
-                </thead>
-                <tbody>
-                  ${matchedCustomers.length ? matchedCustomers.map(c => {
-                    const st = getCustomerStats(c.CustomerID);
-                    return `
-                      <tr>
-                        <td><strong>${esc(c.Name)}</strong><br><span style="font-size:11px;color:var(--muted);">${esc(c.CustomerID)}</span></td>
-                        <td><strong>${esc(c.PassportOrCNIC || '-')}</strong></td>
-                        <td>${esc(c.Phone || '-')}</td>
-                        <td class="num">${money(st.totalDebit)}</td>
-                        <td class="num" style="color:var(--success);">${money(st.totalCredit)}</td>
-                        <td class="num"><strong>${money(st.balance)}</strong></td>
-                        <td>
-                          <div class="action-stack">
-                            <button class="btn btn-primary btn-sm" onclick="switchView('customer-detail','${esc(c.CustomerID)}')">Open Ledger</button>
-                            <button class="btn btn-gold btn-sm" onclick="downloadCustomerPdf('${esc(c.CustomerID)}')">PDF</button>
-                          </div>
-                        </td>
-                      </tr>
-                    `;
-                  }).join('') : `<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:18px;">Koi matching customer nahi mila.</td></tr>`}
-                </tbody>
-              </table>
-            </div>
+      if (!q) return '';
+      const matchedCustomers = STATE.customers.filter(c =>
+        c.Name.toLowerCase().includes(q) ||
+        c.PassportOrCNIC.toLowerCase().includes(q) ||
+        c.Phone.toLowerCase().includes(q) ||
+        c.CustomerID.toLowerCase().includes(q)
+      );
+      return `
+        <div class="card">
+          <div class="card-head">
+            <h3>Search Results for "${esc(STATE.globalSearch)}"</h3>
+            <button class="btn btn-outline btn-sm" onclick="STATE.globalSearch='';document.getElementById('globalSearchInput').value='';updateGlobalSearchOnly();">Clear</button>
           </div>
-        `;
-      }
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Customer Name</th><th>Passport / CNIC</th><th>Phone</th><th class="num">Total Amount</th><th class="num">Receive Amount</th><th class="num">Remaining</th><th>Actions</th></tr>
+              </thead>
+              <tbody>
+                ${matchedCustomers.length ? matchedCustomers.map(c => {
+                  const st = getCustomerStats(c.CustomerID);
+                  return `
+                    <tr>
+                      <td><strong>${esc(c.Name)}</strong><br><span style="font-size:11px;color:var(--muted);">${esc(c.CustomerID)}</span></td>
+                      <td><strong>${esc(c.PassportOrCNIC || '-')}</strong></td>
+                      <td>${esc(c.Phone || '-')}</td>
+                      <td class="num">${money(st.totalDebit)}</td>
+                      <td class="num" style="color:var(--success);">${money(st.totalCredit)}</td>
+                      <td class="num"><strong>${money(st.balance)}</strong></td>
+                      <td>
+                        <div class="action-stack">
+                          <button class="btn btn-primary btn-sm" onclick="switchView('customer-detail','${esc(c.CustomerID)}')">Open Ledger</button>
+                          <button class="btn btn-gold btn-sm" onclick="downloadCustomerPdf('${esc(c.CustomerID)}')">PDF</button>
+                        </div>
+                      </td>
+                    </tr>
+                  `;
+                }).join('') : `<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:18px;">Koi matching customer nahi mila.</td></tr>`}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
 
+    function updateGlobalSearchOnly() {
+      const box = document.getElementById('globalSearchResults');
+      if (box) box.innerHTML = buildGlobalSearchHtml();
+      const clr = document.getElementById('globalSearchClearBtn');
+      if (clr) clr.style.display = STATE.globalSearch ? 'inline-flex' : 'none';
+    }
+
+    function renderFoldersHome() {
       document.getElementById('view-folders').innerHTML = `
         <div class="page-header">
           <div>
@@ -983,11 +1136,12 @@
           <strong style="color:var(--navy);font-size:13.5px;">Quick Search:</strong>
           <input type="text" id="globalSearchInput" value="${esc(STATE.globalSearch)}"
             placeholder="Customer Name, Passport #, CNIC ya Phone likh kar search karen..."
-            oninput="STATE.globalSearch=this.value;renderFoldersHome();" />
-          ${STATE.globalSearch ? `<button class="btn btn-outline btn-sm" onclick="STATE.globalSearch='';renderFoldersHome();">Clear</button>` : ''}
+            oninput="STATE.globalSearch=this.value;updateGlobalSearchOnly();" />
+          <button id="globalSearchClearBtn" class="btn btn-outline btn-sm" style="display:${STATE.globalSearch ? 'inline-flex' : 'none'};"
+            onclick="STATE.globalSearch='';document.getElementById('globalSearchInput').value='';updateGlobalSearchOnly();">Clear</button>
         </div>
 
-        ${searchHtml}
+        <div id="globalSearchResults">${buildGlobalSearchHtml()}</div>
 
         <div class="folder-grid">
           ${FOLDERS.map(f => {
@@ -1016,11 +1170,6 @@
           }).join('')}
         </div>
       `;
-
-      const inp = document.getElementById('globalSearchInput');
-      if (inp && document.activeElement !== inp && STATE.globalSearch) {
-        inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length);
-      }
     }
 
     /* ==================== ROW ACTIONS HELPER ==================== */
@@ -1038,13 +1187,10 @@
     }
 
     /* ==================== VIEW: INSIDE FOLDER REGISTER ==================== */
-    function renderFolderDetail() {
-      const folder = FOLDERS.find(f => f.id === STATE.selectedFolder) || FOLDERS[0];
-      const st = getFolderStats(folder.id);
+    function buildFolderRowsHtml(folderId) {
       const q = STATE.folderSearch.trim().toLowerCase();
-
       const rows = STATE.transactions
-        .filter(t => t.ServiceType === folder.id)
+        .filter(t => t.ServiceType === folderId)
         .sort((a, b) => (Number(a.SrNo) || 0) - (Number(b.SrNo) || 0) || a.Date.localeCompare(b.Date))
         .filter(t => {
           if (!q) return true;
@@ -1056,6 +1202,47 @@
             (t.SrNo || '').toLowerCase().includes(q);
         });
 
+      return rows.length ? rows.map((t, idx) => {
+        const c = getCustomer(t.CustomerID);
+        const grp = getBookingGroupStats(t);
+        const isInstallment = Boolean(t.ParentTxID);
+        return `
+          <tr style="${isInstallment ? 'background:#F4FBF7;' : ''}">
+            <td><strong>${esc(t.SrNo || (idx + 1))}</strong>${isInstallment ? '<br><span class="badge badge-paid" style="font-size:9px;">Next</span>' : ''}</td>
+            <td>
+              <a href="#" onclick="switchView('customer-detail','${esc(t.CustomerID)}','${esc(folderId)}');return false;" style="color:var(--navy);font-weight:700;">
+                ${esc(c ? c.Name : t.CustomerID)}
+              </a>
+              ${c && c.PassportOrCNIC ? `<br><span style="font-size:10.5px;color:var(--muted);">PP: ${esc(c.PassportOrCNIC)}</span>` : ''}
+            </td>
+            <td><span class="badge badge-gold">${esc(t.PNR || '-')}</span></td>
+            <td>${esc(t.FlightName || '-')}</td>
+            <td style="white-space:nowrap;"><strong>${esc(t.Date)}</strong><br><span style="font-size:10.5px;color:var(--muted);">${esc(formatTime12(t.Time))}</span></td>
+            <td class="num" style="color:var(--danger);">${t.Debit > 0 ? money(t.Debit) : '-'}</td>
+            <td class="num" style="color:var(--success);">${t.Credit > 0 ? money(t.Credit) : '-'}</td>
+            <td class="num">
+              <span class="badge ${grp.groupRemaining > 0 ? 'badge-due' : 'badge-paid'}">
+                ${grp.groupRemaining > 0 ? money(grp.groupRemaining) : 'Settled'}
+              </span>
+            </td>
+            <td>${esc(t.AccountReceive || '-')}</td>
+            <td>${esc(t.FromAccount || '-')}</td>
+            <td style="min-width:130px;max-width:200px;">${esc(t.Description || '-')}</td>
+            <td>${renderTxActionButtons(t, grp)}</td>
+          </tr>
+        `;
+      }).join('') : `<tr><td colspan="12" style="text-align:center;color:var(--muted);padding:32px;">Is folder me abhi koi entry nahi hai. "+ Add Entry" par click karen.</td></tr>`;
+    }
+
+    function updateFolderRowsOnly(folderId) {
+      const tbody = document.getElementById('folderRowsBody');
+      if (tbody) tbody.innerHTML = buildFolderRowsHtml(folderId);
+    }
+
+    function renderFolderDetail() {
+      const folder = FOLDERS.find(f => f.id === STATE.selectedFolder) || FOLDERS[0];
+      const st = getFolderStats(folder.id);
+
       document.getElementById('view-folder-detail').innerHTML = `
         <div class="page-header">
           <div>
@@ -1065,7 +1252,7 @@
           </div>
           <div class="toolbar">
             <input type="text" id="folderSearchInput" placeholder="Search Name, Passport #, PNR..."
-              value="${esc(STATE.folderSearch)}" oninput="STATE.folderSearch=this.value;renderFolderDetail();" />
+              value="${esc(STATE.folderSearch)}" oninput="STATE.folderSearch=this.value;updateFolderRowsOnly('${esc(folder.id)}');" />
             <button class="btn btn-gold" onclick="openTxModal(null, null, '${esc(folder.id)}')">+ Add Entry</button>
           </div>
         </div>
@@ -1082,72 +1269,23 @@
             <table>
               <thead>
                 <tr>
-                  <th>SR#</th>
-                  <th>Name / Passport #</th>
-                  <th>PNR</th>
-                  <th>Flight Name</th>
-                  <th>Date &amp; Time</th>
-                  <th class="num">Total</th>
-                  <th class="num">Received</th>
-                  <th class="num">Remaining</th>
-                  <th>Account Receive</th>
-                  <th>From Bank</th>
-                  <th>Description</th>
-                  <th>Actions</th>
+                  <th>SR#</th><th>Name / Passport #</th><th>PNR</th><th>Flight Name</th><th>Date &amp; Time</th>
+                  <th class="num">Total</th><th class="num">Received</th><th class="num">Remaining</th>
+                  <th>Account Receive</th><th>From Bank</th><th>Description</th><th>Actions</th>
                 </tr>
               </thead>
-              <tbody>
-                ${rows.length ? rows.map((t, idx) => {
-                  const c = getCustomer(t.CustomerID);
-                  const grp = getBookingGroupStats(t);
-                  const isInstallment = Boolean(t.ParentTxID);
-                  return `
-                    <tr style="${isInstallment ? 'background:#F4FBF7;' : ''}">
-                      <td><strong>${esc(t.SrNo || (idx + 1))}</strong>${isInstallment ? '<br><span class="badge badge-paid" style="font-size:9px;">Next</span>' : ''}</td>
-                      <td>
-                        <a href="#" onclick="switchView('customer-detail','${esc(t.CustomerID)}','${esc(folder.id)}');return false;" style="color:var(--navy);font-weight:700;">
-                          ${esc(c ? c.Name : t.CustomerID)}
-                        </a>
-                        ${c && c.PassportOrCNIC ? `<br><span style="font-size:10.5px;color:var(--muted);">PP: ${esc(c.PassportOrCNIC)}</span>` : ''}
-                      </td>
-                      <td><span class="badge badge-gold">${esc(t.PNR || '-')}</span></td>
-                      <td>${esc(t.FlightName || '-')}</td>
-                      <td style="white-space:nowrap;"><strong>${esc(t.Date)}</strong><br><span style="font-size:10.5px;color:var(--muted);">${esc(formatTime12(t.Time))}</span></td>
-                      <td class="num" style="color:var(--danger);">${t.Debit > 0 ? money(t.Debit) : '-'}</td>
-                      <td class="num" style="color:var(--success);">${t.Credit > 0 ? money(t.Credit) : '-'}</td>
-                      <td class="num">
-                        <span class="badge ${grp.groupRemaining > 0 ? 'badge-due' : 'badge-paid'}">
-                          ${grp.groupRemaining > 0 ? money(grp.groupRemaining) : 'Settled'}
-                        </span>
-                      </td>
-                      <td>${esc(t.AccountReceive || '-')}</td>
-                      <td>${esc(t.FromAccount || '-')}</td>
-                      <td style="min-width:130px;max-width:200px;">${esc(t.Description || '-')}</td>
-                      <td>${renderTxActionButtons(t, grp)}</td>
-                    </tr>
-                  `;
-                }).join('') : `<tr><td colspan="12" style="text-align:center;color:var(--muted);padding:32px;">Is folder me abhi koi entry nahi hai. "+ Add Entry" par click karen.</td></tr>`}
-              </tbody>
+              <tbody id="folderRowsBody">${buildFolderRowsHtml(folder.id)}</tbody>
             </table>
           </div>
         </div>
       `;
-
-      const inp = document.getElementById('folderSearchInput');
-      if (inp && document.activeElement !== inp && STATE.folderSearch) {
-        inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length);
-      }
     }
 
     /* ==================== VIEW: DASHBOARD ==================== */
     function renderDashboard() {
-      const totalDebit = STATE.transactions.reduce((s, t) => s + t.Debit, 0);
-      const totalCredit = STATE.transactions.reduce((s, t) => s + t.Credit, 0);
-      const receivable = totalDebit - totalCredit;
-
+      const { debit: totalDebit, credit: totalCredit, receivable } = STATE.idx.totals;
       const topBalances = STATE.customers.map(c => ({ ...c, ...getCustomerStats(c.CustomerID) }))
         .sort((a, b) => b.balance - a.balance).slice(0, 6);
-
       const recentTx = [...STATE.transactions].sort((a, b) => b.CreatedAt.localeCompare(a.CreatedAt)).slice(0, 8);
 
       document.getElementById('view-dashboard').innerHTML = `
@@ -1231,17 +1369,45 @@
     }
 
     /* ==================== VIEW: CUSTOMERS ==================== */
-    function renderCustomers() {
-      const q = (document.getElementById('custSearch')?.value || '').toLowerCase();
+    function buildCustomersRowsHtml() {
+      const q = STATE.custSearch.trim().toLowerCase();
       const rows = STATE.customers
         .map(c => ({ ...c, ...getCustomerStats(c.CustomerID) }))
         .filter(c => !q || c.Name.toLowerCase().includes(q) || c.PassportOrCNIC.toLowerCase().includes(q) || c.Phone.toLowerCase().includes(q) || c.CustomerID.toLowerCase().includes(q));
 
+      return rows.length ? rows.map(c => {
+        const badge = c.balance > 0 ? `<span class="badge badge-due">Due: ${money(c.balance)}</span>`
+          : (c.balance < 0 ? `<span class="badge badge-adv">Adv: ${money(Math.abs(c.balance))}</span>` : `<span class="badge badge-paid">Settled</span>`);
+        return `
+          <tr>
+            <td><strong>${esc(c.Name)}</strong><br><span style="font-size:11px;color:var(--muted);">${esc(c.CustomerID)}</span></td>
+            <td><strong>${esc(c.PassportOrCNIC || '-')}</strong></td>
+            <td>${esc(c.Phone || '-')}<br><span style="font-size:11px;color:var(--muted);">${esc(c.Email || 'No email')}</span></td>
+            <td class="num">${money(c.totalDebit)}</td>
+            <td class="num" style="color:var(--success);">${money(c.totalCredit)}</td>
+            <td class="num">${badge}</td>
+            <td>
+              <div class="action-stack">
+                <button class="btn btn-primary btn-sm" onclick="switchView('customer-detail','${esc(c.CustomerID)}')">Ledger &amp; PDF</button>
+                <button class="btn btn-outline btn-sm" onclick="openCustomerModal('${esc(c.CustomerID)}')">Edit</button>
+                <button class="btn btn-danger btn-sm" onclick="openDeleteModal('CUSTOMER','${esc(c.CustomerID)}','${esc(c.Name)}')">Delete</button>
+              </div>
+            </td>
+          </tr>`;
+      }).join('') : '<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:28px;">No matching customers found.</td></tr>';
+    }
+
+    function updateCustomersRowsOnly() {
+      const tbody = document.getElementById('customersRowsBody');
+      if (tbody) tbody.innerHTML = buildCustomersRowsHtml();
+    }
+
+    function renderCustomers() {
       document.getElementById('view-customers').innerHTML = `
         <div class="page-header">
           <h2>Customers &amp; Passports Directory</h2>
           <div class="toolbar">
-            <input type="text" id="custSearch" placeholder="Search Name, Passport #, Phone..." value="${esc(q)}" oninput="renderCustomers()" />
+            <input type="text" id="custSearch" placeholder="Search Name, Passport #, Phone..." value="${esc(STATE.custSearch)}" oninput="STATE.custSearch=this.value;updateCustomersRowsOnly();" />
             <button class="btn btn-primary" onclick="openCustomerModal()">+ New Customer</button>
           </div>
         </div>
@@ -1251,28 +1417,7 @@
               <thead>
                 <tr><th>Customer</th><th>Passport / CNIC</th><th>Contact</th><th class="num">Total Amount</th><th class="num">Receive Amount</th><th class="num">Remaining</th><th>Actions</th></tr>
               </thead>
-              <tbody>
-                ${rows.length ? rows.map(c => {
-                  const badge = c.balance > 0 ? `<span class="badge badge-due">Due: ${money(c.balance)}</span>`
-                    : (c.balance < 0 ? `<span class="badge badge-adv">Adv: ${money(Math.abs(c.balance))}</span>` : `<span class="badge badge-paid">Settled</span>`);
-                  return `
-                    <tr>
-                      <td><strong>${esc(c.Name)}</strong><br><span style="font-size:11px;color:var(--muted);">${esc(c.CustomerID)}</span></td>
-                      <td><strong>${esc(c.PassportOrCNIC || '-')}</strong></td>
-                      <td>${esc(c.Phone || '-')}<br><span style="font-size:11px;color:var(--muted);">${esc(c.Email || 'No email')}</span></td>
-                      <td class="num">${money(c.totalDebit)}</td>
-                      <td class="num" style="color:var(--success);">${money(c.totalCredit)}</td>
-                      <td class="num">${badge}</td>
-                      <td>
-                        <div class="action-stack">
-                          <button class="btn btn-primary btn-sm" onclick="switchView('customer-detail','${esc(c.CustomerID)}')">Ledger &amp; PDF</button>
-                          <button class="btn btn-outline btn-sm" onclick="openCustomerModal('${esc(c.CustomerID)}')">Edit</button>
-                          <button class="btn btn-danger btn-sm" onclick="openDeleteModal('CUSTOMER','${esc(c.CustomerID)}','${esc(c.Name)}')">Delete</button>
-                        </div>
-                      </td>
-                    </tr>`;
-                }).join('') : '<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:28px;">No matching customers found.</td></tr>'}
-              </tbody>
+              <tbody id="customersRowsBody">${buildCustomersRowsHtml()}</tbody>
             </table>
           </div>
         </div>
@@ -1331,15 +1476,8 @@
             <table>
               <thead>
                 <tr>
-                  <th>SR#</th>
-                  <th>Date &amp; Time</th>
-                  <th>Folder / PNR / Flight</th>
-                  <th>Account / From</th>
-                  <th>Description</th>
-                  <th class="num">Total</th>
-                  <th class="num">Received</th>
-                  <th class="num">Running Bal</th>
-                  <th>Actions</th>
+                  <th>SR#</th><th>Date &amp; Time</th><th>Folder / PNR / Flight</th><th>Account / From</th>
+                  <th>Description</th><th class="num">Total</th><th class="num">Received</th><th class="num">Running Bal</th><th>Actions</th>
                 </tr>
               </thead>
               <tbody>
@@ -1369,9 +1507,9 @@
     }
 
     /* ==================== VIEW: ALL TRANSACTIONS ==================== */
-    function renderAllTransactions() {
-      const q = (document.getElementById('txSearch')?.value || '').toLowerCase();
-      const srv = document.getElementById('txServiceFilter')?.value || '';
+    function buildAllTxRowsHtml() {
+      const q = STATE.txSearch.trim().toLowerCase();
+      const srv = STATE.txServiceFilter;
       const rows = [...STATE.transactions]
         .sort((a, b) => b.Date.localeCompare(a.Date) || b.CreatedAt.localeCompare(a.CreatedAt))
         .filter(t => {
@@ -1383,14 +1521,42 @@
               (t.Description || '').toLowerCase().includes(q));
         });
 
+      return rows.length ? rows.map((t, idx) => {
+        const c = getCustomer(t.CustomerID);
+        const grp = getBookingGroupStats(t);
+        return `
+          <tr>
+            <td>${esc(t.SrNo || (idx + 1))}</td>
+            <td><span class="badge badge-gold">${esc(t.ServiceType)}</span></td>
+            <td>
+              <a href="#" onclick="switchView('customer-detail','${esc(t.CustomerID)}');return false;" style="color:var(--navy);font-weight:700;">${esc(c ? c.Name : t.CustomerID)}</a>
+              ${c && c.PassportOrCNIC ? `<br><span style="font-size:10.5px;color:var(--muted);">PP: ${esc(c.PassportOrCNIC)}</span>` : ''}
+            </td>
+            <td><strong>${esc(t.PNR || '-')}</strong><br><span style="font-size:10.5px;color:var(--muted);">${esc(t.FlightName || '-')}</span></td>
+            <td style="white-space:nowrap;">${esc(t.Date)}<br><span style="font-size:10.5px;color:var(--muted);">${esc(formatTime12(t.Time))}</span></td>
+            <td class="num" style="color:var(--danger);">${t.Debit > 0 ? money(t.Debit) : '-'}</td>
+            <td class="num" style="color:var(--success);">${t.Credit > 0 ? money(t.Credit) : '-'}</td>
+            <td class="num"><span class="badge ${grp.groupRemaining > 0 ? 'badge-due' : 'badge-paid'}">${grp.groupRemaining > 0 ? money(grp.groupRemaining) : 'Settled'}</span></td>
+            <td>${esc(t.AccountReceive || '-')}<br><span style="font-size:10.5px;color:var(--muted);">${esc(t.FromAccount || '-')}</span></td>
+            <td>${renderTxActionButtons(t, grp)}</td>
+          </tr>`;
+      }).join('') : '<tr><td colspan="10" style="text-align:center;color:var(--muted);padding:26px;">No matching entries found.</td></tr>';
+    }
+
+    function updateAllTxRowsOnly() {
+      const tbody = document.getElementById('allTxRowsBody');
+      if (tbody) tbody.innerHTML = buildAllTxRowsHtml();
+    }
+
+    function renderAllTransactions() {
       document.getElementById('view-transactions').innerHTML = `
         <div class="page-header">
           <h2>All Register Entries</h2>
           <div class="toolbar">
-            <input type="text" id="txSearch" placeholder="Search Name, Passport #, PNR..." value="${esc(q)}" oninput="renderAllTransactions()" />
-            <select id="txServiceFilter" onchange="renderAllTransactions()">
+            <input type="text" id="txSearch" placeholder="Search Name, Passport #, PNR..." value="${esc(STATE.txSearch)}" oninput="STATE.txSearch=this.value;updateAllTxRowsOnly();" />
+            <select id="txServiceFilter" onchange="STATE.txServiceFilter=this.value;updateAllTxRowsOnly();">
               <option value="">All Folders</option>
-              ${FOLDERS.map(f => `<option value="${esc(f.id)}" ${srv===f.id?'selected':''}>${esc(f.label)}</option>`).join('')}
+              ${FOLDERS.map(f => `<option value="${esc(f.id)}" ${STATE.txServiceFilter===f.id?'selected':''}>${esc(f.label)}</option>`).join('')}
             </select>
             <button class="btn btn-primary" onclick="openTxModal()">+ New Entry</button>
           </div>
@@ -1401,28 +1567,7 @@
               <thead>
                 <tr><th>SR#</th><th>Folder</th><th>Name / PP#</th><th>PNR / Flight</th><th>Date &amp; Time</th><th class="num">Total</th><th class="num">Received</th><th class="num">Remaining</th><th>Account / From</th><th>Actions</th></tr>
               </thead>
-              <tbody>
-                ${rows.length ? rows.map((t, idx) => {
-                  const c = getCustomer(t.CustomerID);
-                  const grp = getBookingGroupStats(t);
-                  return `
-                    <tr>
-                      <td>${esc(t.SrNo || (idx + 1))}</td>
-                      <td><span class="badge badge-gold">${esc(t.ServiceType)}</span></td>
-                      <td>
-                        <a href="#" onclick="switchView('customer-detail','${esc(t.CustomerID)}');return false;" style="color:var(--navy);font-weight:700;">${esc(c ? c.Name : t.CustomerID)}</a>
-                        ${c && c.PassportOrCNIC ? `<br><span style="font-size:10.5px;color:var(--muted);">PP: ${esc(c.PassportOrCNIC)}</span>` : ''}
-                      </td>
-                      <td><strong>${esc(t.PNR || '-')}</strong><br><span style="font-size:10.5px;color:var(--muted);">${esc(t.FlightName || '-')}</span></td>
-                      <td style="white-space:nowrap;">${esc(t.Date)}<br><span style="font-size:10.5px;color:var(--muted);">${esc(formatTime12(t.Time))}</span></td>
-                      <td class="num" style="color:var(--danger);">${t.Debit > 0 ? money(t.Debit) : '-'}</td>
-                      <td class="num" style="color:var(--success);">${t.Credit > 0 ? money(t.Credit) : '-'}</td>
-                      <td class="num"><span class="badge ${grp.groupRemaining > 0 ? 'badge-due' : 'badge-paid'}">${grp.groupRemaining > 0 ? money(grp.groupRemaining) : 'Settled'}</span></td>
-                      <td>${esc(t.AccountReceive || '-')}<br><span style="font-size:10.5px;color:var(--muted);">${esc(t.FromAccount || '-')}</span></td>
-                      <td>${renderTxActionButtons(t, grp)}</td>
-                    </tr>`;
-                }).join('') : '<tr><td colspan="10" style="text-align:center;color:var(--muted);padding:26px;">No matching entries found.</td></tr>'}
-              </tbody>
+              <tbody id="allTxRowsBody">${buildAllTxRowsHtml()}</tbody>
             </table>
           </div>
         </div>
@@ -1431,6 +1576,7 @@
 
     /* ==================== VIEW: AUDIT & DELETED ARCHIVE ==================== */
     function renderAudit() {
+      const logsToShow = STATE.auditLogs.slice(0, 120);
       document.getElementById('view-audit').innerHTML = `
         <div class="page-header">
           <div>
@@ -1455,7 +1601,7 @@
                     <td>SR #${esc(t.SrNo)}<br><span style="font-size:11px;color:var(--muted);">${esc(t.TxID)}</span></td>
                     <td><strong>${esc(t.ServiceType)}</strong> &bull; ${esc(t.PNR || '-')} &bull; ${esc(t.Date)}</td>
                     <td class="num">Total: ${money(t.Debit)} / Recv: ${money(t.Credit)}</td>
-                    <td><button class="btn btn-success btn-sm" onclick="restoreRecord('TRANSACTION','${esc(t.TxID)}')">Restore</button></td>
+                    <td><button class="btn btn-success btn-sm" onclick="restoreRecord('TRANSACTION','${esc(t.TxID)}',this)">Restore</button></td>
                   </tr>
                 `).join('')}
                 ${STATE.deletedCustomers.map(c => `
@@ -1464,7 +1610,7 @@
                     <td>${esc(c.CustomerID)}</td>
                     <td><strong>${esc(c.Name)}</strong> &bull; PP: ${esc(c.PassportOrCNIC || '-')}</td>
                     <td class="num">-</td>
-                    <td><button class="btn btn-success btn-sm" onclick="restoreRecord('CUSTOMER','${esc(c.CustomerID)}')">Restore</button></td>
+                    <td><button class="btn btn-success btn-sm" onclick="restoreRecord('CUSTOMER','${esc(c.CustomerID)}',this)">Restore</button></td>
                   </tr>
                 `).join('')}
                 ${(!STATE.deletedTransactions.length && !STATE.deletedCustomers.length) ? '<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:20px;">Deleted Archive khali hai.</td></tr>' : ''}
@@ -1474,14 +1620,14 @@
         </div>
 
         <div class="card">
-          <div class="card-head"><h3>Complete Activity &amp; Change Log</h3></div>
+          <div class="card-head"><h3>Recent Activity &amp; Change Log</h3></div>
           <div class="table-wrap">
             <table>
               <thead>
                 <tr><th>Timestamp</th><th>Action</th><th>Target</th><th>Reason / Details</th><th>Previous Data</th><th>New Data</th></tr>
               </thead>
               <tbody>
-                ${STATE.auditLogs.length ? STATE.auditLogs.map(l => `
+                ${logsToShow.length ? logsToShow.map(l => `
                   <tr>
                     <td style="white-space:nowrap;">${esc(l.Timestamp)}</td>
                     <td><span class="badge badge-gold">${esc(l.Action)}</span></td>
@@ -1509,7 +1655,7 @@
         <div class="page-header">
           <div>
             <h2>System Settings &amp; Luxury Branding</h2>
-            <p style="color:var(--muted);font-size:13px;">Logo, Username/Password, Currency, Office Info aur Ledger PDF Backup</p>
+            <p style="color:var(--muted);font-size:13px;">Logo, Username/Password, Currency, Office Info aur Gmail PDF Backup</p>
           </div>
         </div>
 
@@ -1546,7 +1692,7 @@
                 <label>Office Address (Shown on PDF/Print)</label>
                 <input type="text" id="setAddress" value="${esc(STATE.settings.OFFICE_ADDRESS || '')}" placeholder="e.g. Office #12, Gulberg, Lahore" />
               </div>
-              <button type="submit" class="btn btn-primary btn-block">Save Logo &amp; Branding Settings</button>
+              <button type="submit" id="settingsSubmitBtn" class="btn btn-primary btn-block">Save Logo &amp; Branding Settings</button>
             </form>
           </div>
 
@@ -1573,20 +1719,18 @@
                     <input type="password" id="credConfirmPass" required minlength="6" placeholder="Confirm password" />
                   </div>
                 </div>
-                <button type="submit" class="btn btn-gold btn-block">Update Login Credentials</button>
+                <button type="submit" id="credSubmitBtn" class="btn btn-gold btn-block">Update Login Credentials</button>
               </form>
             </div>
 
             <div class="card" style="padding:22px;margin-bottom:0;">
-              <h3 style="margin-bottom:8px;color:var(--navy);">Backend Database &amp; Ledger PDF Backup</h3>
+              <h3 style="margin-bottom:8px;color:var(--navy);">Backend Database &amp; Backup</h3>
               <p style="font-size:12.5px;color:var(--muted);margin-bottom:14px;">
-                Tamam data <strong>${esc(STATE.agencyEmail)}</strong> ke Google Drive Sheet me save hai.
-                Backup bilkul Ledger format me PDF nikalta hai.
+                Click karte hi aapke complete Ledger ka PDF seedha <strong>${esc(STATE.agencyEmail)}</strong> par Gmail me aa jayega.
               </p>
               <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <button id="settingsBackupBtn" class="btn btn-gold" onclick="triggerBackupEmail(this)">Backup Your Data</button>
                 ${STATE.spreadsheetUrl ? `<a href="${esc(STATE.spreadsheetUrl)}" target="_blank" class="btn btn-outline">Open Google Sheet</a>` : ''}
-                <button class="btn btn-gold" onclick="downloadFullLedgerPdfBackup()">Download / Print Ledger PDF Backup</button>
-                <button class="btn btn-primary" onclick="triggerBackupEmail()">Email Full Ledger PDF Backup</button>
               </div>
             </div>
           </div>
@@ -1595,6 +1739,7 @@
 
       document.getElementById('settingsForm').addEventListener('submit', async (e) => {
         e.preventDefault();
+        const btn = document.getElementById('settingsSubmitBtn');
         const payload = {
           TAGLINE: document.getElementById('setTagline').value.trim(),
           CURRENCY: document.getElementById('setCurrency').value,
@@ -1602,13 +1747,24 @@
           OFFICE_ADDRESS: document.getElementById('setAddress').value.trim()
         };
         if (STATE.pendingLogoData !== undefined) payload.LOGO_DATA = STATE.pendingLogoData;
-        showLoader(true);
+        btn.disabled = true;
+        btn.textContent = 'Saving...';
+        setBusy(true);
         try {
-          await apiCall('saveSettings', { token: STATE.token, payload });
+          const res = await apiCall('saveSettings', { token: STATE.token, payload });
+          if (res.settings) {
+            STATE.settings = res.settings;
+            STATE.currency = res.settings.CURRENCY || STATE.currency;
+          }
+          saveLocalCache();
+          renderBrandLogos();
           toast('Settings & Logo saved successfully!');
-          await refreshData();
         } catch (err) { toast('Error: ' + err.message); }
-        finally { showLoader(false); }
+        finally {
+          btn.disabled = false;
+          btn.textContent = 'Save Logo & Branding Settings';
+          setBusy(false);
+        }
       });
 
       document.getElementById('credForm').addEventListener('submit', async (e) => {
@@ -1618,7 +1774,10 @@
           toast('New Password aur Confirm Password match nahi kar rahe!');
           return;
         }
-        showLoader(true);
+        const btn = document.getElementById('credSubmitBtn');
+        btn.disabled = true;
+        btn.textContent = 'Updating...';
+        setBusy(true);
         try {
           const res = await apiCall('changeCredentials', {
             token: STATE.token,
@@ -1629,11 +1788,16 @@
             }
           });
           STATE.currentUsername = res.username;
+          saveLocalCache();
           toast('Username & Password updated!');
           document.getElementById('credForm').reset();
           document.getElementById('credNewUser').value = res.username;
         } catch (err) { toast('Error: ' + err.message); }
-        finally { showLoader(false); }
+        finally {
+          btn.disabled = false;
+          btn.textContent = 'Update Login Credentials';
+          setBusy(false);
+        }
       });
     }
 
@@ -1667,7 +1831,7 @@
       toast('Default Luxury Crest selected! Save button dabayen.');
     }
 
-    /* ==================== MODALS & SUBMISSIONS ==================== */
+    /* ==================== MODALS & FAST MUTATIONS ==================== */
     function openModal(id) { document.getElementById(id).classList.add('open'); }
     function closeModal(id) { document.getElementById(id).classList.remove('open'); }
 
@@ -1697,6 +1861,7 @@
     document.getElementById('customerForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const id = document.getElementById('custId').value;
+      const btn = document.getElementById('custSubmitBtn');
       const payload = {
         CustomerID: id,
         Name: document.getElementById('custName').value.trim(),
@@ -1706,14 +1871,30 @@
         Address: document.getElementById('custAddress').value.trim(),
         EditReason: document.getElementById('custEditReason').value.trim()
       };
-      showLoader(true);
+      btn.disabled = true;
+      btn.textContent = 'Saving...';
+      setBusy(true);
       try {
-        await apiCall(id ? 'updateCustomer' : 'addCustomer', { token: STATE.token, payload });
+        const res = await apiCall(id ? 'updateCustomer' : 'addCustomer', { token: STATE.token, payload });
+        if (res.customer) {
+          if (id) {
+            const idx = STATE.customers.findIndex(c => c.CustomerID === id);
+            if (idx !== -1) STATE.customers[idx] = res.customer;
+          } else {
+            STATE.customers.push(res.customer);
+          }
+          rebuildIndexes();
+          saveLocalCache();
+          renderCurrentView();
+        }
         closeModal('customerModal');
         toast(id ? 'Customer updated!' : 'Customer registered successfully!');
-        await refreshData();
       } catch (err) { toast('Error: ' + err.message); }
-      finally { showLoader(false); }
+      finally {
+        btn.disabled = false;
+        btn.textContent = 'Save Customer';
+        setBusy(false);
+      }
     });
 
     function toggleQuickCustomerBox() {
@@ -1764,7 +1945,7 @@
         document.getElementById('txId').value = '';
         const folderToUse = preselectedFolder || (STATE.activeView === 'folder-detail' ? STATE.selectedFolder : 'Airline Ticket');
         document.getElementById('txService').value = folderToUse;
-        const folderCount = STATE.transactions.filter(t => t.ServiceType === folderToUse).length;
+        const folderCount = getFolderStats(folderToUse).count;
         document.getElementById('txSrNo').value = folderCount + 1;
         document.getElementById('txDate').value = todayISO();
         document.getElementById('txTime').value = nowTimeHHMM();
@@ -1782,6 +1963,7 @@
     document.getElementById('txForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const id = document.getElementById('txId').value;
+      const btn = document.getElementById('txSubmitBtn');
       const payload = {
         TxID: id,
         SrNo: document.getElementById('txSrNo').value.trim(),
@@ -1802,14 +1984,31 @@
         Description: document.getElementById('txDesc').value.trim(),
         EditReason: document.getElementById('txEditReason').value.trim()
       };
-      showLoader(true);
+      btn.disabled = true;
+      btn.textContent = 'Saving...';
+      setBusy(true);
       try {
-        await apiCall(id ? 'updateTransaction' : 'addTransaction', { token: STATE.token, payload });
+        const res = await apiCall(id ? 'updateTransaction' : 'addTransaction', { token: STATE.token, payload });
+        if (res.newCustomer) STATE.customers.push(res.newCustomer);
+        if (res.transaction) {
+          if (id) {
+            const idx = STATE.transactions.findIndex(t => t.TxID === id);
+            if (idx !== -1) STATE.transactions[idx] = res.transaction;
+          } else {
+            STATE.transactions.push(res.transaction);
+          }
+          rebuildIndexes();
+          saveLocalCache();
+          renderCurrentView();
+        }
         closeModal('txModal');
         toast(id ? 'Entry updated!' : 'Register entry saved!');
-        await refreshData();
       } catch (err) { toast('Error: ' + err.message); }
-      finally { showLoader(false); }
+      finally {
+        btn.disabled = false;
+        btn.textContent = 'Save Entry';
+        setBusy(false);
+      }
     });
 
     /* ==================== NEXT PAYMENT / INSTALLMENT ==================== */
@@ -1844,6 +2043,7 @@
 
     document.getElementById('installmentForm').addEventListener('submit', async (e) => {
       e.preventDefault();
+      const btn = document.getElementById('instSubmitBtn');
       const payload = {
         ParentTxID: document.getElementById('instParentId').value,
         Credit: Number(document.getElementById('instCredit').value) || 0,
@@ -1853,14 +2053,25 @@
         FromAccount: document.getElementById('instFromAccount').value.trim(),
         Description: document.getElementById('instDesc').value.trim()
       };
-      showLoader(true);
+      btn.disabled = true;
+      btn.textContent = 'Saving...';
+      setBusy(true);
       try {
-        await apiCall('addPaymentInstallment', { token: STATE.token, payload });
+        const res = await apiCall('addPaymentInstallment', { token: STATE.token, payload });
+        if (res.transaction) {
+          STATE.transactions.push(res.transaction);
+          rebuildIndexes();
+          saveLocalCache();
+          renderCurrentView();
+        }
         closeModal('installmentModal');
         toast('Next payment added! Remaining balance updated.');
-        await refreshData();
       } catch (err) { toast('Error: ' + err.message); }
-      finally { showLoader(false); }
+      finally {
+        btn.disabled = false;
+        btn.textContent = 'Save Next Payment';
+        setBusy(false);
+      }
     });
 
     /* ==================== DELETE & RESTORE ==================== */
@@ -1877,32 +2088,75 @@
       const type = document.getElementById('delType').value;
       const id = document.getElementById('delTargetId').value;
       const reason = document.getElementById('delReason').value.trim() || 'Deleted by admin';
-      showLoader(true);
+      const btn = document.getElementById('delSubmitBtn');
+      btn.disabled = true;
+      btn.textContent = 'Deleting...';
+      setBusy(true);
       try {
         if (type === 'TRANSACTION') {
           await apiCall('deleteTransaction', { token: STATE.token, payload: { TxID: id, Reason: reason } });
+          const idx = STATE.transactions.findIndex(t => t.TxID === id);
+          if (idx !== -1) {
+            const item = { ...STATE.transactions[idx], Status: 'DELETED' };
+            STATE.transactions.splice(idx, 1);
+            STATE.deletedTransactions.unshift(item);
+          }
         } else {
           await apiCall('deleteCustomer', { token: STATE.token, payload: { CustomerID: id, Reason: reason } });
+          const idx = STATE.customers.findIndex(c => c.CustomerID === id);
+          if (idx !== -1) {
+            const item = { ...STATE.customers[idx], Status: 'DELETED' };
+            STATE.customers.splice(idx, 1);
+            STATE.deletedCustomers.unshift(item);
+          }
         }
+        rebuildIndexes();
+        saveLocalCache();
+        renderCurrentView();
         closeModal('deleteModal');
         toast('Record deleted (Deleted Archive me safe hai).');
-        await refreshData();
       } catch (err) { toast('Error: ' + err.message); }
-      finally { showLoader(false); }
+      finally {
+        btn.disabled = false;
+        btn.textContent = 'Yes, Delete';
+        setBusy(false);
+      }
     });
 
-    async function restoreRecord(type, id) {
-      showLoader(true);
+    async function restoreRecord(type, id, btn) {
+      if (btn) { btn.disabled = true; btn.textContent = 'Restoring...'; }
+      setBusy(true);
       try {
-        if (type === 'TRANSACTION') await apiCall('restoreTransaction', { token: STATE.token, payload: { TxID: id } });
-        else await apiCall('restoreCustomer', { token: STATE.token, payload: { CustomerID: id } });
+        if (type === 'TRANSACTION') {
+          await apiCall('restoreTransaction', { token: STATE.token, payload: { TxID: id } });
+          const idx = STATE.deletedTransactions.findIndex(t => t.TxID === id);
+          if (idx !== -1) {
+            const item = { ...STATE.deletedTransactions[idx], Status: 'ACTIVE' };
+            STATE.deletedTransactions.splice(idx, 1);
+            STATE.transactions.push(item);
+          }
+        } else {
+          await apiCall('restoreCustomer', { token: STATE.token, payload: { CustomerID: id } });
+          const idx = STATE.deletedCustomers.findIndex(c => c.CustomerID === id);
+          if (idx !== -1) {
+            const item = { ...STATE.deletedCustomers[idx], Status: 'ACTIVE' };
+            STATE.deletedCustomers.splice(idx, 1);
+            STATE.customers.push(item);
+          }
+        }
+        rebuildIndexes();
+        saveLocalCache();
+        renderCurrentView();
         toast('Record successfully restored!');
-        await refreshData();
-      } catch (err) { toast('Error: ' + err.message); }
-      finally { showLoader(false); }
+      } catch (err) {
+        toast('Error: ' + err.message);
+        if (btn) { btn.disabled = false; btn.textContent = 'Restore'; }
+      } finally {
+        setBusy(false);
+      }
     }
 
-    /* ==================== SINGLE ENTRY PDF, DIRECT PRINT, FULL PDF, EMAIL & WHATSAPP ==================== */
+    /* ==================== SINGLE ENTRY PDF, DIRECT PRINT, FULL PDF, EMAIL & DIRECT GMAIL BACKUP ==================== */
     function downloadBase64Pdf(base64, fileName) {
       const byteChars = atob(base64);
       const bytes = new Uint8Array(byteChars.length);
@@ -1917,13 +2171,13 @@
     }
 
     async function downloadSingleTxPdf(txId) {
-      showLoader(true);
+      setBusy(true, 'Generating PDF...');
       try {
         const res = await apiCall('generateSingleTxPdfBase64', { token: STATE.token, payload: { TxID: txId } });
         downloadBase64Pdf(res.base64, res.fileName);
         toast('Entry Receipt PDF downloaded!');
       } catch (err) { toast('PDF Error: ' + err.message); }
-      finally { showLoader(false); }
+      finally { setBusy(false); }
     }
 
     function printSingleEntry(txId) {
@@ -2012,7 +2266,7 @@
 
     async function downloadCustomerPdf(customerId) {
       const folderFilter = document.getElementById('custFolderFilter')?.value || '';
-      showLoader(true);
+      setBusy(true, 'Generating PDF...');
       try {
         const res = await apiCall('generateStatementPdfBase64', {
           token: STATE.token,
@@ -2021,7 +2275,7 @@
         downloadBase64Pdf(res.base64, res.fileName);
         toast('Full Customer Statement PDF downloaded!');
       } catch (err) { toast('PDF Error: ' + err.message); }
-      finally { showLoader(false); }
+      finally { setBusy(false); }
     }
 
     function openEmailModal(customerId) {
@@ -2038,6 +2292,7 @@
 
     document.getElementById('emailForm').addEventListener('submit', async (e) => {
       e.preventDefault();
+      const btn = document.getElementById('emailSubmitBtn');
       const payload = {
         CustomerID: document.getElementById('emailCustId').value,
         FolderFilter: document.getElementById('emailFolderFilter').value,
@@ -2046,14 +2301,19 @@
         DateTo: document.getElementById('emailDateTo').value,
         CustomMessage: document.getElementById('emailNote').value.trim()
       };
-      showLoader(true);
+      btn.disabled = true;
+      btn.textContent = 'Sending...';
+      setBusy(true, 'Sending Email...');
       try {
         const res = await apiCall('sendStatementEmail', { token: STATE.token, payload });
         closeModal('emailModal');
         toast('PDF successfully sent to ' + res.sentTo);
-        await refreshData();
       } catch (err) { toast('Email Error: ' + err.message); }
-      finally { showLoader(false); }
+      finally {
+        btn.disabled = false;
+        btn.textContent = 'Send PDF via Gmail';
+        setBusy(false);
+      }
     });
 
     function shareWhatsApp(customerId) {
@@ -2071,176 +2331,26 @@
       window.open(`https://wa.me/${phone}?text=${text}`, '_blank');
     }
 
-    async function triggerBackupEmail() {
-      showLoader(true);
-      try {
-        const res = await apiCall('sendBackupToAdminEmail', { token: STATE.token, format: 'pdf' });
-        toast('Ledger PDF backup emailed to ' + res.sentTo);
-      } catch (err) { toast('Backup Error: ' + err.message); }
-      finally { showLoader(false); }
-    }
-
-    /* ==================== FULL LEDGER PDF BACKUP (DIRECT PDF / PRINT) ==================== */
-    async function downloadFullLedgerPdfBackup() {
-      showLoader(true);
-      try {
-        const res = await apiCall('generateFullLedgerPdfBase64', { token: STATE.token });
-        if (res && res.base64) {
-          downloadBase64Pdf(res.base64, res.fileName || ('Golan_Ledger_Backup_' + todayISO() + '.pdf'));
-          toast('Full Ledger PDF Backup downloaded!');
-          return;
-        }
-      } catch (e) {
-        // Fallback to instant Ledger Print/Save-as-PDF if backend action is not added yet
-      } finally {
-        showLoader(false);
+    async function triggerBackupEmail(btn) {
+      const origText = btn ? btn.textContent : 'Backup Your Data';
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = 'Sending PDF to Gmail...';
       }
-      printFullLedgerBackup();
-    }
-
-    function buildFullLedgerBackupHtml() {
-      const totalDebit = STATE.transactions.reduce((s, t) => s + t.Debit, 0);
-      const totalCredit = STATE.transactions.reduce((s, t) => s + t.Credit, 0);
-      const totalDue = totalDebit - totalCredit;
-      const generatedAt = todayISO() + ' ' + formatTime12(nowTimeHHMM());
-
-      const logoHtml = STATE.settings.LOGO_DATA
-        ? `<img src="${STATE.settings.LOGO_DATA}" style="width:52px;height:52px;border-radius:10px;border:1.5px solid #C9A227;object-fit:cover;" />`
-        : `<div style="width:48px;height:48px;border-radius:10px;border:2px solid #C9A227;background:#1C2541;color:#E5C158;text-align:center;line-height:48px;font-weight:bold;font-size:16px;">GI</div>`;
-
-      const folderRows = FOLDERS.map(f => {
-        const st = getFolderStats(f.id);
-        return `
-          <tr>
-            <td><strong>${esc(f.label)}</strong></td>
-            <td class="num">${st.count}</td>
-            <td class="num">${money(st.total)}</td>
-            <td class="num" style="color:#065F46;">${money(st.received)}</td>
-            <td class="num" style="color:${st.remaining > 0 ? '#991B1B' : '#065F46'};"><strong>${money(st.remaining)}</strong></td>
-          </tr>
-        `;
-      }).join('');
-
-      const customerSections = STATE.customers.map(cust => {
-        const st = getCustomerStats(cust.CustomerID);
-        const rowsHtml = st.txs.length ? st.txs.map((t, idx) => `
-          <tr>
-            <td>${esc(t.SrNo || (idx + 1))}</td>
-            <td style="white-space:nowrap;">${esc(t.Date)}<br><span style="color:#64748B;font-size:9px;">${esc(formatTime12(t.Time))}</span></td>
-            <td>${esc(t.ServiceType)}</td>
-            <td><strong>${esc(t.PNR || '-')}</strong><br><span style="color:#64748B;font-size:9px;">${esc(t.FlightName || '-')}</span></td>
-            <td>${esc(t.AccountReceive || '-')}<br><span style="color:#64748B;font-size:9px;">From: ${esc(t.FromAccount || '-')}</span></td>
-            <td>${esc(t.Description || '-')}</td>
-            <td class="num" style="color:#991B1B;">${t.Debit > 0 ? money(t.Debit) : '-'}</td>
-            <td class="num" style="color:#065F46;">${t.Credit > 0 ? money(t.Credit) : '-'}</td>
-            <td class="num"><strong>${money(t.runningBalance)}</strong></td>
-          </tr>
-        `).join('') : `<tr><td colspan="9" style="text-align:center;color:#64748B;font-style:italic;">Koi transaction maujood nahi hai.</td></tr>`;
-
-        return `
-          <div class="cust-block">
-            <div class="cust-head">
-              <div>
-                <strong>${esc(cust.Name)}</strong> <span style="color:#E5C158;">(${esc(cust.CustomerID)})</span>
-                <div style="font-size:10px;color:#CBD5E1;margin-top:2px;">
-                  Passport/CNIC: ${esc(cust.PassportOrCNIC || '-')} &bull;
-                  Phone: ${esc(cust.Phone || '-')} &bull;
-                  Email: ${esc(cust.Email || '-')}
-                </div>
-              </div>
-              <div style="text-align:right;font-size:10.5px;">
-                Total: ${money(st.totalDebit)} &nbsp;|&nbsp;
-                Received: ${money(st.totalCredit)} &nbsp;|&nbsp;
-                <span style="color:#E5C158;font-weight:bold;">Remaining: ${money(st.balance)}</span>
-              </div>
-            </div>
-            <table>
-              <thead>
-                <tr>
-                  <th>SR#</th>
-                  <th>Date &amp; Time</th>
-                  <th>Folder</th>
-                  <th>PNR / Flight</th>
-                  <th>Account / From</th>
-                  <th>Description</th>
-                  <th class="num">Total</th>
-                  <th class="num">Received</th>
-                  <th class="num">Running Bal</th>
-                </tr>
-              </thead>
-              <tbody>${rowsHtml}</tbody>
-            </table>
-          </div>
-        `;
-      }).join('');
-
-      return `
-        <!DOCTYPE html><html><head><title>GOLAN Ledger Backup ${esc(todayISO())}</title>
-        <style>
-          @page { size: A4 landscape; margin: 10mm; }
-          * { box-sizing: border-box; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
-          body { font-family: Arial, Helvetica, sans-serif; color: #1E293B; margin: 0; padding: 12px; font-size: 10.5px; }
-          .hdr { background: #0B132B; color: #fff; padding: 14px 18px; border-radius: 8px; border-bottom: 4px solid #C9A227; display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
-          .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
-          .kpi { background: #FBF7EB; border: 1px solid #E7D28B; border-left: 4px solid #C9A227; border-radius: 6px; padding: 8px 10px; }
-          .kpi-l { font-size: 9px; text-transform: uppercase; color: #64748B; font-weight: bold; }
-          .kpi-v { font-size: 14px; font-weight: bold; color: #0B132B; margin-top: 3px; }
-          .sec-title { font-size: 13px; font-weight: bold; color: #0B132B; border-left: 4px solid #C9A227; padding-left: 8px; margin: 14px 0 8px; }
-          .cust-block { border: 1px solid #CBD5E1; border-radius: 8px; overflow: hidden; margin-bottom: 14px; page-break-inside: avoid; }
-          .cust-head { background: #0B132B; color: #fff; padding: 8px 12px; display: flex; justify-content: space-between; align-items: center; }
-          table { width: 100%; border-collapse: collapse; font-size: 10px; }
-          th { background: #1C2541; color: #E5C158; padding: 6px 7px; text-align: left; font-size: 9.5px; text-transform: uppercase; }
-          td { padding: 6px 7px; border-bottom: 1px solid #E2E8F0; vertical-align: top; }
-          tr:nth-child(even) td { background: #FAF8F5; }
-          .num { text-align: right; white-space: nowrap; }
-        </style></head><body>
-          <div class="hdr">
-            <div style="display:flex;align-items:center;gap:12px;">
-              ${logoHtml}
-              <div>
-                <div style="font-size:9.5px;letter-spacing:1.8px;color:#E5C158;">COMPLETE LEDGER DATABASE BACKUP</div>
-                <div style="font-size:18px;font-weight:bold;">${esc(STATE.agencyName)}</div>
-                <div style="font-size:10px;color:#CBD5E1;">${esc(STATE.agencyEmail)}${STATE.settings.OFFICE_PHONE ? ' | ' + esc(STATE.settings.OFFICE_PHONE) : ''}${STATE.settings.OFFICE_ADDRESS ? ' | ' + esc(STATE.settings.OFFICE_ADDRESS) : ''}</div>
-              </div>
-            </div>
-            <div style="text-align:right;font-size:10px;color:#CBD5E1;">
-              <div><strong style="color:#E5C158;">Backup Date:</strong> ${esc(generatedAt)}</div>
-              <div><strong>Customers:</strong> ${STATE.customers.length} &nbsp;|&nbsp; <strong>Entries:</strong> ${STATE.transactions.length}</div>
-            </div>
-          </div>
-
-          <div class="kpis">
-            <div class="kpi"><div class="kpi-l">Total Customers</div><div class="kpi-v">${STATE.customers.length}</div></div>
-            <div class="kpi"><div class="kpi-l">Total Amount</div><div class="kpi-v">${money(totalDebit)}</div></div>
-            <div class="kpi"><div class="kpi-l">Receive Amount</div><div class="kpi-v" style="color:#065F46;">${money(totalCredit)}</div></div>
-            <div class="kpi"><div class="kpi-l">Total Remaining Due</div><div class="kpi-v" style="color:${totalDue > 0 ? '#991B1B' : '#065F46'};">${money(totalDue)}</div></div>
-          </div>
-
-          <div class="sec-title">Service Folders Summary</div>
-          <div style="border:1px solid #CBD5E1;border-radius:8px;overflow:hidden;margin-bottom:14px;">
-            <table>
-              <thead><tr><th>Folder</th><th class="num">Entries</th><th class="num">Total Amount</th><th class="num">Receive Amount</th><th class="num">Remaining</th></tr></thead>
-              <tbody>${folderRows}</tbody>
-            </table>
-          </div>
-
-          <div class="sec-title">Customer-Wise Complete Ledger</div>
-          ${customerSections || '<p style="color:#64748B;">No customer data found.</p>'}
-        </body></html>
-      `;
-    }
-
-    function printFullLedgerBackup() {
-      const html = buildFullLedgerBackupHtml();
-      const frame = document.getElementById('printFrame');
-      const doc = frame.contentWindow.document;
-      doc.open();
-      doc.write(html);
-      doc.close();
-      setTimeout(() => {
-        frame.contentWindow.focus();
-        frame.contentWindow.print();
-      }, 300);
+      setBusy(true, 'Sending PDF Backup...');
+      toast('Ledger PDF Backup ' + STATE.agencyEmail + ' par bheja ja raha hai...');
+      try {
+        const res = await apiCall('sendBackupToAdminEmail', { token: STATE.token });
+        toast('PDF Backup Gmail par bhej diya gaya: ' + res.sentTo);
+      } catch (err) {
+        toast('Backup Error: ' + err.message);
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = origText;
+        }
+        setBusy(false);
+      }
     }
   </script>
 </body>
