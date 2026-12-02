@@ -10,31 +10,38 @@
   <style>
     :root {
       --navy: #0B132B;
+      --navy-mid: #14203E;
       --navy-light: #1C2541;
       --gold: #C9A227;
       --gold-soft: #E5C158;
       --gold-bg: #FBF7EB;
-      --ivory: #F8F6F0;
+      --gold-border: #E8D595;
+      --ivory: #F7F5EE;
       --white: #FFFFFF;
       --text: #1E293B;
       --muted: #64748B;
       --border: #E2E8F0;
       --danger: #991B1B;
       --danger-bg: #FEF2F2;
+      --refund: #9F1239;
+      --refund-bg: #FFF1F2;
+      --refund-border: #FECDD3;
       --success: #065F46;
       --success-bg: #ECFDF5;
-      --shadow: 0 10px 30px rgba(11, 19, 43, 0.08);
+      --shadow: 0 10px 28px rgba(11, 19, 43, 0.07);
+      --shadow-hover: 0 18px 36px rgba(11, 19, 43, 0.13);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       background: var(--ivory);
       color: var(--text);
       min-height: 100vh;
       max-width: 100%;
       overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
     }
-    h1, h2, h3, .serif { font-family: 'Playfair Display', serif; }
+    h1, h2, h3, .serif { font-family: 'Playfair Display', Georgia, serif; }
 
     /* ULTRA-FAST NON-BLOCKING TOP PROGRESS BAR */
     #topProgress {
@@ -49,17 +56,17 @@
       display: none; align-items: center; gap: 6px;
       background: rgba(229, 193, 88, 0.16); color: var(--gold-soft);
       border: 1px solid rgba(229, 193, 88, 0.4);
-      padding: 4px 10px; border-radius: 99px; font-size: 11px; font-weight: 600;
+      padding: 4px 10px; border-radius: 6px; font-size: 11px; font-weight: 600;
     }
     .sync-badge.active { display: inline-flex; }
 
     .brand-logo-wrap { display: flex; align-items: center; gap: 12px; min-width: 0; }
     .brand-logo-img {
-      width: 46px; height: 46px; border-radius: 12px;
+      width: 46px; height: 46px; border-radius: 10px;
       object-fit: cover; border: 2px solid var(--gold); background: var(--navy-light); flex-shrink: 0;
     }
     .brand-logo-lg {
-      width: 68px; height: 68px; border-radius: 16px;
+      width: 68px; height: 68px; border-radius: 14px;
       object-fit: cover; border: 2.5px solid var(--gold); background: var(--navy);
       margin: 0 auto 14px; display: block;
     }
@@ -67,60 +74,94 @@
     /* LOGIN SCREEN */
     #loginScreen {
       min-height: 100vh; display: flex; align-items: center; justify-content: center;
-      background: radial-gradient(circle at top right, #1C2541, #0B132B 70%); padding: 20px;
+      background: radial-gradient(circle at top right, #1C2541, #0B132B 72%); padding: 20px;
     }
     .login-card {
-      width: 100%; max-width: 450px; background: var(--white); border-radius: 18px;
-      padding: 38px 34px; box-shadow: 0 25px 60px rgba(0, 0, 0, 0.4);
+      width: 100%; max-width: 450px; background: var(--white); border-radius: 16px;
+      padding: 38px 34px; box-shadow: 0 25px 60px rgba(0, 0, 0, 0.42);
       border-top: 5px solid var(--gold); text-align: center;
     }
     .brand-badge {
       display: inline-block; background: var(--gold-bg); color: #8A6B11;
-      font-size: 11px; font-weight: 700; letter-spacing: 1.5px;
-      padding: 5px 12px; border-radius: 99px; margin-bottom: 10px;
+      border: 1px solid var(--gold-border);
+      font-size: 10.5px; font-weight: 700; letter-spacing: 1.5px;
+      padding: 4px 12px; border-radius: 6px; margin-bottom: 10px;
     }
     .login-title { font-size: 22px; color: var(--navy); line-height: 1.3; }
     .login-sub { font-size: 12.5px; color: var(--muted); margin-top: 6px; margin-bottom: 24px; }
     .login-card form { text-align: left; }
 
-    /* FORMS & BUTTONS */
-    .form-group { margin-bottom: 14px; }
-    label { display: block; font-size: 12px; font-weight: 600; color: var(--navy); margin-bottom: 5px; }
+    /* FORMS & EXECUTIVE BUTTONS */
+    .form-group { margin-bottom: 13px; }
+    label {
+      display: block; font-size: 11.5px; font-weight: 700; color: var(--navy);
+      margin-bottom: 5px; letter-spacing: 0.2px;
+    }
     input, select, textarea {
-      width: 100%; padding: 10px 12px; border: 1.5px solid var(--border);
-      border-radius: 9px; font-family: inherit; font-size: 13.5px;
-      color: var(--text); background: var(--white); transition: border 0.2s;
+      width: 100%; padding: 9.5px 12px; border: 1.5px solid var(--border);
+      border-radius: 8px; font-family: inherit; font-size: 13px;
+      color: var(--text); background: var(--white); transition: border-color 0.18s, box-shadow 0.18s;
     }
-    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--gold); }
+    input:focus, select:focus, textarea:focus {
+      outline: none; border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(201, 162, 39, 0.15);
+    }
     .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      padding: 9px 14px; border-radius: 9px; font-size: 12.5px; font-weight: 600;
-      border: none; cursor: pointer; transition: all 0.15s; font-family: inherit; text-decoration: none;
-      white-space: nowrap;
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      padding: 9px 14px; border-radius: 8px; font-size: 12.5px; font-weight: 600;
+      border: 1px solid transparent; cursor: pointer; transition: all 0.15s ease;
+      font-family: inherit; text-decoration: none; white-space: nowrap;
+      letter-spacing: 0.15px;
     }
-    .btn:disabled { opacity: 0.65; cursor: not-allowed; }
-    .btn-primary { background: var(--navy); color: var(--gold-soft); }
-    .btn-primary:hover:not(:disabled) { background: var(--navy-light); }
-    .btn-gold { background: linear-gradient(135deg, #C9A227, #E5C158); color: var(--navy); }
-    .btn-gold:hover:not(:disabled) { filter: brightness(0.96); }
-    .btn-outline { background: var(--white); border: 1.5px solid var(--border); color: var(--navy); }
-    .btn-outline:hover:not(:disabled) { border-color: var(--navy); }
-    .btn-success { background: var(--success); color: var(--white); }
-    .btn-danger { background: var(--danger-bg); color: var(--danger); border: 1px solid #FECACA; }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-primary {
+      background: linear-gradient(135deg, #0B132B, #18264B);
+      color: var(--gold-soft); border-color: #1E2E57;
+      box-shadow: 0 2px 6px rgba(11, 19, 43, 0.16);
+    }
+    .btn-primary:hover:not(:disabled) { background: #1C2541; transform: translateY(-1px); }
+    .btn-gold {
+      background: linear-gradient(135deg, #C9A227, #E5C158);
+      color: var(--navy); border-color: #B8911D; font-weight: 700;
+      box-shadow: 0 2px 6px rgba(201, 162, 39, 0.24);
+    }
+    .btn-gold:hover:not(:disabled) { filter: brightness(0.96); transform: translateY(-1px); }
+    .btn-outline {
+      background: var(--white); border-color: #CBD5E1; color: var(--navy);
+    }
+    .btn-outline:hover:not(:disabled) { border-color: var(--navy); background: #F8FAFC; }
+    .btn-topbar {
+      background: rgba(255,255,255,0.08); border-color: rgba(229,193,88,0.35); color: #F8FAFC;
+    }
+    .btn-topbar:hover:not(:disabled) { background: rgba(255,255,255,0.16); border-color: var(--gold-soft); }
+    .btn-success { background: #065F46; color: var(--white); border-color: #064E3B; }
+    .btn-success:hover:not(:disabled) { background: #047857; }
+    .btn-refund {
+      background: var(--refund-bg); color: var(--refund); border-color: var(--refund-border);
+    }
+    .btn-refund:hover:not(:disabled) { background: #FFE4E6; border-color: #FDA4AF; }
+    .btn-slip {
+      background: var(--gold-bg); color: #7A5C0C; border-color: var(--gold-border);
+    }
+    .btn-slip:hover:not(:disabled) { background: #F5EBC8; }
+    .btn-danger {
+      background: var(--danger-bg); color: var(--danger); border-color: #FECACA;
+    }
     .btn-danger:hover:not(:disabled) { background: #FEE2E2; }
-    .btn-sm { padding: 5px 9px; font-size: 11px; border-radius: 6px; }
-    .btn-block { width: 100%; padding: 13px; font-size: 14px; }
+    .btn-sm { padding: 5px 9px; font-size: 11px; border-radius: 6px; font-weight: 600; }
+    .btn-block { width: 100%; padding: 12px; font-size: 14px; }
 
     /* APP SHELL */
     #appShell { display: none; min-height: 100vh; width: 100%; }
     .topbar {
-      background: var(--navy); color: var(--white); padding: 11px 20px;
+      background: linear-gradient(90deg, #091024 0%, #0B132B 60%, #14203E 100%);
+      color: var(--white); padding: 11px 22px;
       display: flex; align-items: center; justify-content: space-between;
       border-bottom: 3px solid var(--gold); position: sticky; top: 0; z-index: 40;
-      gap: 10px; flex-wrap: wrap;
+      gap: 10px; flex-wrap: wrap; box-shadow: 0 4px 18px rgba(11,19,43,0.18);
     }
     .topbar-brand h1 { font-size: 17px; color: var(--white); letter-spacing: 0.4px; }
-    .topbar-brand span { font-size: 11px; color: var(--gold-soft); letter-spacing: 0.6px; display: block; }
+    .topbar-brand span { font-size: 11px; color: var(--gold-soft); letter-spacing: 0.4px; display: block; margin-top: 1px; }
     .topbar-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .menu-toggle {
       background: var(--navy-light); color: var(--gold-soft); border: 1px solid rgba(229,193,88,0.4);
@@ -129,7 +170,7 @@
 
     .layout {
       display: grid;
-      grid-template-columns: 225px minmax(0, 1fr);
+      grid-template-columns: 232px minmax(0, 1fr);
       min-height: calc(100vh - 72px);
       width: 100%;
     }
@@ -137,96 +178,111 @@
     .layout.sidebar-hidden .sidebar { display: none; }
     .sidebar {
       background: var(--white); border-right: 1px solid var(--border);
-      padding: 18px 12px; display: flex; flex-direction: column; gap: 6px;
+      padding: 18px 12px; display: flex; flex-direction: column; gap: 5px;
     }
     .nav-btn {
-      width: 100%; text-align: left; padding: 10px 12px; border-radius: 10px;
-      border: none; background: transparent; color: var(--muted); font-weight: 600;
-      font-size: 13px; cursor: pointer; display: flex; align-items: center; gap: 8px; font-family: inherit;
+      width: 100%; text-align: left; padding: 10px 12px; border-radius: 9px;
+      border: 1px solid transparent; background: transparent; color: #475569; font-weight: 600;
+      font-size: 13px; cursor: pointer; display: flex; align-items: center; gap: 9px; font-family: inherit;
+      transition: all 0.15s;
     }
     .nav-btn:hover { background: var(--ivory); color: var(--navy); }
-    .nav-btn.active { background: var(--navy); color: var(--gold-soft); }
+    .nav-btn.active {
+      background: linear-gradient(135deg, #0B132B, #162347);
+      color: var(--gold-soft); box-shadow: 0 4px 12px rgba(11,19,43,0.14);
+    }
     .sidebar-note {
-      margin-top: auto; padding: 11px; border-radius: 10px; background: var(--gold-bg);
-      border: 1px solid #EFE3B8; font-size: 11px; color: #7A5C0C; line-height: 1.45;
+      margin-top: auto; padding: 12px; border-radius: 10px; background: var(--gold-bg);
+      border: 1px solid var(--gold-border); font-size: 11px; color: #7A5C0C; line-height: 1.5;
     }
 
-    .main { min-width: 0; width: 100%; padding: 22px 22px; }
+    .main { min-width: 0; width: 100%; padding: 22px 24px; }
     .page-header {
       display: flex; align-items: center; justify-content: space-between;
       gap: 12px; flex-wrap: wrap; margin-bottom: 18px;
     }
-    .page-header h2 { font-size: 24px; color: var(--navy); }
+    .page-header h2 { font-size: 25px; color: var(--navy); letter-spacing: 0.2px; }
 
     /* FOLDERS GRID */
     .folder-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
       gap: 18px; margin-bottom: 24px;
     }
     .folder-card {
-      background: var(--white); border-radius: 16px; padding: 20px;
-      border: 1.5px solid var(--border); border-top: 5px solid var(--gold);
+      background: var(--white); border-radius: 14px; padding: 20px;
+      border: 1.5px solid var(--border); border-top: 4px solid var(--gold);
       box-shadow: var(--shadow); cursor: pointer;
       transition: transform 0.16s, box-shadow 0.16s, border-color 0.16s;
-      display: flex; flex-direction: column; gap: 14px;
+      display: flex; flex-direction: column; gap: 13px;
     }
-    .folder-card:hover { transform: translateY(-4px); box-shadow: 0 18px 36px rgba(11, 19, 43, 0.14); border-color: var(--gold); }
-    .folder-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .folder-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); border-color: var(--gold); }
+    .folder-card.visit-card { border-top-color: #0B132B; }
+    .folder-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
     .folder-icon {
-      width: 44px; height: 44px; border-radius: 12px;
+      width: 44px; height: 44px; border-radius: 11px;
       background: linear-gradient(135deg, #0B132B, #1C2541);
       color: var(--gold-soft); display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+      border: 1px solid rgba(201,162,39,0.45);
     }
     .folder-title { font-size: 18px; color: var(--navy); font-family: 'Playfair Display', serif; font-weight: 700; }
-    .folder-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .folder-sub { font-size: 12px; color: var(--muted); margin-top: 2px; line-height: 1.35; }
     .folder-stats {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
-      background: var(--ivory); padding: 10px 12px; border-radius: 10px; font-size: 12px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px 8px;
+      background: var(--ivory); padding: 11px 12px; border-radius: 9px; font-size: 12px;
+      border: 1px solid #ECE8DA;
     }
-    .folder-stat-lbl { color: var(--muted); font-size: 10.5px; text-transform: uppercase; }
-    .folder-stat-val { font-weight: 700; color: var(--navy); margin-top: 2px; }
+    .folder-stat-lbl { color: var(--muted); font-size: 10px; text-transform: uppercase; letter-spacing: 0.4px; font-weight: 700; }
+    .folder-stat-val { font-weight: 700; color: var(--navy); margin-top: 2px; font-variant-numeric: tabular-nums; }
+    .folder-progress-wrap { display: flex; flex-direction: column; gap: 5px; }
+    .folder-progress-head { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); font-weight: 600; }
+    .folder-progress-bar { width: 100%; height: 6px; border-radius: 99px; background: #E2E8F0; overflow: hidden; }
+    .folder-progress-fill { height: 100%; background: linear-gradient(90deg, #C9A227, #065F46); border-radius: 99px; transition: width 0.3s ease; }
 
     /* KPI CARDS */
-    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-bottom: 20px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 14px; margin-bottom: 20px; }
     .kpi-card {
-      background: var(--white); border-radius: 13px; padding: 16px 18px;
+      background: var(--white); border-radius: 12px; padding: 16px 18px;
       box-shadow: var(--shadow); border: 1px solid var(--border); border-left: 4px solid var(--gold);
       min-width: 0;
     }
-    .kpi-label { font-size: 11px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
-    .kpi-value { font-size: 20px; font-weight: 700; color: var(--navy); margin-top: 5px; word-break: break-word; }
+    .kpi-label { font-size: 10.5px; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+    .kpi-value { font-size: 19px; font-weight: 700; color: var(--navy); margin-top: 5px; word-break: break-word; font-variant-numeric: tabular-nums; }
 
     /* CARDS & TABLES */
     .card {
-      background: var(--white); border-radius: 14px; box-shadow: var(--shadow);
+      background: var(--white); border-radius: 13px; box-shadow: var(--shadow);
       border: 1px solid var(--border); overflow: hidden; margin-bottom: 20px;
       width: 100%; max-width: 100%;
     }
     .card-head {
       padding: 14px 18px; border-bottom: 1px solid var(--border);
       display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      background: #FCFBF8;
     }
     .card-head h3 { font-size: 17px; color: var(--navy); }
     .table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
     table { width: 100%; border-collapse: collapse; font-size: 12px; }
     th {
       background: var(--navy); color: var(--gold-soft); font-size: 10.5px;
-      text-transform: uppercase; letter-spacing: 0.4px; padding: 10px 8px; text-align: left; white-space: nowrap;
+      text-transform: uppercase; letter-spacing: 0.45px; padding: 11px 9px; text-align: left; white-space: nowrap;
+      font-weight: 700;
     }
-    td { padding: 10px 8px; border-bottom: 1px solid #F1F5F9; vertical-align: top; }
+    td { padding: 10px 9px; border-bottom: 1px solid #F1F5F9; vertical-align: top; }
     tr:hover td { background: #FCFBF7; }
     .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
-    .badge { display: inline-block; padding: 3px 8px; border-radius: 99px; font-size: 10.5px; font-weight: 700; white-space: nowrap; }
-    .badge-due { background: var(--danger-bg); color: var(--danger); }
-    .badge-paid { background: var(--success-bg); color: var(--success); }
-    .badge-adv { background: #EFF6FF; color: #1D4ED8; }
-    .badge-gold { background: var(--gold-bg); color: #8A6B11; }
-    .action-stack { display: flex; gap: 4px; flex-wrap: wrap; min-width: 140px; }
+    .badge { display: inline-block; padding: 3px 8px; border-radius: 5px; font-size: 10.5px; font-weight: 700; white-space: nowrap; }
+    .badge-due { background: var(--danger-bg); color: var(--danger); border: 1px solid #FECACA; }
+    .badge-paid { background: var(--success-bg); color: var(--success); border: 1px solid #A7F3D0; }
+    .badge-refund { background: var(--refund-bg); color: var(--refund); border: 1px solid var(--refund-border); }
+    .badge-adv { background: #EFF6FF; color: #1D4ED8; border: 1px solid #BFDBFE; }
+    .badge-gold { background: var(--gold-bg); color: #8A6B11; border: 1px solid var(--gold-border); }
+    .badge-country { background: #EEF2FF; color: #3730A3; border: 1px solid #C7D2FE; }
+    .action-stack { display: flex; gap: 4px; flex-wrap: wrap; min-width: 175px; }
 
     .toolbar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
     .toolbar input, .toolbar select { width: auto; min-width: 175px; padding: 8px 11px; font-size: 12.5px; }
     .search-hero {
-      background: var(--white); border: 1.5px solid var(--gold); border-radius: 14px;
+      background: var(--white); border: 1.5px solid var(--gold); border-radius: 12px;
       padding: 12px 16px; box-shadow: var(--shadow); margin-bottom: 20px;
       display: flex; gap: 10px; align-items: center; flex-wrap: wrap;
     }
@@ -234,37 +290,54 @@
 
     /* MODAL */
     .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(11, 19, 43, 0.7);
+      position: fixed; inset: 0; background: rgba(11, 19, 43, 0.72);
+      backdrop-filter: blur(2px);
       display: none; align-items: center; justify-content: center; padding: 16px; z-index: 100;
     }
     .modal-backdrop.open { display: flex; }
     .modal {
-      width: 100%; max-width: 660px; background: var(--white); border-radius: 16px;
-      padding: 24px; box-shadow: 0 25px 60px rgba(0, 0, 0, 0.35);
+      width: 100%; max-width: 700px; background: var(--white); border-radius: 14px;
+      padding: 24px; box-shadow: 0 25px 60px rgba(0, 0, 0, 0.38);
       max-height: 92vh; overflow-y: auto; border-top: 4px solid var(--gold);
     }
-    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
     .modal-head h3 { font-size: 20px; color: var(--navy); }
-    .close-x { background: none; border: none; font-size: 24px; cursor: pointer; color: var(--muted); }
+    .close-x { background: none; border: none; font-size: 24px; cursor: pointer; color: var(--muted); line-height: 1; }
+    .close-x:hover { color: var(--navy); }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
     .audit-banner {
-      background: var(--gold-bg); border: 1px solid #E7D28B; color: #7A5C0C;
-      padding: 10px 12px; border-radius: 8px; font-size: 12px; margin-bottom: 14px;
+      background: var(--gold-bg); border: 1px solid var(--gold-border); color: #7A5C0C;
+      padding: 10px 12px; border-radius: 8px; font-size: 12px; margin-bottom: 14px; line-height: 1.45;
     }
     .quick-cust-box {
-      background: var(--ivory); border: 1px solid var(--border); padding: 12px; border-radius: 10px; margin-bottom: 14px;
+      background: var(--ivory); border: 1px solid var(--gold-border); padding: 13px; border-radius: 10px; margin-bottom: 14px;
+    }
+    .slip-box {
+      background: #F8FAFC; border: 1.5px dashed #CBD5E1; padding: 12px; border-radius: 10px; margin-bottom: 14px;
+    }
+    .slip-preview-wrap {
+      display: flex; align-items: center; gap: 12px; margin-top: 8px;
+    }
+    .slip-thumb {
+      width: 72px; height: 72px; object-fit: cover; border-radius: 8px;
+      border: 1.5px solid var(--gold); background: var(--white);
     }
     .remaining-preview {
-      background: var(--navy); color: var(--gold-soft); padding: 10px 14px; border-radius: 10px;
+      background: var(--navy); color: var(--gold-soft); padding: 11px 15px; border-radius: 9px;
       display: flex; justify-content: space-between; align-items: center; font-weight: 700; margin-bottom: 14px; font-size: 13.5px;
+      font-variant-numeric: tabular-nums;
     }
     .settings-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+
+    .contact-sub { font-size: 10.5px; color: var(--muted); margin-top: 2px; line-height: 1.35; }
+    .contact-sub strong { color: #334155; }
 
     #toast {
       position: fixed; bottom: 24px; right: 24px; background: var(--navy); color: var(--white);
       padding: 13px 18px; border-radius: 10px; border-left: 4px solid var(--gold);
-      box-shadow: 0 12px 30px rgba(0,0,0,0.25); font-size: 13.5px; display: none; z-index: 200;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.28); font-size: 13.5px; display: none; z-index: 200;
+      max-width: 90vw;
     }
     #printFrame { position: fixed; width: 0; height: 0; border: 0; visibility: hidden; }
 
@@ -283,13 +356,90 @@
   <div id="toast"></div>
   <iframe id="printFrame"></iframe>
 
+  <!-- WORLD COUNTRIES DATALIST -->
+  <datalist id="countryList">
+    <option value="United Arab Emirates (Dubai)"></option>
+    <option value="Saudi Arabia"></option>
+    <option value="Qatar"></option>
+    <option value="Oman"></option>
+    <option value="Bahrain"></option>
+    <option value="Kuwait"></option>
+    <option value="Turkey"></option>
+    <option value="United Kingdom"></option>
+    <option value="United States"></option>
+    <option value="Canada"></option>
+    <option value="Australia"></option>
+    <option value="Malaysia"></option>
+    <option value="Thailand"></option>
+    <option value="Azerbaijan"></option>
+    <option value="China"></option>
+    <option value="Germany"></option>
+    <option value="France"></option>
+    <option value="Italy"></option>
+    <option value="Spain"></option>
+    <option value="Schengen (Europe)"></option>
+    <option value="Switzerland"></option>
+    <option value="Netherlands"></option>
+    <option value="Austria"></option>
+    <option value="Belgium"></option>
+    <option value="Portugal"></option>
+    <option value="Greece"></option>
+    <option value="Poland"></option>
+    <option value="Romania"></option>
+    <option value="Hungary"></option>
+    <option value="Sweden"></option>
+    <option value="Norway"></option>
+    <option value="Denmark"></option>
+    <option value="Ireland"></option>
+    <option value="Japan"></option>
+    <option value="South Korea"></option>
+    <option value="Singapore"></option>
+    <option value="Indonesia"></option>
+    <option value="Vietnam"></option>
+    <option value="Sri Lanka"></option>
+    <option value="Maldives"></option>
+    <option value="Nepal"></option>
+    <option value="Bangladesh"></option>
+    <option value="Egypt"></option>
+    <option value="Jordan"></option>
+    <option value="Iraq"></option>
+    <option value="Iran"></option>
+    <option value="Morocco"></option>
+    <option value="South Africa"></option>
+    <option value="Kenya"></option>
+    <option value="New Zealand"></option>
+    <option value="Brazil"></option>
+    <option value="Russia"></option>
+    <option value="Uzbekistan"></option>
+    <option value="Kazakhstan"></option>
+    <option value="Georgia"></option>
+    <option value="Armenia"></option>
+    <option value="Cyprus"></option>
+    <option value="Hong Kong"></option>
+    <option value="Philippines"></option>
+    <option value="Cambodia"></option>
+  </datalist>
+
+  <datalist id="accountReceiveList">
+    <option value="Cash Counter"></option>
+    <option value="Meezan Bank"></option>
+    <option value="HBL Bank"></option>
+    <option value="UBL Bank"></option>
+    <option value="Bank Alfalah"></option>
+    <option value="MCB Bank"></option>
+    <option value="Allied Bank"></option>
+    <option value="Faysal Bank"></option>
+    <option value="JazzCash / EasyPaisa"></option>
+    <option value="SadaPay / NayaPay"></option>
+  </datalist>
+
   <!-- LOGIN SCREEN -->
   <section id="loginScreen">
     <div class="login-card">
       <div id="loginLogoContainer"></div>
       <div class="brand-badge">TRAVEL LEDGER SYSTEM</div>
       <h1 class="login-title">GOLAN INTERNATIONAL<br>TRAVELS &amp; TOURS</h1>
-      <p class="login-sub" id="loginTagline">Executive Travel, Visa &amp; Umrah Ledger</p>
+      <p class="login-sub" id="loginTagline">Travel, Visa Consultancy &amp; Executive Tours</p>
       <form id="loginForm">
         <div class="form-group">
           <label>Admin Username</label>
@@ -319,10 +469,10 @@
       <div class="topbar-actions">
         <span id="syncBadge" class="sync-badge">Syncing...</span>
         <button id="topbarBackupBtn" class="btn btn-gold btn-sm" onclick="triggerBackupEmail(this)">Backup Your Data</button>
-        <button class="btn btn-outline btn-sm" onclick="openTxModal()">+ Quick Entry</button>
-        <button class="btn btn-outline btn-sm" onclick="switchView('settings')">Settings</button>
-        <button class="btn btn-outline btn-sm" onclick="refreshData(false)">Refresh</button>
-        <button class="btn btn-outline btn-sm" onclick="handleLogout()">Logout</button>
+        <button class="btn btn-topbar btn-sm" onclick="openTxModal()">+ Quick Entry</button>
+        <button class="btn btn-topbar btn-sm" onclick="switchView('settings')">Settings</button>
+        <button class="btn btn-topbar btn-sm" onclick="refreshData(false)">Refresh</button>
+        <button class="btn btn-topbar btn-sm" onclick="handleLogout()">Logout</button>
       </div>
     </header>
 
@@ -336,7 +486,7 @@
         <button class="nav-btn" data-view="settings" onclick="switchView('settings')">Settings &amp; Logo</button>
         <div class="sidebar-note">
           <strong>Safe Archive Active:</strong><br>
-          Individual PDF/Print receipts, installment payments, and Delete &amp; Restore Archive are enabled for every entry.
+          Payment slips, Refunds, Installments, PDF/Print receipts, and Delete &amp; Restore Archive are enabled for every entry.
         </div>
       </aside>
 
@@ -363,7 +513,7 @@
       <form id="customerForm">
         <input type="hidden" id="custId" />
         <div id="custAuditBanner" class="audit-banner" style="display:none;">
-          Customer updates will be saved in Audit History.
+          Customer updates will be permanently recorded in Audit History.
         </div>
         <div class="form-group">
           <label>Customer / Passenger Full Name *</label>
@@ -376,13 +526,13 @@
           </div>
           <div class="form-group">
             <label>Phone / WhatsApp Number</label>
-            <input type="text" id="custPhone" placeholder="e.g. 923001234567" />
+            <input type="text" id="custPhone" placeholder="e.g. +92 300 1234567" />
           </div>
         </div>
         <div class="grid-2">
           <div class="form-group">
-            <label>Email Address (for PDF Statement)</label>
-            <input type="email" id="custEmail" placeholder="customer@email.com" />
+            <label>Gmail / Email Address (for PDF Statement)</label>
+            <input type="email" id="custEmail" placeholder="customer@gmail.com" />
           </div>
           <div class="form-group">
             <label>City / Address</label>
@@ -391,7 +541,7 @@
         </div>
         <div class="form-group" id="custEditReasonGroup" style="display:none;">
           <label>Reason for Edit *</label>
-          <input type="text" id="custEditReason" placeholder="e.g. Updated passport number" />
+          <input type="text" id="custEditReason" placeholder="e.g. Updated passport number or Gmail" />
         </div>
         <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:10px;">
           <button type="button" class="btn btn-outline" onclick="closeModal('customerModal')">Cancel</button>
@@ -420,11 +570,12 @@
             <input type="text" id="txSrNo" placeholder="Auto" />
           </div>
           <div class="form-group">
-            <label>Folder / Category *</label>
-            <select id="txService" required>
+            <label>Folder / Service Category *</label>
+            <select id="txService" required onchange="applyFolderFieldLabels()">
               <option value="Airline Ticket">Airline Ticket</option>
               <option value="Umrah Ticket">Umrah Ticket</option>
               <option value="Umrah Visa">Umrah Visa</option>
+              <option value="Visit Visa">Visit Visa (Any Country)</option>
               <option value="Umrah All Package">Umrah All Package</option>
               <option value="KSA Visa">KSA Visa</option>
               <option value="Other Service">Other Service</option>
@@ -432,42 +583,47 @@
           </div>
           <div class="form-group">
             <label>Customer *</label>
-            <select id="txCustomerId" required onchange="toggleQuickCustomerBox()"></select>
+            <select id="txCustomerId" required onchange="onTxCustomerChange()"></select>
           </div>
         </div>
 
-        <div id="quickCustomerBox" class="quick-cust-box" style="display:none;">
-          <div style="font-size:12px;font-weight:700;color:var(--navy);margin-bottom:8px;">+ New Customer Quick Details</div>
-          <div class="grid-2">
-            <div class="form-group">
-              <label>Customer Name *</label>
-              <input type="text" id="quickCustName" placeholder="Full Name" />
-            </div>
-            <div class="form-group">
-              <label>Passport # / CNIC</label>
-              <input type="text" id="quickCustPassport" placeholder="Passport Number" />
-            </div>
+        <!-- CUSTOMER DETAILS & CONTACT SYNC PANEL (ALWAYS VISIBLE FOR BOTH NEW & EXISTING) -->
+        <div class="quick-cust-box">
+          <div id="custBoxHeading" style="font-size:12px;font-weight:700;color:var(--navy);margin-bottom:8px;">
+            Customer Contact Details (Editable - Saved Automatically)
           </div>
-          <div class="grid-2">
+          <div id="newCustNameRow" class="form-group" style="display:none;">
+            <label>New Customer Full Name *</label>
+            <input type="text" id="quickCustName" placeholder="Full Name" />
+          </div>
+          <div class="grid-3">
+            <div class="form-group" style="margin-bottom:0;">
+              <label>Passport # / CNIC</label>
+              <input type="text" id="txCustPassport" placeholder="e.g. AB1234567" />
+            </div>
             <div class="form-group" style="margin-bottom:0;">
               <label>Phone / WhatsApp</label>
-              <input type="text" id="quickCustPhone" placeholder="92300..." />
+              <input type="text" id="txCustPhone" placeholder="+92 300 1234567" />
             </div>
             <div class="form-group" style="margin-bottom:0;">
-              <label>Email (Optional)</label>
-              <input type="email" id="quickCustEmail" placeholder="email@example.com" />
+              <label>Gmail / Email Address</label>
+              <input type="email" id="txCustEmail" placeholder="name@gmail.com" />
             </div>
           </div>
         </div>
 
-        <div class="grid-2">
+        <div class="grid-3">
           <div class="form-group">
-            <label>PNR / Visa #</label>
-            <input type="text" id="txPnr" placeholder="e.g. PNR XYZ123 / Visa #" />
+            <label id="txPnrLabel">PNR / Ticket #</label>
+            <input type="text" id="txPnr" placeholder="e.g. PNR XYZ123" />
           </div>
           <div class="form-group">
-            <label>Flight Name / Package</label>
-            <input type="text" id="txFlightName" placeholder="e.g. Saudia SV-737 / 15 Days Umrah" />
+            <label id="txFlightLabel">Flight / Route</label>
+            <input type="text" id="txFlightName" placeholder="e.g. Saudia SV-737" />
+          </div>
+          <div class="form-group" id="txCountryGroup">
+            <label id="txCountryLabel">Country (Select or Type)</label>
+            <input type="text" id="txCountry" list="countryList" placeholder="Select any country..." />
           </div>
         </div>
 
@@ -485,11 +641,11 @@
         <div class="grid-2">
           <div class="form-group">
             <label>Total Amount</label>
-            <input type="number" id="txDebit" step="0.01" min="0" value="0" oninput="updateRemainingPreview()" />
+            <input type="number" id="txDebit" step="0.01" value="0" oninput="updateRemainingPreview()" />
           </div>
           <div class="form-group">
             <label>Receive Amount</label>
-            <input type="number" id="txCredit" step="0.01" min="0" value="0" oninput="updateRemainingPreview()" />
+            <input type="number" id="txCredit" step="0.01" value="0" oninput="updateRemainingPreview()" />
           </div>
         </div>
 
@@ -498,34 +654,41 @@
           <span id="txRemainingPreview">PKR 0.00</span>
         </div>
 
-        <div class="grid-2">
+        <div class="grid-3">
           <div class="form-group">
             <label>Account Receive (Bank / Cash)</label>
-            <input type="text" id="txAccountReceive" list="accountReceiveList" placeholder="e.g. Cash Counter / Meezan Bank" />
-            <datalist id="accountReceiveList">
-              <option value="Cash Counter"></option>
-              <option value="Meezan Bank"></option>
-              <option value="HBL Bank"></option>
-              <option value="UBL Bank"></option>
-              <option value="Bank Alfalah"></option>
-              <option value="MCB Bank"></option>
-              <option value="JazzCash / EasyPaisa"></option>
-            </datalist>
+            <input type="text" id="txAccountReceive" list="accountReceiveList" placeholder="e.g. Cash Counter / Meezan" />
           </div>
           <div class="form-group">
-            <label>From (Bank Account / Sender)</label>
-            <input type="text" id="txFromAccount" placeholder="e.g. Ali HBL #1234 / Cash Hand" />
+            <label>From (Sender Bank / Account)</label>
+            <input type="text" id="txFromAccount" placeholder="e.g. Ali HBL #1234" />
+          </div>
+          <div class="form-group">
+            <label>Payment Slip # / Receipt Ref</label>
+            <input type="text" id="txSlipNo" placeholder="e.g. SLP-1042" />
+          </div>
+        </div>
+
+        <div class="slip-box">
+          <label style="margin-bottom:6px;">Attach Payment Slip / Receipt Image (Optional)</label>
+          <input type="file" id="txSlipFile" accept="image/*" style="padding:6px;font-size:12px;" onchange="handleSlipUpload(event, 'tx')" />
+          <div id="txSlipPreviewBox" class="slip-preview-wrap" style="display:none;">
+            <img id="txSlipPreviewImg" class="slip-thumb" alt="Slip Preview" />
+            <div>
+              <div style="font-size:11.5px;font-weight:700;color:var(--success);">Slip image ready</div>
+              <button type="button" class="btn btn-danger btn-sm" style="margin-top:4px;" onclick="clearSlipUpload('tx')">Remove Slip</button>
+            </div>
           </div>
         </div>
 
         <div class="form-group">
-          <label>Description / Full Details</label>
-          <textarea id="txDesc" rows="2" placeholder="Route, hotel, visa remarks, receipt notes..."></textarea>
+          <label id="txDescLabel">Description / Full Particulars</label>
+          <textarea id="txDesc" rows="2" placeholder="Route, hotel, visa remarks, service notes..."></textarea>
         </div>
 
         <div class="form-group" id="txEditReasonGroup" style="display:none;">
           <label>Reason for Edit *</label>
-          <input type="text" id="txEditReason" placeholder="e.g. Updated flight fare" />
+          <input type="text" id="txEditReason" placeholder="e.g. Updated amount or slip details" />
         </div>
 
         <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:8px;">
@@ -567,14 +730,30 @@
           <span id="instRemainingAfter">PKR 0.00</span>
         </div>
 
-        <div class="grid-2">
+        <div class="grid-3">
           <div class="form-group">
             <label>Account Receive (Bank / Cash) *</label>
-            <input type="text" id="instAccountReceive" list="accountReceiveList" required placeholder="e.g. Meezan Bank / Cash Counter" />
+            <input type="text" id="instAccountReceive" list="accountReceiveList" required placeholder="e.g. Meezan Bank" />
           </div>
           <div class="form-group">
             <label>From (Sender Bank Account)</label>
             <input type="text" id="instFromAccount" placeholder="e.g. Customer HBL #5544" />
+          </div>
+          <div class="form-group">
+            <label>Payment Slip #</label>
+            <input type="text" id="instSlipNo" placeholder="e.g. SLP-205" />
+          </div>
+        </div>
+
+        <div class="slip-box">
+          <label style="margin-bottom:6px;">Attach Payment Slip Photo (Optional)</label>
+          <input type="file" id="instSlipFile" accept="image/*" style="padding:6px;font-size:12px;" onchange="handleSlipUpload(event, 'inst')" />
+          <div id="instSlipPreviewBox" class="slip-preview-wrap" style="display:none;">
+            <img id="instSlipPreviewImg" class="slip-thumb" alt="Slip Preview" />
+            <div>
+              <div style="font-size:11.5px;font-weight:700;color:var(--success);">Slip image ready</div>
+              <button type="button" class="btn btn-danger btn-sm" style="margin-top:4px;" onclick="clearSlipUpload('inst')">Remove Slip</button>
+            </div>
           </div>
         </div>
 
@@ -588,6 +767,102 @@
           <button type="submit" id="instSubmitBtn" class="btn btn-gold">Save Next Payment</button>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- MODAL: PAYMENT REFUND -->
+  <div id="refundModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 style="color:var(--refund);">Issue Payment Refund</h3>
+        <button class="close-x" onclick="closeModal('refundModal')">&times;</button>
+      </div>
+      <form id="refundForm">
+        <input type="hidden" id="refundParentId" />
+        <div id="refundSummaryBox" class="audit-banner"></div>
+
+        <div class="form-group">
+          <label>Refund Accounting Mode *</label>
+          <select id="refundMode" onchange="updateRefundPreview()">
+            <option value="CANCEL_SETTLE">Cancellation / Full Settlement Refund (Reduces Bill &amp; Received — Keeps Balance Settled)</option>
+            <option value="RETURN_CASH">Return Excess / Cash Refund Only (Reduces Received — Balance Adjusts Up)</option>
+          </select>
+        </div>
+
+        <div class="grid-3">
+          <div class="form-group">
+            <label>Refund Amount *</label>
+            <input type="number" id="refundAmount" step="0.01" min="0.01" required oninput="updateRefundPreview()" />
+          </div>
+          <div class="form-group">
+            <label>Refund Date *</label>
+            <input type="date" id="refundDate" required />
+          </div>
+          <div class="form-group">
+            <label>Refund Time *</label>
+            <input type="time" id="refundTime" required />
+          </div>
+        </div>
+
+        <div class="remaining-preview" style="background:linear-gradient(135deg,#4C0519,#881337);color:#FFE4E6;">
+          <span>After Refund &mdash; Net Paid: <strong id="refundNetAfter">PKR 0.00</strong></span>
+          <span>Remaining: <strong id="refundRemainingAfter">PKR 0.00</strong></span>
+        </div>
+
+        <div class="grid-3">
+          <div class="form-group">
+            <label>Paid From (Agency Account) *</label>
+            <input type="text" id="refundAccountReceive" list="accountReceiveList" required placeholder="e.g. Cash Counter / Meezan" />
+          </div>
+          <div class="form-group">
+            <label>Refunded To (Customer Account)</label>
+            <input type="text" id="refundFromAccount" placeholder="e.g. Customer Bank / Hand" />
+          </div>
+          <div class="form-group">
+            <label>Refund Slip / Voucher #</label>
+            <input type="text" id="refundSlipNo" placeholder="e.g. RF-102" />
+          </div>
+        </div>
+
+        <div class="slip-box">
+          <label style="margin-bottom:6px;">Attach Refund Slip / Transfer Proof (Optional)</label>
+          <input type="file" id="refundSlipFile" accept="image/*" style="padding:6px;font-size:12px;" onchange="handleSlipUpload(event, 'refund')" />
+          <div id="refundSlipPreviewBox" class="slip-preview-wrap" style="display:none;">
+            <img id="refundSlipPreviewImg" class="slip-thumb" alt="Refund Slip Preview" />
+            <div>
+              <div style="font-size:11.5px;font-weight:700;color:var(--success);">Refund slip ready</div>
+              <button type="button" class="btn btn-danger btn-sm" style="margin-top:4px;" onclick="clearSlipUpload('refund')">Remove Slip</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Refund Reason / Notes *</label>
+          <textarea id="refundDesc" rows="2" required placeholder="e.g. Ticket cancelled by passenger, amount refunded"></textarea>
+        </div>
+
+        <div style="display:flex;justify-content:flex-end;gap:10px;">
+          <button type="button" class="btn btn-outline" onclick="closeModal('refundModal')">Cancel</button>
+          <button type="submit" id="refundSubmitBtn" class="btn btn-danger" style="background:var(--refund);color:#fff;border-color:var(--refund);">Confirm &amp; Save Refund</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: SLIP VIEWER -->
+  <div id="slipModal" class="modal-backdrop">
+    <div class="modal" style="max-width:620px;">
+      <div class="modal-head">
+        <h3 id="slipModalTitle">Payment Slip Details</h3>
+        <button class="close-x" onclick="closeModal('slipModal')">&times;</button>
+      </div>
+      <div id="slipModalMeta" class="audit-banner"></div>
+      <div id="slipModalBody" style="text-align:center;background:#F8FAFC;border:1px solid var(--border);border-radius:10px;padding:16px;margin-bottom:14px;"></div>
+      <div style="display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-outline" onclick="closeModal('slipModal')">Close</button>
+        <button type="button" id="slipPrintBtn" class="btn btn-primary" style="display:none;">Print Slip</button>
+        <a id="slipDownloadLink" class="btn btn-gold" style="display:none;">Download Slip Image</a>
+      </div>
     </div>
   </div>
 
@@ -607,7 +882,7 @@
           <input type="text" id="delReason" placeholder="e.g. Duplicate entry / Cancelled" />
         </div>
         <div class="audit-banner">
-          Note: This record will be removed from the active ledger and totals, and safely preserved in the <strong>Deleted Archive</strong>.
+          Note: This record will be removed from the active ledger and safely preserved in the <strong>Deleted Archive</strong>.
         </div>
         <div style="display:flex;justify-content:flex-end;gap:10px;">
           <button type="button" class="btn btn-outline" onclick="closeModal('deleteModal')">Cancel</button>
@@ -628,11 +903,11 @@
         <input type="hidden" id="emailCustId" />
         <input type="hidden" id="emailFolderFilter" />
         <div class="audit-banner">
-          The PDF statement will be sent directly to the customer from <strong>golaninternational322@gmail.com</strong>.
+          The PDF statement will be emailed directly to the customer from <strong>golaninternational322@gmail.com</strong>.
         </div>
         <div class="form-group">
-          <label>Customer Email Address *</label>
-          <input type="email" id="emailRecipient" required placeholder="customer@example.com" />
+          <label>Customer Gmail / Email Address *</label>
+          <input type="email" id="emailRecipient" required placeholder="customer@gmail.com" />
         </div>
         <div class="grid-2">
           <div class="form-group">
@@ -658,16 +933,92 @@
 
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbyokWPvbTTxA1GfR-DYpQOZDFXbSTnfbL5y9S7qgOkoIXVe1Rtlj03xqQ0tBccxOMCY/exec';
-    const CACHE_KEY = 'golan_app_cache_v1';
+    const CACHE_KEY = 'golan_app_cache_v2';
 
     const FOLDERS = [
-      { id: 'Airline Ticket', label: 'Airline Ticket', desc: 'Domestic & International Flights' },
-      { id: 'Umrah Ticket', label: 'Umrah Ticket', desc: 'Umrah Return Air Tickets' },
+      { id: 'Airline Ticket', label: 'Airline Ticket', desc: 'Domestic & International Air Tickets' },
+      { id: 'Umrah Ticket', label: 'Umrah Ticket', desc: 'Umrah Return Air Tickets & Groups' },
       { id: 'Umrah Visa', label: 'Umrah Visa', desc: 'Umrah Visa Processing & Fees' },
+      { id: 'Visit Visa', label: 'Visit Visa', desc: 'Worldwide Visit & Tourist Visas (Any Country)' },
       { id: 'Umrah All Package', label: 'Umrah All Package', desc: 'Complete Ticket, Visa, Hotel & Transport' },
-      { id: 'KSA Visa', label: 'KSA Visa', desc: 'Saudi Work, Visit & Family Visas' },
-      { id: 'Other Service', label: 'Other Service', desc: 'Hotels, Insurance & General Ledger' }
+      { id: 'KSA Visa', label: 'KSA Visa', desc: 'Saudi Work, Family & Business Visas' },
+      { id: 'Other Service', label: 'Other Service', desc: 'Labor Services, Hotels, Insurance & General Ledger' }
     ];
+
+    const FOLDER_META = {
+      'Airline Ticket': {
+        refLabel: 'PNR / Ticket #',
+        detailLabel: 'Flight / Route',
+        refPlaceholder: 'e.g. PNR XYZ123 / Ticket #',
+        detailPlaceholder: 'e.g. Saudia SV-737 LHE-JED',
+        countryLabel: 'Destination Country (Optional)'
+      },
+      'Umrah Ticket': {
+        refLabel: 'PNR / Ticket #',
+        detailLabel: 'Flight / Route',
+        refPlaceholder: 'e.g. PNR ABC456 / Return',
+        detailPlaceholder: 'e.g. PIA PK-741 ISB-JED',
+        countryLabel: 'Country (Optional)'
+      },
+      'Umrah Visa': {
+        refLabel: 'Visa / E-Number',
+        detailLabel: 'Visa Category',
+        refPlaceholder: 'e.g. E-99887766',
+        detailPlaceholder: 'e.g. Umrah Visa 30/90 Days',
+        countryLabel: 'Country (Optional)'
+      },
+      'Visit Visa': {
+        refLabel: 'Visa / Ref #',
+        detailLabel: 'Visa Type / Duration',
+        refPlaceholder: 'e.g. VV-2026-01 / Ref #',
+        detailPlaceholder: 'e.g. 30 Days Tourist / Business Visa',
+        countryLabel: 'Visa Country (Select or Type) *'
+      },
+      'Umrah All Package': {
+        refLabel: 'PNR / Package #',
+        detailLabel: 'Flight / Hotel Package',
+        refPlaceholder: 'e.g. PKG-102 / PNR XYZ',
+        detailPlaceholder: 'e.g. 15 Days 5-Star Makkah & Madinah',
+        countryLabel: 'Country (Optional)'
+      },
+      'KSA Visa': {
+        refLabel: 'Visa / E-Number',
+        detailLabel: 'Visa Type / Profession',
+        refPlaceholder: 'e.g. E-11223344',
+        detailPlaceholder: 'e.g. Work Visa / Driver / Family Visit',
+        countryLabel: 'Country (Default: Saudi Arabia)'
+      },
+      'Other Service': {
+        refLabel: 'Slip / Ref #',
+        detailLabel: 'Service / Work Details',
+        refPlaceholder: 'e.g. REF-6490919 / Slip #',
+        detailPlaceholder: 'e.g. Load and Unload Worker / Hotel / Insurance',
+        countryLabel: 'Country / Location (Optional)'
+      }
+    };
+
+    function getFolderMeta(folderId) {
+      return FOLDER_META[folderId] || FOLDER_META['Airline Ticket'];
+    }
+
+    function getFolderIconSvg(folderId) {
+      switch (folderId) {
+        case 'Airline Ticket':
+          return '<svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>';
+        case 'Umrah Ticket':
+          return '<svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M8 6v12"/><path d="M12 10h5"/><path d="M12 14h3"/></svg>';
+        case 'Umrah Visa':
+          return '<svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 20h16"/><path d="M6 20V10l6-5 6 5v10"/><path d="M10 20v-5h4v5"/></svg>';
+        case 'Visit Visa':
+          return '<svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8"/><path d="M3.6 15h16.8"/><path d="M12 3a14 14 0 0 0 0 18"/><path d="M12 3a14 14 0 0 1 0 18"/></svg>';
+        case 'Umrah All Package':
+          return '<svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 9l9-6 9 6v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9z"/><path d="M9 21V12h6v9"/></svg>';
+        case 'KSA Visa':
+          return '<svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M9 17h6"/></svg>';
+        default:
+          return '<svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M2 13h20"/></svg>';
+      }
+    }
 
     const STATE = {
       token: null,
@@ -693,19 +1044,22 @@
       selectedCustomerId: null,
       globalSearch: '',
       folderSearch: '',
+      folderCountryFilter: '',
       custSearch: '',
       txSearch: '',
       txServiceFilter: '',
       ledgerFrom: '',
       ledgerTo: '',
       pendingLogoData: undefined,
+      slipDrafts: { tx: undefined, inst: '', refund: '' },
       instCurrentRemaining: 0,
+      refundGroupStats: { groupTotal: 0, groupReceived: 0, groupRefunded: 0, groupRemaining: 0 },
       idx: {
         custMap: new Map(),
         custStats: new Map(),
         folderStats: new Map(),
         groupStats: new Map(),
-        totals: { debit: 0, credit: 0, receivable: 0 }
+        totals: { debit: 0, credit: 0, refunded: 0, receivable: 0 }
       }
     };
 
@@ -759,6 +1113,11 @@
       return h + ':' + m + ' ' + ampm;
     }
 
+    function cleanTagline(val) {
+      const cleaned = String(val || 'Travel, Visa Consultancy & Executive Tours').replace(/Luxury\s+/ig, '').trim();
+      return cleaned || 'Travel, Visa Consultancy & Executive Tours';
+    }
+
     function defaultLogoSvg(sizeClass) {
       return `
         <svg class="${sizeClass}" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
@@ -780,9 +1139,7 @@
       document.getElementById('topbarLogoContainer').innerHTML = custom
         ? `<img src="${custom}" class="brand-logo-img" alt="Logo" />`
         : defaultLogoSvg('brand-logo-img');
-      if (STATE.settings && STATE.settings.TAGLINE) {
-        document.getElementById('loginTagline').textContent = STATE.settings.TAGLINE;
-      }
+      document.getElementById('loginTagline').textContent = cleanTagline(STATE.settings && STATE.settings.TAGLINE);
     }
 
     async function apiCall(action, data = {}) {
@@ -811,21 +1168,25 @@
 
       const custTxBuckets = new Map();
       const folderStats = new Map();
-      FOLDERS.forEach(f => folderStats.set(f.id, { count: 0, total: 0, received: 0, remaining: 0 }));
+      FOLDERS.forEach(f => folderStats.set(f.id, { count: 0, total: 0, received: 0, refunded: 0, remaining: 0 }));
 
       const groupStats = new Map();
       let grandDebit = 0;
       let grandCredit = 0;
+      let grandRefunded = 0;
 
       for (let i = 0; i < STATE.transactions.length; i++) {
         const t = STATE.transactions[i];
         const deb = Number(t.Debit) || 0;
         const cred = Number(t.Credit) || 0;
+        const refAmt = Number(t.RefundAmount) || 0;
         t.Debit = deb;
         t.Credit = cred;
+        t.RefundAmount = refAmt;
 
         grandDebit += deb;
         grandCredit += cred;
+        grandRefunded += refAmt;
 
         let arr = custTxBuckets.get(t.CustomerID);
         if (!arr) { arr = []; custTxBuckets.set(t.CustomerID, arr); }
@@ -836,31 +1197,34 @@
           fst.count++;
           fst.total += deb;
           fst.received += cred;
+          fst.refunded += refAmt;
           fst.remaining = fst.total - fst.received;
         }
 
         const rootId = t.ParentTxID || t.TxID;
         let gst = groupStats.get(rootId);
         if (!gst) {
-          gst = { rootId, groupTotal: 0, groupReceived: 0, groupRemaining: 0, count: 0 };
+          gst = { rootId, groupTotal: 0, groupReceived: 0, groupRefunded: 0, groupRemaining: 0, count: 0 };
           groupStats.set(rootId, gst);
         }
         gst.count++;
         gst.groupTotal += deb;
         gst.groupReceived += cred;
+        gst.groupRefunded += refAmt;
         gst.groupRemaining = gst.groupTotal - gst.groupReceived;
       }
 
       const custStats = new Map();
       custTxBuckets.forEach((txs, cid) => {
         txs.sort((a, b) => a.Date !== b.Date ? (a.Date < b.Date ? -1 : 1) : (a.CreatedAt < b.CreatedAt ? -1 : 1));
-        let d = 0, cr = 0;
+        let d = 0, cr = 0, rf = 0;
         const enriched = txs.map(t => {
           d += t.Debit;
           cr += t.Credit;
+          rf += t.RefundAmount;
           return { ...t, runningBalance: d - cr };
         });
-        custStats.set(cid, { txs: enriched, totalDebit: d, totalCredit: cr, balance: d - cr });
+        custStats.set(cid, { txs: enriched, totalDebit: d, totalCredit: cr, totalRefunded: rf, balance: d - cr });
       });
 
       STATE.idx = {
@@ -868,7 +1232,7 @@
         custStats,
         folderStats,
         groupStats,
-        totals: { debit: grandDebit, credit: grandCredit, receivable: grandDebit - grandCredit }
+        totals: { debit: grandDebit, credit: grandCredit, refunded: grandRefunded, receivable: grandDebit - grandCredit }
       };
     }
 
@@ -896,6 +1260,7 @@
       STATE.deletedTransactions = data.deletedTransactions || [];
       STATE.auditLogs = data.auditLogs || [];
       STATE.settings = data.settings || STATE.settings;
+      STATE.settings.TAGLINE = cleanTagline(STATE.settings.TAGLINE);
       STATE.currency = data.currency || 'PKR';
       STATE.currentUsername = data.currentUsername || STATE.currentUsername;
       STATE.spreadsheetUrl = data.spreadsheetUrl || '';
@@ -912,25 +1277,33 @@
     function getCustomerStats(customerId, folderFilter = '') {
       const base = STATE.idx.custStats.get(customerId);
       if (!folderFilter) {
-        return base || { txs: [], totalDebit: 0, totalCredit: 0, balance: 0 };
+        return base || { txs: [], totalDebit: 0, totalCredit: 0, totalRefunded: 0, balance: 0 };
       }
-      if (!base) return { txs: [], totalDebit: 0, totalCredit: 0, balance: 0 };
-      let d = 0, cr = 0;
+      if (!base) return { txs: [], totalDebit: 0, totalCredit: 0, totalRefunded: 0, balance: 0 };
+      let d = 0, cr = 0, rf = 0;
       const txs = base.txs.filter(t => t.ServiceType === folderFilter).map(t => {
         d += t.Debit;
         cr += t.Credit;
+        rf += (Number(t.RefundAmount) || 0);
         return { ...t, runningBalance: d - cr };
       });
-      return { txs, totalDebit: d, totalCredit: cr, balance: d - cr };
+      return { txs, totalDebit: d, totalCredit: cr, totalRefunded: rf, balance: d - cr };
     }
 
     function getFolderStats(folderId) {
-      return STATE.idx.folderStats.get(folderId) || { count: 0, total: 0, received: 0, remaining: 0 };
+      return STATE.idx.folderStats.get(folderId) || { count: 0, total: 0, received: 0, refunded: 0, remaining: 0 };
     }
 
     function getBookingGroupStats(tx) {
       const rootId = tx.ParentTxID || tx.TxID;
-      return STATE.idx.groupStats.get(rootId) || { rootId, groupTotal: tx.Debit, groupReceived: tx.Credit, groupRemaining: tx.Debit - tx.Credit, count: 1 };
+      return STATE.idx.groupStats.get(rootId) || {
+        rootId,
+        groupTotal: tx.Debit,
+        groupReceived: tx.Credit,
+        groupRefunded: Number(tx.RefundAmount) || 0,
+        groupRemaining: tx.Debit - tx.Credit,
+        count: 1
+      };
     }
 
     /* ==================== STARTUP & AUTH ==================== */
@@ -944,9 +1317,7 @@
 
         const cachedRaw = localStorage.getItem(CACHE_KEY);
         if (cachedRaw) {
-          try {
-            applyAppData(JSON.parse(cachedRaw));
-          } catch (e) {}
+          try { applyAppData(JSON.parse(cachedRaw)); } catch (e) {}
         }
         refreshData(true);
       } else {
@@ -954,7 +1325,7 @@
           const brand = await apiCall('getPublicBrand');
           if (brand && brand.success) {
             STATE.settings.LOGO_DATA = brand.logoData || '';
-            STATE.settings.TAGLINE = brand.tagline || STATE.settings.TAGLINE;
+            STATE.settings.TAGLINE = cleanTagline(brand.tagline);
             renderBrandLogos();
           }
         } catch (e) {}
@@ -986,11 +1357,8 @@
         document.getElementById('loginScreen').style.display = 'none';
         document.getElementById('appShell').style.display = 'block';
         STATE.activeView = 'folders';
-        if (res.appData) {
-          applyAppData(res.appData);
-        } else {
-          await refreshData(false);
-        }
+        if (res.appData) applyAppData(res.appData);
+        else await refreshData(false);
       } catch (err) {
         errBox.textContent = err.message;
         errBox.style.display = 'block';
@@ -1045,6 +1413,7 @@
 
     function openFolder(folderId) {
       STATE.folderSearch = '';
+      STATE.folderCountryFilter = '';
       switchView('folder-detail', null, folderId);
     }
 
@@ -1059,6 +1428,25 @@
       else if (STATE.activeView === 'settings') renderSettings();
     }
 
+    /* ==================== SHARED CONTACT & AMOUNT DISPLAY HELPERS ==================== */
+    function renderCustomerCellHtml(c, fallbackId, folderForClick = null) {
+      const name = c ? c.Name : fallbackId;
+      const cid = c ? c.CustomerID : fallbackId;
+      const clickJs = folderForClick
+        ? `switchView('customer-detail','${esc(cid)}','${esc(folderForClick)}');return false;`
+        : `switchView('customer-detail','${esc(cid)}');return false;`;
+      return `
+        <a href="#" onclick="${clickJs}" style="color:var(--navy);font-weight:700;text-decoration:none;border-bottom:1px dotted var(--gold);">
+          ${esc(name)}
+        </a>
+        <div class="contact-sub">
+          ${c && c.PassportOrCNIC ? `<span>PP: <strong>${esc(c.PassportOrCNIC)}</strong></span>` : ''}
+          ${c && c.Phone ? `<span>${c.PassportOrCNIC ? ' &bull; ' : ''}${esc(c.Phone)}</span>` : ''}
+          ${c && c.Email ? `<br><span>${esc(c.Email)}</span>` : ''}
+        </div>
+      `;
+    }
+
     /* ==================== VIEW: FOLDERS HOME ==================== */
     function buildGlobalSearchHtml() {
       const q = STATE.globalSearch.trim().toLowerCase();
@@ -1067,6 +1455,7 @@
         c.Name.toLowerCase().includes(q) ||
         c.PassportOrCNIC.toLowerCase().includes(q) ||
         c.Phone.toLowerCase().includes(q) ||
+        (c.Email || '').toLowerCase().includes(q) ||
         c.CustomerID.toLowerCase().includes(q)
       );
       return `
@@ -1078,7 +1467,7 @@
           <div class="table-wrap">
             <table>
               <thead>
-                <tr><th>Customer Name</th><th>Passport / CNIC</th><th>Phone</th><th class="num">Total Amount</th><th class="num">Receive Amount</th><th class="num">Remaining</th><th>Actions</th></tr>
+                <tr><th>Customer Name</th><th>Passport / CNIC</th><th>Phone &amp; Gmail</th><th class="num">Total Amount</th><th class="num">Receive Amount</th><th class="num">Remaining</th><th>Actions</th></tr>
               </thead>
               <tbody>
                 ${matchedCustomers.length ? matchedCustomers.map(c => {
@@ -1087,7 +1476,7 @@
                     <tr>
                       <td><strong>${esc(c.Name)}</strong><br><span style="font-size:11px;color:var(--muted);">${esc(c.CustomerID)}</span></td>
                       <td><strong>${esc(c.PassportOrCNIC || '-')}</strong></td>
-                      <td>${esc(c.Phone || '-')}</td>
+                      <td>${esc(c.Phone || '-')}<br><span style="font-size:11px;color:var(--muted);">${esc(c.Email || 'No email')}</span></td>
                       <td class="num">${money(st.totalDebit)}</td>
                       <td class="num" style="color:var(--success);">${money(st.totalCredit)}</td>
                       <td class="num"><strong>${money(st.balance)}</strong></td>
@@ -1119,7 +1508,7 @@
         <div class="page-header">
           <div>
             <h2>Travel Service Folders</h2>
-            <p style="color:var(--muted);font-size:13px;">Click any folder to add, print, export PDF, or manage register entries</p>
+            <p style="color:var(--muted);font-size:13px;">Select any service folder to manage bookings, slips, refunds, PDFs, or print receipts</p>
           </div>
           <div class="toolbar">
             <button class="btn btn-outline" onclick="openCustomerModal()">+ New Customer</button>
@@ -1128,9 +1517,9 @@
         </div>
 
         <div class="search-hero">
-          <strong style="color:var(--navy);font-size:13.5px;">Quick Search:</strong>
+          <strong style="color:var(--navy);font-size:13px;">Quick Search:</strong>
           <input type="text" id="globalSearchInput" value="${esc(STATE.globalSearch)}"
-            placeholder="Search by Customer Name, Passport #, CNIC, or Phone..."
+            placeholder="Search by Customer Name, Passport #, CNIC, Phone, or Gmail..."
             oninput="STATE.globalSearch=this.value;updateGlobalSearchOnly();" />
           <button id="globalSearchClearBtn" class="btn btn-outline btn-sm" style="display:${STATE.globalSearch ? 'inline-flex' : 'none'};"
             onclick="STATE.globalSearch='';document.getElementById('globalSearchInput').value='';updateGlobalSearchOnly();">Clear</button>
@@ -1141,24 +1530,31 @@
         <div class="folder-grid">
           ${FOLDERS.map(f => {
             const st = getFolderStats(f.id);
+            const pct = st.total > 0 ? Math.min(100, Math.max(0, Math.round((st.received / st.total) * 100))) : 0;
             return `
-              <div class="folder-card" onclick="openFolder('${esc(f.id)}')">
+              <div class="folder-card ${f.id === 'Visit Visa' ? 'visit-card' : ''}" onclick="openFolder('${esc(f.id)}')">
                 <div class="folder-top">
                   <div>
                     <div class="folder-title">${esc(f.label)}</div>
                     <div class="folder-sub">${esc(f.desc)}</div>
                   </div>
-                  <div class="folder-icon">
-                    <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                      <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/>
-                    </svg>
-                  </div>
+                  <div class="folder-icon">${getFolderIconSvg(f.id)}</div>
                 </div>
                 <div class="folder-stats">
                   <div><div class="folder-stat-lbl">Entries</div><div class="folder-stat-val">${st.count}</div></div>
                   <div><div class="folder-stat-lbl">Total Amount</div><div class="folder-stat-val">${money(st.total)}</div></div>
                   <div><div class="folder-stat-lbl">Receive Amount</div><div class="folder-stat-val" style="color:var(--success);">${money(st.received)}</div></div>
                   <div><div class="folder-stat-lbl">Remaining</div><div class="folder-stat-val" style="color:${st.remaining > 0 ? 'var(--danger)' : 'var(--success)'};">${money(st.remaining)}</div></div>
+                  ${st.refunded > 0 ? `<div style="grid-column:span 2;padding-top:4px;border-top:1px dashed #D8D2C0;display:flex;justify-content:space-between;"><span class="folder-stat-lbl">Total Refunded</span><span class="folder-stat-val" style="margin-top:0;color:var(--refund);">${money(st.refunded)}</span></div>` : ''}
+                </div>
+                <div class="folder-progress-wrap">
+                  <div class="folder-progress-head">
+                    <span>Collection Rate</span>
+                    <span>${st.total > 0 ? pct + '%' : 'Ready'}</span>
+                  </div>
+                  <div class="folder-progress-bar">
+                    <div class="folder-progress-fill" style="width:${st.total > 0 ? pct : 0}%;"></div>
+                  </div>
                 </div>
               </div>
             `;
@@ -1169,10 +1565,15 @@
 
     /* ==================== ROW ACTIONS HELPER ==================== */
     function renderTxActionButtons(t, grp) {
-      const canAddNext = (!t.ParentTxID && grp.groupRemaining > 0);
+      const isRoot = !t.ParentTxID;
+      const canAddNext = (isRoot && grp.groupRemaining > 0);
+      const canRefund = (grp.groupReceived > 0 && t.EntryType !== 'REFUND');
+      const hasSlip = Boolean(t.SlipData || t.SlipNo);
       return `
         <div class="action-stack">
           ${canAddNext ? `<button class="btn btn-gold btn-sm" onclick="openInstallmentModal('${esc(t.TxID)}')">+ Next Pay</button>` : ''}
+          ${canRefund ? `<button class="btn btn-refund btn-sm" onclick="openRefundModal('${esc(t.TxID)}')">Refund</button>` : ''}
+          ${hasSlip ? `<button class="btn btn-slip btn-sm" onclick="openSlipModal('${esc(t.TxID)}')">Slip</button>` : ''}
           <button class="btn btn-primary btn-sm" onclick="downloadSingleTxPdf('${esc(t.TxID)}')">PDF</button>
           <button class="btn btn-outline btn-sm" onclick="printSingleEntry('${esc(t.TxID)}')">Print</button>
           <button class="btn btn-outline btn-sm" onclick="openTxModal('${esc(t.TxID)}')">Edit</button>
@@ -1184,15 +1585,19 @@
     /* ==================== VIEW: INSIDE FOLDER REGISTER ==================== */
     function buildFolderRowsHtml(folderId) {
       const q = STATE.folderSearch.trim().toLowerCase();
+      const cf = STATE.folderCountryFilter.trim().toLowerCase();
       const rows = STATE.transactions
         .filter(t => t.ServiceType === folderId)
         .sort((a, b) => (Number(a.SrNo) || 0) - (Number(b.SrNo) || 0) || a.Date.localeCompare(b.Date))
         .filter(t => {
+          if (cf && (t.Country || '').toLowerCase() !== cf) return false;
           if (!q) return true;
           const c = getCustomer(t.CustomerID);
-          return (c && (c.Name.toLowerCase().includes(q) || c.PassportOrCNIC.toLowerCase().includes(q) || c.Phone.toLowerCase().includes(q))) ||
+          return (c && (c.Name.toLowerCase().includes(q) || c.PassportOrCNIC.toLowerCase().includes(q) || c.Phone.toLowerCase().includes(q) || (c.Email || '').toLowerCase().includes(q))) ||
             (t.PNR || '').toLowerCase().includes(q) ||
             (t.FlightName || '').toLowerCase().includes(q) ||
+            (t.Country || '').toLowerCase().includes(q) ||
+            (t.SlipNo || '').toLowerCase().includes(q) ||
             (t.Description || '').toLowerCase().includes(q) ||
             (t.SrNo || '').toLowerCase().includes(q);
         });
@@ -1200,33 +1605,46 @@
       return rows.length ? rows.map((t, idx) => {
         const c = getCustomer(t.CustomerID);
         const grp = getBookingGroupStats(t);
-        const isInstallment = Boolean(t.ParentTxID);
+        const isInstallment = Boolean(t.ParentTxID) && t.EntryType !== 'REFUND';
+        const isRefund = t.EntryType === 'REFUND' || (Number(t.RefundAmount) || 0) > 0;
+        const rowBg = isRefund ? 'background:#FFF5F6;' : (isInstallment ? 'background:#F4FBF7;' : '');
+
         return `
-          <tr style="${isInstallment ? 'background:#F4FBF7;' : ''}">
-            <td><strong>${esc(t.SrNo || (idx + 1))}</strong>${isInstallment ? '<br><span class="badge badge-paid" style="font-size:9px;">Next</span>' : ''}</td>
+          <tr style="${rowBg}">
             <td>
-              <a href="#" onclick="switchView('customer-detail','${esc(t.CustomerID)}','${esc(folderId)}');return false;" style="color:var(--navy);font-weight:700;">
-                ${esc(c ? c.Name : t.CustomerID)}
-              </a>
-              ${c && c.PassportOrCNIC ? `<br><span style="font-size:10.5px;color:var(--muted);">PP: ${esc(c.PassportOrCNIC)}</span>` : ''}
+              <strong>${esc(t.SrNo || (idx + 1))}</strong>
+              ${isRefund ? '<br><span class="badge badge-refund" style="font-size:9px;margin-top:2px;">Refund</span>' : (isInstallment ? '<br><span class="badge badge-paid" style="font-size:9px;margin-top:2px;">Next Pay</span>' : '')}
             </td>
-            <td><span class="badge badge-gold">${esc(t.PNR || '-')}</span></td>
-            <td>${esc(t.FlightName || '-')}</td>
+            <td style="min-width:165px;">${renderCustomerCellHtml(c, t.CustomerID, folderId)}</td>
+            <td>
+              <span class="badge badge-gold">${esc(t.PNR || '-')}</span>
+              ${t.SlipNo ? `<br><span style="font-size:10px;color:var(--muted);">Slip: <strong>${esc(t.SlipNo)}</strong></span>` : ''}
+            </td>
+            <td style="min-width:140px;">
+              <strong>${esc(t.FlightName || '-')}</strong>
+              ${t.Country ? `<br><span class="badge badge-country" style="font-size:9.5px;margin-top:3px;">${esc(t.Country)}</span>` : ''}
+            </td>
             <td style="white-space:nowrap;"><strong>${esc(t.Date)}</strong><br><span style="font-size:10.5px;color:var(--muted);">${esc(formatTime12(t.Time))}</span></td>
-            <td class="num" style="color:var(--danger);">${t.Debit > 0 ? money(t.Debit) : '-'}</td>
-            <td class="num" style="color:var(--success);">${t.Credit > 0 ? money(t.Credit) : '-'}</td>
+            <td class="num" style="color:var(--danger);font-weight:600;">${t.Debit !== 0 ? money(t.Debit) : '-'}</td>
+            <td class="num" style="color:${isRefund ? 'var(--refund)' : 'var(--success)'};font-weight:600;">
+              ${t.Credit !== 0 ? money(t.Credit) : '-'}
+              ${isRefund ? `<br><span style="font-size:10px;color:var(--refund);">Refunded: ${money(t.RefundAmount)}</span>` : ''}
+            </td>
             <td class="num">
               <span class="badge ${grp.groupRemaining > 0 ? 'badge-due' : 'badge-paid'}">
                 ${grp.groupRemaining > 0 ? money(grp.groupRemaining) : 'Settled'}
               </span>
+              ${grp.groupRefunded > 0 && !isRefund ? `<br><span class="badge badge-refund" style="font-size:9px;margin-top:3px;">Ref: ${money(grp.groupRefunded)}</span>` : ''}
             </td>
-            <td>${esc(t.AccountReceive || '-')}</td>
-            <td>${esc(t.FromAccount || '-')}</td>
-            <td style="min-width:130px;max-width:200px;">${esc(t.Description || '-')}</td>
+            <td>
+              ${esc(t.AccountReceive || '-')}
+              ${t.FromAccount ? `<br><span style="font-size:10.5px;color:var(--muted);">From: ${esc(t.FromAccount)}</span>` : ''}
+            </td>
+            <td style="min-width:145px;max-width:220px;">${esc(t.Description || '-')}</td>
             <td>${renderTxActionButtons(t, grp)}</td>
           </tr>
         `;
-      }).join('') : `<tr><td colspan="12" style="text-align:center;color:var(--muted);padding:32px;">No entries in this folder yet. Click "+ Add Entry" to create one.</td></tr>`;
+      }).join('') : `<tr><td colspan="11" style="text-align:center;color:var(--muted);padding:32px;">No entries in this folder yet. Click "+ Add Entry" to create one.</td></tr>`;
     }
 
     function updateFolderRowsOnly(folderId) {
@@ -1236,7 +1654,14 @@
 
     function renderFolderDetail() {
       const folder = FOLDERS.find(f => f.id === STATE.selectedFolder) || FOLDERS[0];
+      const meta = getFolderMeta(folder.id);
       const st = getFolderStats(folder.id);
+
+      const usedCountries = Array.from(new Set(
+        STATE.transactions
+          .filter(t => t.ServiceType === folder.id && t.Country)
+          .map(t => t.Country.trim())
+      )).sort();
 
       document.getElementById('view-folder-detail').innerHTML = `
         <div class="page-header">
@@ -1246,8 +1671,14 @@
             <p style="color:var(--muted);font-size:12.5px;">${esc(folder.desc)}</p>
           </div>
           <div class="toolbar">
-            <input type="text" id="folderSearchInput" placeholder="Search Name, Passport #, PNR..."
+            <input type="text" id="folderSearchInput" placeholder="Search Name, Passport #, Phone, Gmail, Ref..."
               value="${esc(STATE.folderSearch)}" oninput="STATE.folderSearch=this.value;updateFolderRowsOnly('${esc(folder.id)}');" />
+            ${(folder.id === 'Visit Visa' || usedCountries.length > 0) ? `
+              <select id="folderCountryFilter" onchange="STATE.folderCountryFilter=this.value;updateFolderRowsOnly('${esc(folder.id)}');">
+                <option value="">All Countries</option>
+                ${usedCountries.map(cn => `<option value="${esc(cn)}" ${STATE.folderCountryFilter===cn?'selected':''}>${esc(cn)}</option>`).join('')}
+              </select>
+            ` : ''}
             <button class="btn btn-gold" onclick="openTxModal(null, null, '${esc(folder.id)}')">+ Add Entry</button>
           </div>
         </div>
@@ -1257,6 +1688,7 @@
           <div class="kpi-card"><div class="kpi-label">Total Amount</div><div class="kpi-value">${money(st.total)}</div></div>
           <div class="kpi-card"><div class="kpi-label">Receive Amount</div><div class="kpi-value" style="color:var(--success);">${money(st.received)}</div></div>
           <div class="kpi-card"><div class="kpi-label">Remaining Balance</div><div class="kpi-value" style="color:${st.remaining > 0 ? 'var(--danger)' : 'var(--success)'};">${money(st.remaining)}</div></div>
+          ${st.refunded > 0 ? `<div class="kpi-card" style="border-left-color:var(--refund);"><div class="kpi-label">Total Refunded</div><div class="kpi-value" style="color:var(--refund);">${money(st.refunded)}</div></div>` : ''}
         </div>
 
         <div class="card">
@@ -1264,9 +1696,17 @@
             <table>
               <thead>
                 <tr>
-                  <th>SR#</th><th>Name / Passport #</th><th>PNR</th><th>Flight Name</th><th>Date &amp; Time</th>
-                  <th class="num">Total</th><th class="num">Received</th><th class="num">Remaining</th>
-                  <th>Account Receive</th><th>From Bank</th><th>Description</th><th>Actions</th>
+                  <th>SR#</th>
+                  <th>Customer / Passport / Contact</th>
+                  <th>${esc(meta.refLabel)} / Slip</th>
+                  <th>${esc(meta.detailLabel)} / Country</th>
+                  <th>Date &amp; Time</th>
+                  <th class="num">Total Amount</th>
+                  <th class="num">Receive Amount</th>
+                  <th class="num">Remaining</th>
+                  <th>Account / From</th>
+                  <th>Description</th>
+                  <th>Actions</th>
                 </tr>
               </thead>
               <tbody id="folderRowsBody">${buildFolderRowsHtml(folder.id)}</tbody>
@@ -1278,7 +1718,7 @@
 
     /* ==================== VIEW: DASHBOARD ==================== */
     function renderDashboard() {
-      const { debit: totalDebit, credit: totalCredit, receivable } = STATE.idx.totals;
+      const { debit: totalDebit, credit: totalCredit, refunded: totalRefunded, receivable } = STATE.idx.totals;
       const topBalances = STATE.customers.map(c => ({ ...c, ...getCustomerStats(c.CustomerID) }))
         .sort((a, b) => b.balance - a.balance).slice(0, 6);
       const recentTx = [...STATE.transactions].sort((a, b) => b.CreatedAt.localeCompare(a.CreatedAt)).slice(0, 8);
@@ -1287,7 +1727,7 @@
         <div class="page-header">
           <div>
             <h2>Executive Dashboard</h2>
-            <p style="color:var(--muted);font-size:13px;">Overall agency report &bull; Saved in ${esc(STATE.agencyEmail)}</p>
+            <p style="color:var(--muted);font-size:13px;">Overall agency financial summary &bull; Synced to ${esc(STATE.agencyEmail)}</p>
           </div>
           <div class="toolbar">
             <button class="btn btn-outline" onclick="openCustomerModal()">+ New Customer</button>
@@ -1298,7 +1738,8 @@
         <div class="kpi-grid">
           <div class="kpi-card"><div class="kpi-label">Total Customers</div><div class="kpi-value">${STATE.customers.length}</div></div>
           <div class="kpi-card"><div class="kpi-label">Total Amount</div><div class="kpi-value">${money(totalDebit)}</div></div>
-          <div class="kpi-card"><div class="kpi-label">Receive Amount</div><div class="kpi-value" style="color:var(--success);">${money(totalCredit)}</div></div>
+          <div class="kpi-card"><div class="kpi-label">Net Receive Amount</div><div class="kpi-value" style="color:var(--success);">${money(totalCredit)}</div></div>
+          <div class="kpi-card" style="border-left-color:var(--refund);"><div class="kpi-label">Total Refunded</div><div class="kpi-value" style="color:var(--refund);">${money(totalRefunded)}</div></div>
           <div class="kpi-card"><div class="kpi-label">Total Remaining Due</div><div class="kpi-value" style="color:${receivable > 0 ? 'var(--danger)' : 'var(--success)'};">${money(receivable)}</div></div>
         </div>
 
@@ -1310,14 +1751,14 @@
           <div class="table-wrap">
             <table>
               <thead>
-                <tr><th>Customer</th><th>Passport #</th><th>Phone</th><th class="num">Total Amount</th><th class="num">Receive Amount</th><th class="num">Remaining</th><th>Action</th></tr>
+                <tr><th>Customer</th><th>Passport #</th><th>Phone &amp; Gmail</th><th class="num">Total Amount</th><th class="num">Receive Amount</th><th class="num">Remaining</th><th>Action</th></tr>
               </thead>
               <tbody>
                 ${topBalances.length ? topBalances.map(c => `
                   <tr>
                     <td><strong>${esc(c.Name)}</strong><br><span style="font-size:11px;color:var(--muted);">${esc(c.CustomerID)}</span></td>
                     <td>${esc(c.PassportOrCNIC || '-')}</td>
-                    <td>${esc(c.Phone || '-')}</td>
+                    <td>${esc(c.Phone || '-')}<br><span style="font-size:11px;color:var(--muted);">${esc(c.Email || '-')}</span></td>
                     <td class="num">${money(c.totalDebit)}</td>
                     <td class="num" style="color:var(--success);">${money(c.totalCredit)}</td>
                     <td class="num"><strong>${money(c.balance)}</strong></td>
@@ -1337,22 +1778,26 @@
           <div class="table-wrap">
             <table>
               <thead>
-                <tr><th>Date &amp; Time</th><th>Folder</th><th>Customer</th><th>PNR / Flight</th><th class="num">Total</th><th class="num">Received</th><th>Receipt</th></tr>
+                <tr><th>Date &amp; Time</th><th>Folder</th><th>Customer</th><th>Ref / Details</th><th class="num">Total</th><th class="num">Received</th><th>Receipt</th></tr>
               </thead>
               <tbody>
                 ${recentTx.length ? recentTx.map(t => {
                   const c = getCustomer(t.CustomerID);
+                  const isRef = t.EntryType === 'REFUND' || (Number(t.RefundAmount) || 0) > 0;
                   return `
                     <tr>
                       <td>${esc(t.Date)}<br><span style="font-size:11px;color:var(--muted);">${esc(formatTime12(t.Time))}</span></td>
-                      <td><span class="badge badge-gold">${esc(t.ServiceType)}</span></td>
-                      <td><strong>${esc(c ? c.Name : t.CustomerID)}</strong></td>
+                      <td><span class="badge badge-gold">${esc(t.ServiceType)}</span>${t.Country ? `<br><span class="badge badge-country" style="font-size:9px;margin-top:2px;">${esc(t.Country)}</span>` : ''}</td>
+                      <td><strong>${esc(c ? c.Name : t.CustomerID)}</strong>${c && c.Phone ? `<br><span style="font-size:10.5px;color:var(--muted);">${esc(c.Phone)}</span>` : ''}</td>
                       <td>${esc(t.PNR || '-')} &bull; ${esc(t.FlightName || '-')}</td>
                       <td class="num" style="color:var(--danger);">${money(t.Debit)}</td>
-                      <td class="num" style="color:var(--success);">${money(t.Credit)}</td>
+                      <td class="num" style="color:${isRef ? 'var(--refund)' : 'var(--success)'};">${money(t.Credit)}</td>
                       <td>
-                        <button class="btn btn-primary btn-sm" onclick="downloadSingleTxPdf('${esc(t.TxID)}')">PDF</button>
-                        <button class="btn btn-outline btn-sm" onclick="printSingleEntry('${esc(t.TxID)}')">Print</button>
+                        <div class="action-stack">
+                          ${(t.SlipData || t.SlipNo) ? `<button class="btn btn-slip btn-sm" onclick="openSlipModal('${esc(t.TxID)}')">Slip</button>` : ''}
+                          <button class="btn btn-primary btn-sm" onclick="downloadSingleTxPdf('${esc(t.TxID)}')">PDF</button>
+                          <button class="btn btn-outline btn-sm" onclick="printSingleEntry('${esc(t.TxID)}')">Print</button>
+                        </div>
                       </td>
                     </tr>`;
                 }).join('') : '<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:24px;">No transactions recorded yet.</td></tr>'}
@@ -1368,7 +1813,7 @@
       const q = STATE.custSearch.trim().toLowerCase();
       const rows = STATE.customers
         .map(c => ({ ...c, ...getCustomerStats(c.CustomerID) }))
-        .filter(c => !q || c.Name.toLowerCase().includes(q) || c.PassportOrCNIC.toLowerCase().includes(q) || c.Phone.toLowerCase().includes(q) || c.CustomerID.toLowerCase().includes(q));
+        .filter(c => !q || c.Name.toLowerCase().includes(q) || c.PassportOrCNIC.toLowerCase().includes(q) || c.Phone.toLowerCase().includes(q) || (c.Email || '').toLowerCase().includes(q) || c.CustomerID.toLowerCase().includes(q));
 
       return rows.length ? rows.map(c => {
         const badge = c.balance > 0 ? `<span class="badge badge-due">Due: ${money(c.balance)}</span>`
@@ -1380,7 +1825,7 @@
             <td>${esc(c.Phone || '-')}<br><span style="font-size:11px;color:var(--muted);">${esc(c.Email || 'No email')}</span></td>
             <td class="num">${money(c.totalDebit)}</td>
             <td class="num" style="color:var(--success);">${money(c.totalCredit)}</td>
-            <td class="num">${badge}</td>
+            <td class="num">${badge}${c.totalRefunded > 0 ? `<br><span class="badge badge-refund" style="font-size:9.5px;margin-top:3px;">Ref: ${money(c.totalRefunded)}</span>` : ''}</td>
             <td>
               <div class="action-stack">
                 <button class="btn btn-primary btn-sm" onclick="switchView('customer-detail','${esc(c.CustomerID)}')">Ledger &amp; PDF</button>
@@ -1402,7 +1847,7 @@
         <div class="page-header">
           <h2>Customers &amp; Passports Directory</h2>
           <div class="toolbar">
-            <input type="text" id="custSearch" placeholder="Search Name, Passport #, Phone..." value="${esc(STATE.custSearch)}" oninput="STATE.custSearch=this.value;updateCustomersRowsOnly();" />
+            <input type="text" id="custSearch" placeholder="Search Name, Passport #, Phone, Gmail..." value="${esc(STATE.custSearch)}" oninput="STATE.custSearch=this.value;updateCustomersRowsOnly();" />
             <button class="btn btn-primary" onclick="openCustomerModal()">+ New Customer</button>
           </div>
         </div>
@@ -1410,7 +1855,7 @@
           <div class="table-wrap">
             <table>
               <thead>
-                <tr><th>Customer</th><th>Passport / CNIC</th><th>Contact</th><th class="num">Total Amount</th><th class="num">Receive Amount</th><th class="num">Remaining</th><th>Actions</th></tr>
+                <tr><th>Customer</th><th>Passport / CNIC</th><th>Phone &amp; Gmail</th><th class="num">Total Amount</th><th class="num">Receive Amount</th><th class="num">Remaining</th><th>Actions</th></tr>
               </thead>
               <tbody id="customersRowsBody">${buildCustomersRowsHtml()}</tbody>
             </table>
@@ -1436,7 +1881,7 @@
             <button class="btn btn-outline btn-sm" style="margin-bottom:8px;" onclick="switchView('customers')">&larr; Back to Customers</button>
             <h2>${esc(cust.Name)}</h2>
             <p style="color:var(--muted);font-size:13px;">
-              Passport/CNIC: <strong>${esc(cust.PassportOrCNIC || '-')}</strong> &bull; Phone: ${esc(cust.Phone || '-')} &bull; Email: ${esc(cust.Email || 'Not set')}
+              Passport/CNIC: <strong>${esc(cust.PassportOrCNIC || '-')}</strong> &bull; Phone: <strong>${esc(cust.Phone || '-')}</strong> &bull; Gmail: <strong>${esc(cust.Email || 'Not set')}</strong>
             </p>
           </div>
           <div class="toolbar">
@@ -1450,7 +1895,8 @@
 
         <div class="kpi-grid">
           <div class="kpi-card"><div class="kpi-label">Total Amount</div><div class="kpi-value">${money(stats.totalDebit)}</div></div>
-          <div class="kpi-card"><div class="kpi-label">Receive Amount</div><div class="kpi-value" style="color:var(--success);">${money(stats.totalCredit)}</div></div>
+          <div class="kpi-card"><div class="kpi-label">Net Receive Amount</div><div class="kpi-value" style="color:var(--success);">${money(stats.totalCredit)}</div></div>
+          ${stats.totalRefunded > 0 ? `<div class="kpi-card" style="border-left-color:var(--refund);"><div class="kpi-label">Total Refunded</div><div class="kpi-value" style="color:var(--refund);">${money(stats.totalRefunded)}</div></div>` : ''}
           <div class="kpi-card"><div class="kpi-label">Remaining Balance</div><div class="kpi-value" style="color:${stats.balance > 0 ? 'var(--danger)' : 'var(--success)'};">${money(stats.balance)}</div></div>
         </div>
 
@@ -1471,25 +1917,31 @@
             <table>
               <thead>
                 <tr>
-                  <th>SR#</th><th>Date &amp; Time</th><th>Folder / PNR / Flight</th><th>Account / From</th>
+                  <th>SR#</th><th>Date &amp; Time</th><th>Folder / Ref / Details</th><th>Account / Slip</th>
                   <th>Description</th><th class="num">Total</th><th class="num">Received</th><th class="num">Running Bal</th><th>Actions</th>
                 </tr>
               </thead>
               <tbody>
                 ${filtered.length ? filtered.map((t, idx) => {
                   const grp = getBookingGroupStats(t);
+                  const isRef = t.EntryType === 'REFUND' || (Number(t.RefundAmount) || 0) > 0;
                   return `
-                    <tr>
-                      <td><strong>${esc(t.SrNo || (idx + 1))}</strong></td>
+                    <tr style="${isRef ? 'background:#FFF5F6;' : ''}">
+                      <td><strong>${esc(t.SrNo || (idx + 1))}</strong>${isRef ? '<br><span class="badge badge-refund" style="font-size:9px;">Refund</span>' : ''}</td>
                       <td style="white-space:nowrap;">${esc(t.Date)}<br><span style="font-size:10.5px;color:var(--muted);">${esc(formatTime12(t.Time))}</span></td>
                       <td>
-                        <span class="badge badge-gold">${esc(t.ServiceType)}</span><br>
+                        <span class="badge badge-gold">${esc(t.ServiceType)}</span>
+                        ${t.Country ? `<span class="badge badge-country" style="font-size:9.5px;">${esc(t.Country)}</span>` : ''}<br>
                         <strong>${esc(t.PNR || '-')}</strong> &bull; ${esc(t.FlightName || '-')}
                       </td>
-                      <td>${esc(t.AccountReceive || '-')}<br><span style="font-size:10.5px;color:var(--muted);">From: ${esc(t.FromAccount || '-')}</span></td>
+                      <td>
+                        ${esc(t.AccountReceive || '-')}
+                        <br><span style="font-size:10.5px;color:var(--muted);">From: ${esc(t.FromAccount || '-')}</span>
+                        ${t.SlipNo ? `<br><span style="font-size:10.5px;color:#8A6B11;">Slip: ${esc(t.SlipNo)}</span>` : ''}
+                      </td>
                       <td>${esc(t.Description || '-')}</td>
-                      <td class="num" style="color:var(--danger);">${t.Debit > 0 ? money(t.Debit) : '-'}</td>
-                      <td class="num" style="color:var(--success);">${t.Credit > 0 ? money(t.Credit) : '-'}</td>
+                      <td class="num" style="color:var(--danger);">${t.Debit !== 0 ? money(t.Debit) : '-'}</td>
+                      <td class="num" style="color:${isRef ? 'var(--refund)' : 'var(--success)'};">${t.Credit !== 0 ? money(t.Credit) : '-'}</td>
                       <td class="num"><strong>${money(t.runningBalance)}</strong></td>
                       <td>${renderTxActionButtons(t, grp)}</td>
                     </tr>`;
@@ -1510,32 +1962,33 @@
         .filter(t => {
           const c = getCustomer(t.CustomerID);
           return (!srv || t.ServiceType === srv) &&
-            (!q || (c && (c.Name.toLowerCase().includes(q) || c.PassportOrCNIC.toLowerCase().includes(q))) ||
+            (!q || (c && (c.Name.toLowerCase().includes(q) || c.PassportOrCNIC.toLowerCase().includes(q) || c.Phone.toLowerCase().includes(q) || (c.Email || '').toLowerCase().includes(q))) ||
               (t.PNR || '').toLowerCase().includes(q) ||
               (t.FlightName || '').toLowerCase().includes(q) ||
+              (t.Country || '').toLowerCase().includes(q) ||
+              (t.SlipNo || '').toLowerCase().includes(q) ||
               (t.Description || '').toLowerCase().includes(q));
         });
 
       return rows.length ? rows.map((t, idx) => {
         const c = getCustomer(t.CustomerID);
         const grp = getBookingGroupStats(t);
+        const isRef = t.EntryType === 'REFUND' || (Number(t.RefundAmount) || 0) > 0;
         return `
-          <tr>
-            <td>${esc(t.SrNo || (idx + 1))}</td>
-            <td><span class="badge badge-gold">${esc(t.ServiceType)}</span></td>
-            <td>
-              <a href="#" onclick="switchView('customer-detail','${esc(t.CustomerID)}');return false;" style="color:var(--navy);font-weight:700;">${esc(c ? c.Name : t.CustomerID)}</a>
-              ${c && c.PassportOrCNIC ? `<br><span style="font-size:10.5px;color:var(--muted);">PP: ${esc(c.PassportOrCNIC)}</span>` : ''}
-            </td>
-            <td><strong>${esc(t.PNR || '-')}</strong><br><span style="font-size:10.5px;color:var(--muted);">${esc(t.FlightName || '-')}</span></td>
+          <tr style="${isRef ? 'background:#FFF5F6;' : ''}">
+            <td>${esc(t.SrNo || (idx + 1))}${isRef ? '<br><span class="badge badge-refund" style="font-size:9px;">Refund</span>' : ''}</td>
+            <td><span class="badge badge-gold">${esc(t.ServiceType)}</span>${t.Country ? `<br><span class="badge badge-country" style="font-size:9px;margin-top:2px;">${esc(t.Country)}</span>` : ''}</td>
+            <td style="min-width:165px;">${renderCustomerCellHtml(c, t.CustomerID)}</td>
+            <td><strong>${esc(t.PNR || '-')}</strong><br><span style="font-size:10.5px;color:var(--muted);">${esc(t.FlightName || '-')}</span>${t.SlipNo ? `<br><span style="font-size:10px;color:#8A6B11;">Slip: ${esc(t.SlipNo)}</span>` : ''}</td>
             <td style="white-space:nowrap;">${esc(t.Date)}<br><span style="font-size:10.5px;color:var(--muted);">${esc(formatTime12(t.Time))}</span></td>
-            <td class="num" style="color:var(--danger);">${t.Debit > 0 ? money(t.Debit) : '-'}</td>
-            <td class="num" style="color:var(--success);">${t.Credit > 0 ? money(t.Credit) : '-'}</td>
+            <td class="num" style="color:var(--danger);">${t.Debit !== 0 ? money(t.Debit) : '-'}</td>
+            <td class="num" style="color:${isRef ? 'var(--refund)' : 'var(--success)'};">${t.Credit !== 0 ? money(t.Credit) : '-'}</td>
             <td class="num"><span class="badge ${grp.groupRemaining > 0 ? 'badge-due' : 'badge-paid'}">${grp.groupRemaining > 0 ? money(grp.groupRemaining) : 'Settled'}</span></td>
             <td>${esc(t.AccountReceive || '-')}<br><span style="font-size:10.5px;color:var(--muted);">${esc(t.FromAccount || '-')}</span></td>
+            <td style="min-width:130px;max-width:190px;">${esc(t.Description || '-')}</td>
             <td>${renderTxActionButtons(t, grp)}</td>
           </tr>`;
-      }).join('') : '<tr><td colspan="10" style="text-align:center;color:var(--muted);padding:26px;">No matching entries found.</td></tr>';
+      }).join('') : '<tr><td colspan="11" style="text-align:center;color:var(--muted);padding:26px;">No matching entries found.</td></tr>';
     }
 
     function updateAllTxRowsOnly() {
@@ -1548,7 +2001,7 @@
         <div class="page-header">
           <h2>All Register Entries</h2>
           <div class="toolbar">
-            <input type="text" id="txSearch" placeholder="Search Name, Passport #, PNR..." value="${esc(STATE.txSearch)}" oninput="STATE.txSearch=this.value;updateAllTxRowsOnly();" />
+            <input type="text" id="txSearch" placeholder="Search Name, Passport #, Phone, Gmail, Country..." value="${esc(STATE.txSearch)}" oninput="STATE.txSearch=this.value;updateAllTxRowsOnly();" />
             <select id="txServiceFilter" onchange="STATE.txServiceFilter=this.value;updateAllTxRowsOnly();">
               <option value="">All Folders</option>
               ${FOLDERS.map(f => `<option value="${esc(f.id)}" ${STATE.txServiceFilter===f.id?'selected':''}>${esc(f.label)}</option>`).join('')}
@@ -1560,7 +2013,7 @@
           <div class="table-wrap">
             <table>
               <thead>
-                <tr><th>SR#</th><th>Folder</th><th>Name / PP#</th><th>PNR / Flight</th><th>Date &amp; Time</th><th class="num">Total</th><th class="num">Received</th><th class="num">Remaining</th><th>Account / From</th><th>Actions</th></tr>
+                <tr><th>SR#</th><th>Folder / Country</th><th>Customer / Passport / Contact</th><th>Ref / Details / Slip</th><th>Date &amp; Time</th><th class="num">Total Amount</th><th class="num">Receive Amount</th><th class="num">Remaining</th><th>Account / From</th><th>Description</th><th>Actions</th></tr>
               </thead>
               <tbody id="allTxRowsBody">${buildAllTxRowsHtml()}</tbody>
             </table>
@@ -1576,7 +2029,7 @@
         <div class="page-header">
           <div>
             <h2>Audit History &amp; Deleted Archive</h2>
-            <p style="color:var(--muted);font-size:13px;">Deleted entries can be restored from here at any time</p>
+            <p style="color:var(--muted);font-size:13px;">Deleted entries are safely archived and can be restored at any time</p>
           </div>
         </div>
 
@@ -1669,7 +2122,7 @@
             <form id="settingsForm">
               <div class="form-group">
                 <label>Agency Tagline</label>
-                <input type="text" id="setTagline" value="${esc(STATE.settings.TAGLINE || '')}" />
+                <input type="text" id="setTagline" value="${esc(cleanTagline(STATE.settings.TAGLINE))}" />
               </div>
               <div class="grid-2">
                 <div class="form-group">
@@ -1736,7 +2189,7 @@
         e.preventDefault();
         const btn = document.getElementById('settingsSubmitBtn');
         const payload = {
-          TAGLINE: document.getElementById('setTagline').value.trim(),
+          TAGLINE: cleanTagline(document.getElementById('setTagline').value),
           CURRENCY: document.getElementById('setCurrency').value,
           OFFICE_PHONE: document.getElementById('setPhone').value.trim(),
           OFFICE_ADDRESS: document.getElementById('setAddress').value.trim()
@@ -1826,6 +2279,121 @@
       toast('Default Agency Crest selected! Click Save below.');
     }
 
+    /* ==================== SLIP IMAGE UPLOAD & VIEWER ==================== */
+    function handleSlipUpload(event, scope) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (ev) {
+        const img = new Image();
+        img.onload = function () {
+          const maxDim = 680;
+          let w = img.width, h = img.height;
+          if (w > h && w > maxDim) { h = Math.round(h * maxDim / w); w = maxDim; }
+          else if (h > maxDim) { w = Math.round(w * maxDim / h); h = maxDim; }
+          const canvas = document.createElement('canvas');
+          canvas.width = w; canvas.height = h;
+          canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+
+          let quality = 0.75;
+          let dataUrl = canvas.toDataURL('image/jpeg', quality);
+          while (dataUrl.length > 44000 && quality > 0.35) {
+            quality -= 0.1;
+            dataUrl = canvas.toDataURL('image/jpeg', quality);
+          }
+          if (dataUrl.length > 45000) {
+            toast('Slip image is too detailed. Please pick a clearer/smaller crop.');
+            return;
+          }
+
+          STATE.slipDrafts[scope] = dataUrl;
+          document.getElementById(scope + 'SlipPreviewImg').src = dataUrl;
+          document.getElementById(scope + 'SlipPreviewBox').style.display = 'flex';
+          toast('Payment slip attached!');
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearSlipUpload(scope) {
+      STATE.slipDrafts[scope] = '';
+      const fileInput = document.getElementById(scope + 'SlipFile');
+      if (fileInput) fileInput.value = '';
+      document.getElementById(scope + 'SlipPreviewImg').src = '';
+      document.getElementById(scope + 'SlipPreviewBox').style.display = 'none';
+    }
+
+    function setSlipPreviewState(scope, dataUrl) {
+      STATE.slipDrafts[scope] = dataUrl;
+      const fileInput = document.getElementById(scope + 'SlipFile');
+      if (fileInput) fileInput.value = '';
+      const box = document.getElementById(scope + 'SlipPreviewBox');
+      const img = document.getElementById(scope + 'SlipPreviewImg');
+      if (dataUrl) {
+        img.src = dataUrl;
+        box.style.display = 'flex';
+      } else {
+        img.src = '';
+        box.style.display = 'none';
+      }
+    }
+
+    function openSlipModal(txId) {
+      const tx = STATE.transactions.find(t => t.TxID === txId);
+      if (!tx) return;
+      const c = getCustomer(tx.CustomerID);
+      document.getElementById('slipModalTitle').textContent = 'Payment Slip • SR #' + (tx.SrNo || '-');
+      document.getElementById('slipModalMeta').innerHTML = `
+        <strong>Customer:</strong> ${esc(c ? c.Name : tx.CustomerID)} &bull;
+        <strong>Folder:</strong> ${esc(tx.ServiceType)}<br>
+        <strong>Slip #:</strong> ${esc(tx.SlipNo || 'Not numbered')} &bull;
+        <strong>Date:</strong> ${esc(tx.Date)} ${esc(formatTime12(tx.Time))} &bull;
+        <strong>Account:</strong> ${esc(tx.AccountReceive || '-')}
+      `;
+
+      const body = document.getElementById('slipModalBody');
+      const printBtn = document.getElementById('slipPrintBtn');
+      const dlLink = document.getElementById('slipDownloadLink');
+
+      if (tx.SlipData) {
+        body.innerHTML = `<img src="${tx.SlipData}" alt="Payment Slip" style="max-width:100%;max-height:60vh;border-radius:8px;border:1px solid #CBD5E1;" />`;
+        printBtn.style.display = 'inline-flex';
+        printBtn.onclick = () => printSlipImage(tx);
+        dlLink.style.display = 'inline-flex';
+        dlLink.href = tx.SlipData;
+        dlLink.download = 'Slip_SR' + (tx.SrNo || '1') + '.jpg';
+      } else {
+        body.innerHTML = `
+          <div style="padding:24px;color:var(--muted);font-size:13px;">
+            Slip Reference recorded: <strong>${esc(tx.SlipNo)}</strong><br><br>
+            No slip photo uploaded for this entry yet. Click <strong>Edit</strong> on this entry to attach a slip image.
+          </div>`;
+        printBtn.style.display = 'none';
+        dlLink.style.display = 'none';
+      }
+      openModal('slipModal');
+    }
+
+    function printSlipImage(tx) {
+      const c = getCustomer(tx.CustomerID) || { Name: tx.CustomerID };
+      const frame = document.getElementById('printFrame');
+      const doc = frame.contentWindow.document;
+      doc.open();
+      doc.write(`
+        <!DOCTYPE html><html><head><title>Slip SR #${esc(tx.SrNo)}</title></head>
+        <body style="font-family:Arial,sans-serif;padding:24px;text-align:center;">
+          <h2 style="margin-bottom:4px;">${esc(STATE.agencyName)}</h2>
+          <p style="color:#475569;font-size:13px;margin-top:0;">
+            Customer: <strong>${esc(c.Name)}</strong> | SR #${esc(tx.SrNo)} | Slip #: ${esc(tx.SlipNo || '-')} | ${esc(tx.Date)}
+          </p>
+          <img src="${tx.SlipData}" style="max-width:100%;max-height:80vh;border:1px solid #CBD5E1;border-radius:8px;" />
+        </body></html>
+      `);
+      doc.close();
+      setTimeout(() => { frame.contentWindow.focus(); frame.contentWindow.print(); }, 250);
+    }
+
     /* ==================== MODALS & FAST MUTATIONS ==================== */
     function openModal(id) { document.getElementById(id).classList.add('open'); }
     function closeModal(id) { document.getElementById(id).classList.remove('open'); }
@@ -1892,10 +2460,39 @@
       }
     });
 
-    function toggleQuickCustomerBox() {
-      const isNew = (document.getElementById('txCustomerId').value === '__NEW__');
-      document.getElementById('quickCustomerBox').style.display = isNew ? 'block' : 'none';
+    function applyFolderFieldLabels() {
+      const folderId = document.getElementById('txService').value;
+      const meta = getFolderMeta(folderId);
+      document.getElementById('txPnrLabel').textContent = meta.refLabel;
+      document.getElementById('txPnr').placeholder = meta.refPlaceholder;
+      document.getElementById('txFlightLabel').textContent = meta.detailLabel;
+      document.getElementById('txFlightName').placeholder = meta.detailPlaceholder;
+      document.getElementById('txCountryLabel').textContent = meta.countryLabel;
+      const countryInput = document.getElementById('txCountry');
+      if (folderId === 'KSA Visa' && !countryInput.value) {
+        countryInput.value = 'Saudi Arabia';
+      }
+    }
+
+    function onTxCustomerChange() {
+      const cid = document.getElementById('txCustomerId').value;
+      const isNew = (cid === '__NEW__');
+      document.getElementById('newCustNameRow').style.display = isNew ? 'block' : 'none';
       document.getElementById('quickCustName').required = isNew;
+      document.getElementById('custBoxHeading').textContent = isNew
+        ? '+ New Customer Details'
+        : 'Customer Passport, Phone & Gmail (Verify or Update Directly)';
+
+      if (isNew) {
+        document.getElementById('txCustPassport').value = '';
+        document.getElementById('txCustPhone').value = '';
+        document.getElementById('txCustEmail').value = '';
+      } else {
+        const c = getCustomer(cid);
+        document.getElementById('txCustPassport').value = c ? (c.PassportOrCNIC || '') : '';
+        document.getElementById('txCustPhone').value = c ? (c.Phone || '') : '';
+        document.getElementById('txCustEmail').value = c ? (c.Email || '') : '';
+      }
     }
 
     function updateRemainingPreview() {
@@ -1927,14 +2524,17 @@
         document.getElementById('txService').value = t.ServiceType || 'Airline Ticket';
         document.getElementById('txPnr').value = t.PNR || '';
         document.getElementById('txFlightName').value = t.FlightName || '';
+        document.getElementById('txCountry').value = t.Country || '';
         document.getElementById('txDate').value = t.Date || todayISO();
         document.getElementById('txTime').value = t.Time || nowTimeHHMM();
         document.getElementById('txDebit').value = t.Debit;
         document.getElementById('txCredit').value = t.Credit;
         document.getElementById('txAccountReceive').value = t.AccountReceive || '';
         document.getElementById('txFromAccount').value = t.FromAccount || '';
+        document.getElementById('txSlipNo').value = t.SlipNo || '';
         document.getElementById('txDesc').value = t.Description || '';
         document.getElementById('txEditReason').value = '';
+        setSlipPreviewState('tx', t.SlipData || '');
       } else {
         document.getElementById('txForm').reset();
         document.getElementById('txId').value = '';
@@ -1949,8 +2549,10 @@
         if (preselectedCustomerId) select.value = preselectedCustomerId;
         else if (STATE.customers.length > 0) select.value = STATE.customers[0].CustomerID;
         else select.value = '__NEW__';
+        setSlipPreviewState('tx', '');
       }
-      toggleQuickCustomerBox();
+      applyFolderFieldLabels();
+      onTxCustomerChange();
       updateRemainingPreview();
       openModal('txModal');
     }
@@ -1958,24 +2560,36 @@
     document.getElementById('txForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const id = document.getElementById('txId').value;
+      const cid = document.getElementById('txCustomerId').value;
       const btn = document.getElementById('txSubmitBtn');
+
+      const passportVal = document.getElementById('txCustPassport').value.trim();
+      const phoneVal = document.getElementById('txCustPhone').value.trim();
+      const emailVal = document.getElementById('txCustEmail').value.trim();
+
       const payload = {
         TxID: id,
         SrNo: document.getElementById('txSrNo').value.trim(),
-        CustomerID: document.getElementById('txCustomerId').value,
+        CustomerID: cid,
         NewCustomerName: document.getElementById('quickCustName').value.trim(),
-        NewCustomerPassport: document.getElementById('quickCustPassport').value.trim(),
-        NewCustomerPhone: document.getElementById('quickCustPhone').value.trim(),
-        NewCustomerEmail: document.getElementById('quickCustEmail').value.trim(),
+        NewCustomerPassport: passportVal,
+        NewCustomerPhone: phoneVal,
+        NewCustomerEmail: emailVal,
+        CustomerPassport: passportVal,
+        CustomerPhone: phoneVal,
+        CustomerEmail: emailVal,
         ServiceType: document.getElementById('txService').value,
         PNR: document.getElementById('txPnr').value.trim(),
         FlightName: document.getElementById('txFlightName').value.trim(),
+        Country: document.getElementById('txCountry').value.trim(),
         Date: document.getElementById('txDate').value,
         Time: document.getElementById('txTime').value,
         Debit: Number(document.getElementById('txDebit').value) || 0,
         Credit: Number(document.getElementById('txCredit').value) || 0,
         AccountReceive: document.getElementById('txAccountReceive').value.trim(),
         FromAccount: document.getElementById('txFromAccount').value.trim(),
+        SlipNo: document.getElementById('txSlipNo').value.trim(),
+        SlipData: STATE.slipDrafts.tx !== undefined ? STATE.slipDrafts.tx : undefined,
         Description: document.getElementById('txDesc').value.trim(),
         EditReason: document.getElementById('txEditReason').value.trim()
       };
@@ -1985,6 +2599,10 @@
       try {
         const res = await apiCall(id ? 'updateTransaction' : 'addTransaction', { token: STATE.token, payload });
         if (res.newCustomer) STATE.customers.push(res.newCustomer);
+        if (res.updatedCustomer) {
+          const cIdx = STATE.customers.findIndex(c => c.CustomerID === res.updatedCustomer.CustomerID);
+          if (cIdx !== -1) STATE.customers[cIdx] = res.updatedCustomer;
+        }
         if (res.transaction) {
           if (id) {
             const idx = STATE.transactions.findIndex(t => t.TxID === id);
@@ -2012,14 +2630,16 @@
       if (!tx) return;
       const c = getCustomer(tx.CustomerID);
       const grp = getBookingGroupStats(tx);
+      const meta = getFolderMeta(tx.ServiceType);
       STATE.instCurrentRemaining = grp.groupRemaining;
 
       document.getElementById('installmentForm').reset();
+      setSlipPreviewState('inst', '');
       document.getElementById('instParentId').value = grp.rootId;
       document.getElementById('instSummaryBox').innerHTML = `
         <strong>Customer:</strong> ${esc(c ? c.Name : tx.CustomerID)} &bull;
-        <strong>PNR:</strong> ${esc(tx.PNR || '-')} &bull;
-        <strong>Flight:</strong> ${esc(tx.FlightName || tx.ServiceType)}<br>
+        <strong>${esc(meta.refLabel)}:</strong> ${esc(tx.PNR || '-')} &bull;
+        <strong>${esc(meta.detailLabel)}:</strong> ${esc(tx.FlightName || tx.ServiceType)}<br>
         <strong>Total Bill:</strong> ${money(grp.groupTotal)} &nbsp;|&nbsp;
         <strong>Already Received:</strong> ${money(grp.groupReceived)} &nbsp;|&nbsp;
         <strong>Remaining Due:</strong> ${money(grp.groupRemaining)}
@@ -2046,6 +2666,8 @@
         Time: document.getElementById('instTime').value,
         AccountReceive: document.getElementById('instAccountReceive').value.trim(),
         FromAccount: document.getElementById('instFromAccount').value.trim(),
+        SlipNo: document.getElementById('instSlipNo').value.trim(),
+        SlipData: STATE.slipDrafts.inst || '',
         Description: document.getElementById('instDesc').value.trim()
       };
       btn.disabled = true;
@@ -2065,6 +2687,83 @@
       finally {
         btn.disabled = false;
         btn.textContent = 'Save Next Payment';
+        setBusy(false);
+      }
+    });
+
+    /* ==================== PAYMENT REFUND ==================== */
+    function openRefundModal(txId) {
+      const tx = STATE.transactions.find(t => t.TxID === txId);
+      if (!tx) return;
+      const c = getCustomer(tx.CustomerID);
+      const grp = getBookingGroupStats(tx);
+      const meta = getFolderMeta(tx.ServiceType);
+      STATE.refundGroupStats = grp;
+
+      document.getElementById('refundForm').reset();
+      setSlipPreviewState('refund', '');
+      document.getElementById('refundParentId').value = grp.rootId;
+      document.getElementById('refundSummaryBox').innerHTML = `
+        <strong>Customer:</strong> ${esc(c ? c.Name : tx.CustomerID)} &bull;
+        <strong>${esc(meta.refLabel)}:</strong> ${esc(tx.PNR || '-')} &bull;
+        <strong>Folder:</strong> ${esc(tx.ServiceType)}<br>
+        <strong>Booking Total:</strong> ${money(grp.groupTotal)} &nbsp;|&nbsp;
+        <strong>Net Received:</strong> ${money(grp.groupReceived)} &nbsp;|&nbsp;
+        <strong>Already Refunded:</strong> ${money(grp.groupRefunded)} &nbsp;|&nbsp;
+        <strong>Remaining:</strong> ${money(grp.groupRemaining)}
+      `;
+      document.getElementById('refundAmount').value = grp.groupReceived > 0 ? grp.groupReceived : '';
+      document.getElementById('refundAmount').max = grp.groupReceived;
+      document.getElementById('refundDate').value = todayISO();
+      document.getElementById('refundTime').value = nowTimeHHMM();
+      updateRefundPreview();
+      openModal('refundModal');
+    }
+
+    function updateRefundPreview() {
+      const amt = Number(document.getElementById('refundAmount').value) || 0;
+      const mode = document.getElementById('refundMode').value;
+      const gst = STATE.refundGroupStats;
+      const netAfter = gst.groupReceived - amt;
+      const remAfter = (mode === 'CANCEL_SETTLE')
+        ? (gst.groupTotal - amt) - netAfter
+        : gst.groupTotal - netAfter;
+      document.getElementById('refundNetAfter').textContent = money(netAfter);
+      document.getElementById('refundRemainingAfter').textContent = money(remAfter);
+    }
+
+    document.getElementById('refundForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('refundSubmitBtn');
+      const payload = {
+        ParentTxID: document.getElementById('refundParentId').value,
+        RefundMode: document.getElementById('refundMode').value,
+        RefundAmount: Number(document.getElementById('refundAmount').value) || 0,
+        Date: document.getElementById('refundDate').value,
+        Time: document.getElementById('refundTime').value,
+        AccountReceive: document.getElementById('refundAccountReceive').value.trim(),
+        FromAccount: document.getElementById('refundFromAccount').value.trim(),
+        SlipNo: document.getElementById('refundSlipNo').value.trim(),
+        SlipData: STATE.slipDrafts.refund || '',
+        Description: document.getElementById('refundDesc').value.trim()
+      };
+      btn.disabled = true;
+      btn.textContent = 'Processing Refund...';
+      setBusy(true);
+      try {
+        const res = await apiCall('addRefundTransaction', { token: STATE.token, payload });
+        if (res.transaction) {
+          STATE.transactions.push(res.transaction);
+          rebuildIndexes();
+          saveLocalCache();
+          renderCurrentView();
+        }
+        closeModal('refundModal');
+        toast('Refund recorded and ledger updated!');
+      } catch (err) { toast('Refund Error: ' + err.message); }
+      finally {
+        btn.disabled = false;
+        btn.textContent = 'Confirm & Save Refund';
         setBusy(false);
       }
     });
@@ -2180,6 +2879,7 @@
       if (!tx) return;
       const cust = getCustomer(tx.CustomerID) || { Name: tx.CustomerID, PassportOrCNIC: '-', Phone: '-', Email: '-' };
       const grp = getBookingGroupStats(tx);
+      const meta = getFolderMeta(tx.ServiceType);
       const logoHtml = STATE.settings.LOGO_DATA
         ? `<img src="${STATE.settings.LOGO_DATA}" style="width:54px;height:54px;border-radius:8px;border:1.5px solid #C9A227;object-fit:cover;" />`
         : `<div style="width:48px;height:48px;border-radius:50%;border:2px solid #C9A227;background:#1C2541;color:#C9A227;text-align:center;line-height:48px;font-weight:bold;font-size:16px;">GI</div>`;
@@ -2187,13 +2887,13 @@
       const html = `
         <!DOCTYPE html><html><head><title>Receipt SR #${esc(tx.SrNo)}</title>
         <style>
-          body{font-family:Arial,sans-serif;color:#1E293B;padding:24px;margin:0;}
+          body{font-family:Arial,sans-serif;color:#1E293B;padding:24px;margin:0;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
           .hdr{background:#0B132B;color:#fff;padding:18px 22px;border-radius:8px;display:flex;justify-content:space-between;align-items:center;border-bottom:4px solid #C9A227;}
           .box{border:1px solid #CBD5E1;border-radius:8px;padding:14px 16px;margin-top:16px;background:#FAF8F5;}
           table{width:100%;border-collapse:collapse;margin-top:16px;}
           th{background:#0B132B;color:#E5C158;padding:9px;text-align:left;font-size:12px;}
           td{padding:9px;border-bottom:1px solid #E2E8F0;font-size:13px;}
-          .sum{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px;}
+          .sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:16px;}
           .sc{border:1px solid #CBD5E1;border-radius:8px;padding:10px;text-align:center;background:#FBF7EB;}
           .sl{font-size:10px;color:#64748B;text-transform:uppercase;}
           .sv{font-size:15px;font-weight:bold;margin-top:4px;color:#0B132B;}
@@ -2220,12 +2920,13 @@
             <div style="font-size:10px;color:#64748B;text-transform:uppercase;">Passenger / Customer</div>
             <div style="font-size:16px;font-weight:bold;margin-top:2px;">${esc(cust.Name)}</div>
             <div style="font-size:12px;margin-top:3px;">Passport/CNIC: <strong>${esc(cust.PassportOrCNIC || '-')}</strong></div>
-            <div style="font-size:12px;margin-top:2px;">Phone: ${esc(cust.Phone || '-')}</div>
+            <div style="font-size:12px;margin-top:2px;">Phone: ${esc(cust.Phone || '-')} | Email: ${esc(cust.Email || '-')}</div>
           </div>
           <div style="font-size:12.5px;">
-            <div><strong>Folder:</strong> ${esc(tx.ServiceType)}</div>
-            <div style="margin-top:4px;"><strong>PNR / Ref:</strong> ${esc(tx.PNR || '-')}</div>
-            <div style="margin-top:4px;"><strong>Flight / Package:</strong> ${esc(tx.FlightName || '-')}</div>
+            <div><strong>Folder:</strong> ${esc(tx.ServiceType)} ${tx.Country ? '(' + esc(tx.Country) + ')' : ''}</div>
+            <div style="margin-top:4px;"><strong>${esc(meta.refLabel)}:</strong> ${esc(tx.PNR || '-')}</div>
+            <div style="margin-top:4px;"><strong>${esc(meta.detailLabel)}:</strong> ${esc(tx.FlightName || '-')}</div>
+            ${tx.SlipNo ? `<div style="margin-top:4px;"><strong>Slip #:</strong> ${esc(tx.SlipNo)}</div>` : ''}
             <div style="margin-top:4px;"><strong>Date &amp; Time:</strong> ${esc(tx.Date)} &bull; ${esc(formatTime12(tx.Time))}</div>
           </div>
         </div>
@@ -2236,9 +2937,9 @@
         </table>
 
         <div class="sum">
-          <div class="sc"><div class="sl">This Entry Total</div><div class="sv">${money(tx.Debit)}</div></div>
-          <div class="sc"><div class="sl">This Entry Received</div><div class="sv" style="color:#065F46;">${money(tx.Credit)}</div></div>
-          <div class="sc"><div class="sl">Total Booking Paid</div><div class="sv" style="color:#065F46;">${money(grp.groupReceived)}</div></div>
+          <div class="sc"><div class="sl">Booking Total</div><div class="sv">${money(grp.groupTotal)}</div></div>
+          <div class="sc"><div class="sl">Net Received</div><div class="sv" style="color:#065F46;">${money(grp.groupReceived)}</div></div>
+          ${grp.groupRefunded > 0 ? `<div class="sc"><div class="sl">Total Refunded</div><div class="sv" style="color:#9F1239;">${money(grp.groupRefunded)}</div></div>` : ''}
           <div class="sc"><div class="sl">Booking Remaining</div><div class="sv" style="color:${grp.groupRemaining > 0 ? '#991B1B' : '#065F46'};">${money(grp.groupRemaining)}</div></div>
         </div>
 
@@ -2320,6 +3021,7 @@
         `Ledger Summary for *${cust.Name}*` + (cust.PassportOrCNIC ? ` (PP: ${cust.PassportOrCNIC})` : '') + `\n\n` +
         `Total Amount: ${money(stats.totalDebit)}\n` +
         `Receive Amount: ${money(stats.totalCredit)}\n` +
+        (stats.totalRefunded > 0 ? `Refunded: ${money(stats.totalRefunded)}\n` : '') +
         `*Remaining Balance: ${money(stats.balance)}*\n\n` +
         `Thank you for travelling with us.`
       );
