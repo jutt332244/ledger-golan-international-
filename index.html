@@ -314,6 +314,7 @@
       </div>
       <div class="topbar-actions">
         <button class="btn btn-gold btn-sm" onclick="openTxModal()">+ Quick Entry</button>
+        <button class="btn btn-outline btn-sm" onclick="downloadFullLedgerPdfBackup()">Backup PDF</button>
         <button class="btn btn-outline btn-sm" onclick="switchView('settings')">Settings</button>
         <button class="btn btn-outline btn-sm" onclick="refreshData()">Refresh</button>
         <button class="btn btn-outline btn-sm" onclick="handleLogout()">Logout</button>
@@ -1508,7 +1509,7 @@
         <div class="page-header">
           <div>
             <h2>System Settings &amp; Luxury Branding</h2>
-            <p style="color:var(--muted);font-size:13px;">Logo, Username/Password, Currency, Office Info aur Gmail Backup</p>
+            <p style="color:var(--muted);font-size:13px;">Logo, Username/Password, Currency, Office Info aur Ledger PDF Backup</p>
           </div>
         </div>
 
@@ -1577,13 +1578,15 @@
             </div>
 
             <div class="card" style="padding:22px;margin-bottom:0;">
-              <h3 style="margin-bottom:8px;color:var(--navy);">Backend Database &amp; Backup</h3>
+              <h3 style="margin-bottom:8px;color:var(--navy);">Backend Database &amp; Ledger PDF Backup</h3>
               <p style="font-size:12.5px;color:var(--muted);margin-bottom:14px;">
                 Tamam data <strong>${esc(STATE.agencyEmail)}</strong> ke Google Drive Sheet me save hai.
+                Backup bilkul Ledger format me PDF nikalta hai.
               </p>
               <div style="display:flex;gap:10px;flex-wrap:wrap;">
                 ${STATE.spreadsheetUrl ? `<a href="${esc(STATE.spreadsheetUrl)}" target="_blank" class="btn btn-outline">Open Google Sheet</a>` : ''}
-                <button class="btn btn-primary" onclick="triggerBackupEmail()">Email Full CSV Backup</button>
+                <button class="btn btn-gold" onclick="downloadFullLedgerPdfBackup()">Download / Print Ledger PDF Backup</button>
+                <button class="btn btn-primary" onclick="triggerBackupEmail()">Email Full Ledger PDF Backup</button>
               </div>
             </div>
           </div>
@@ -2071,10 +2074,173 @@
     async function triggerBackupEmail() {
       showLoader(true);
       try {
-        const res = await apiCall('sendBackupToAdminEmail', { token: STATE.token });
-        toast('Full backup emailed to ' + res.sentTo);
+        const res = await apiCall('sendBackupToAdminEmail', { token: STATE.token, format: 'pdf' });
+        toast('Ledger PDF backup emailed to ' + res.sentTo);
       } catch (err) { toast('Backup Error: ' + err.message); }
       finally { showLoader(false); }
+    }
+
+    /* ==================== FULL LEDGER PDF BACKUP (DIRECT PDF / PRINT) ==================== */
+    async function downloadFullLedgerPdfBackup() {
+      showLoader(true);
+      try {
+        const res = await apiCall('generateFullLedgerPdfBase64', { token: STATE.token });
+        if (res && res.base64) {
+          downloadBase64Pdf(res.base64, res.fileName || ('Golan_Ledger_Backup_' + todayISO() + '.pdf'));
+          toast('Full Ledger PDF Backup downloaded!');
+          return;
+        }
+      } catch (e) {
+        // Fallback to instant Ledger Print/Save-as-PDF if backend action is not added yet
+      } finally {
+        showLoader(false);
+      }
+      printFullLedgerBackup();
+    }
+
+    function buildFullLedgerBackupHtml() {
+      const totalDebit = STATE.transactions.reduce((s, t) => s + t.Debit, 0);
+      const totalCredit = STATE.transactions.reduce((s, t) => s + t.Credit, 0);
+      const totalDue = totalDebit - totalCredit;
+      const generatedAt = todayISO() + ' ' + formatTime12(nowTimeHHMM());
+
+      const logoHtml = STATE.settings.LOGO_DATA
+        ? `<img src="${STATE.settings.LOGO_DATA}" style="width:52px;height:52px;border-radius:10px;border:1.5px solid #C9A227;object-fit:cover;" />`
+        : `<div style="width:48px;height:48px;border-radius:10px;border:2px solid #C9A227;background:#1C2541;color:#E5C158;text-align:center;line-height:48px;font-weight:bold;font-size:16px;">GI</div>`;
+
+      const folderRows = FOLDERS.map(f => {
+        const st = getFolderStats(f.id);
+        return `
+          <tr>
+            <td><strong>${esc(f.label)}</strong></td>
+            <td class="num">${st.count}</td>
+            <td class="num">${money(st.total)}</td>
+            <td class="num" style="color:#065F46;">${money(st.received)}</td>
+            <td class="num" style="color:${st.remaining > 0 ? '#991B1B' : '#065F46'};"><strong>${money(st.remaining)}</strong></td>
+          </tr>
+        `;
+      }).join('');
+
+      const customerSections = STATE.customers.map(cust => {
+        const st = getCustomerStats(cust.CustomerID);
+        const rowsHtml = st.txs.length ? st.txs.map((t, idx) => `
+          <tr>
+            <td>${esc(t.SrNo || (idx + 1))}</td>
+            <td style="white-space:nowrap;">${esc(t.Date)}<br><span style="color:#64748B;font-size:9px;">${esc(formatTime12(t.Time))}</span></td>
+            <td>${esc(t.ServiceType)}</td>
+            <td><strong>${esc(t.PNR || '-')}</strong><br><span style="color:#64748B;font-size:9px;">${esc(t.FlightName || '-')}</span></td>
+            <td>${esc(t.AccountReceive || '-')}<br><span style="color:#64748B;font-size:9px;">From: ${esc(t.FromAccount || '-')}</span></td>
+            <td>${esc(t.Description || '-')}</td>
+            <td class="num" style="color:#991B1B;">${t.Debit > 0 ? money(t.Debit) : '-'}</td>
+            <td class="num" style="color:#065F46;">${t.Credit > 0 ? money(t.Credit) : '-'}</td>
+            <td class="num"><strong>${money(t.runningBalance)}</strong></td>
+          </tr>
+        `).join('') : `<tr><td colspan="9" style="text-align:center;color:#64748B;font-style:italic;">Koi transaction maujood nahi hai.</td></tr>`;
+
+        return `
+          <div class="cust-block">
+            <div class="cust-head">
+              <div>
+                <strong>${esc(cust.Name)}</strong> <span style="color:#E5C158;">(${esc(cust.CustomerID)})</span>
+                <div style="font-size:10px;color:#CBD5E1;margin-top:2px;">
+                  Passport/CNIC: ${esc(cust.PassportOrCNIC || '-')} &bull;
+                  Phone: ${esc(cust.Phone || '-')} &bull;
+                  Email: ${esc(cust.Email || '-')}
+                </div>
+              </div>
+              <div style="text-align:right;font-size:10.5px;">
+                Total: ${money(st.totalDebit)} &nbsp;|&nbsp;
+                Received: ${money(st.totalCredit)} &nbsp;|&nbsp;
+                <span style="color:#E5C158;font-weight:bold;">Remaining: ${money(st.balance)}</span>
+              </div>
+            </div>
+            <table>
+              <thead>
+                <tr>
+                  <th>SR#</th>
+                  <th>Date &amp; Time</th>
+                  <th>Folder</th>
+                  <th>PNR / Flight</th>
+                  <th>Account / From</th>
+                  <th>Description</th>
+                  <th class="num">Total</th>
+                  <th class="num">Received</th>
+                  <th class="num">Running Bal</th>
+                </tr>
+              </thead>
+              <tbody>${rowsHtml}</tbody>
+            </table>
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <!DOCTYPE html><html><head><title>GOLAN Ledger Backup ${esc(todayISO())}</title>
+        <style>
+          @page { size: A4 landscape; margin: 10mm; }
+          * { box-sizing: border-box; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+          body { font-family: Arial, Helvetica, sans-serif; color: #1E293B; margin: 0; padding: 12px; font-size: 10.5px; }
+          .hdr { background: #0B132B; color: #fff; padding: 14px 18px; border-radius: 8px; border-bottom: 4px solid #C9A227; display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+          .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
+          .kpi { background: #FBF7EB; border: 1px solid #E7D28B; border-left: 4px solid #C9A227; border-radius: 6px; padding: 8px 10px; }
+          .kpi-l { font-size: 9px; text-transform: uppercase; color: #64748B; font-weight: bold; }
+          .kpi-v { font-size: 14px; font-weight: bold; color: #0B132B; margin-top: 3px; }
+          .sec-title { font-size: 13px; font-weight: bold; color: #0B132B; border-left: 4px solid #C9A227; padding-left: 8px; margin: 14px 0 8px; }
+          .cust-block { border: 1px solid #CBD5E1; border-radius: 8px; overflow: hidden; margin-bottom: 14px; page-break-inside: avoid; }
+          .cust-head { background: #0B132B; color: #fff; padding: 8px 12px; display: flex; justify-content: space-between; align-items: center; }
+          table { width: 100%; border-collapse: collapse; font-size: 10px; }
+          th { background: #1C2541; color: #E5C158; padding: 6px 7px; text-align: left; font-size: 9.5px; text-transform: uppercase; }
+          td { padding: 6px 7px; border-bottom: 1px solid #E2E8F0; vertical-align: top; }
+          tr:nth-child(even) td { background: #FAF8F5; }
+          .num { text-align: right; white-space: nowrap; }
+        </style></head><body>
+          <div class="hdr">
+            <div style="display:flex;align-items:center;gap:12px;">
+              ${logoHtml}
+              <div>
+                <div style="font-size:9.5px;letter-spacing:1.8px;color:#E5C158;">COMPLETE LEDGER DATABASE BACKUP</div>
+                <div style="font-size:18px;font-weight:bold;">${esc(STATE.agencyName)}</div>
+                <div style="font-size:10px;color:#CBD5E1;">${esc(STATE.agencyEmail)}${STATE.settings.OFFICE_PHONE ? ' | ' + esc(STATE.settings.OFFICE_PHONE) : ''}${STATE.settings.OFFICE_ADDRESS ? ' | ' + esc(STATE.settings.OFFICE_ADDRESS) : ''}</div>
+              </div>
+            </div>
+            <div style="text-align:right;font-size:10px;color:#CBD5E1;">
+              <div><strong style="color:#E5C158;">Backup Date:</strong> ${esc(generatedAt)}</div>
+              <div><strong>Customers:</strong> ${STATE.customers.length} &nbsp;|&nbsp; <strong>Entries:</strong> ${STATE.transactions.length}</div>
+            </div>
+          </div>
+
+          <div class="kpis">
+            <div class="kpi"><div class="kpi-l">Total Customers</div><div class="kpi-v">${STATE.customers.length}</div></div>
+            <div class="kpi"><div class="kpi-l">Total Amount</div><div class="kpi-v">${money(totalDebit)}</div></div>
+            <div class="kpi"><div class="kpi-l">Receive Amount</div><div class="kpi-v" style="color:#065F46;">${money(totalCredit)}</div></div>
+            <div class="kpi"><div class="kpi-l">Total Remaining Due</div><div class="kpi-v" style="color:${totalDue > 0 ? '#991B1B' : '#065F46'};">${money(totalDue)}</div></div>
+          </div>
+
+          <div class="sec-title">Service Folders Summary</div>
+          <div style="border:1px solid #CBD5E1;border-radius:8px;overflow:hidden;margin-bottom:14px;">
+            <table>
+              <thead><tr><th>Folder</th><th class="num">Entries</th><th class="num">Total Amount</th><th class="num">Receive Amount</th><th class="num">Remaining</th></tr></thead>
+              <tbody>${folderRows}</tbody>
+            </table>
+          </div>
+
+          <div class="sec-title">Customer-Wise Complete Ledger</div>
+          ${customerSections || '<p style="color:#64748B;">No customer data found.</p>'}
+        </body></html>
+      `;
+    }
+
+    function printFullLedgerBackup() {
+      const html = buildFullLedgerBackupHtml();
+      const frame = document.getElementById('printFrame');
+      const doc = frame.contentWindow.document;
+      doc.open();
+      doc.write(html);
+      doc.close();
+      setTimeout(() => {
+        frame.contentWindow.focus();
+        frame.contentWindow.print();
+      }, 300);
     }
   </script>
 </body>
