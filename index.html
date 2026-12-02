@@ -343,6 +343,37 @@
       margin-top: 1px;
     }
 
+    /* STATEMENT & ACCURACY AUDIT STYLES */
+    .verify-banner {
+      display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+      padding: 16px 20px; border-radius: 13px; margin-bottom: 18px;
+      background: linear-gradient(135deg, #0B132B 0%, #162347 100%);
+      color: var(--white); border: 1.5px solid var(--gold); box-shadow: var(--shadow);
+    }
+    .verify-pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 6px 13px; border-radius: 8px;
+      font-size: 12px; font-weight: 700; letter-spacing: 0.4px;
+    }
+    .verify-pill.pass { background: #065F46; color: #ECFDF5; border: 1px solid #34D399; }
+    .verify-pill.warn { background: #991B1B; color: #FEF2F2; border: 1px solid #FCA5A5; }
+    .verify-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 20px; }
+    .verify-card {
+      background: var(--white); border: 1px solid var(--border); border-top: 3px solid var(--gold);
+      border-radius: 11px; padding: 13px 15px; box-shadow: var(--shadow);
+    }
+    .verify-card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+    .verify-card-title { font-size: 11.5px; font-weight: 700; color: var(--navy); text-transform: uppercase; letter-spacing: 0.35px; }
+    .verify-status { font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 4px; }
+    .verify-status.pass { background: var(--success-bg); color: var(--success); border: 1px solid #A7F3D0; }
+    .verify-status.warn { background: var(--danger-bg); color: var(--danger); border: 1px solid #FECACA; }
+    .preset-row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    .preset-chip {
+      padding: 6px 11px; border-radius: 7px; border: 1px solid var(--border); background: var(--white);
+      color: var(--navy); font-size: 11.5px; font-weight: 600; cursor: pointer; font-family: inherit; transition: all 0.14s;
+    }
+    .preset-chip:hover { border-color: var(--gold); background: var(--ivory); }
+    .preset-chip.active { background: var(--navy); color: var(--gold-soft); border-color: var(--navy); }
+
     .toolbar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
     .toolbar input, .toolbar select { width: auto; min-width: 175px; padding: 8px 11px; font-size: 12.5px; }
     .search-hero {
@@ -544,13 +575,14 @@
       <aside class="sidebar">
         <button class="nav-btn active" data-view="folders" onclick="switchView('folders')">Service Folders (Home)</button>
         <button class="nav-btn" data-view="dashboard" onclick="switchView('dashboard')">Executive Dashboard</button>
+        <button class="nav-btn" data-view="statement" onclick="switchView('statement')">Statement &amp; Accuracy</button>
         <button class="nav-btn" data-view="customers" onclick="switchView('customers')">Customers &amp; Passports</button>
         <button class="nav-btn" data-view="transactions" onclick="switchView('transactions')">All Register Entries</button>
         <button class="nav-btn" data-view="audit" onclick="switchView('audit')">Audit &amp; Deleted Archive</button>
         <button class="nav-btn" data-view="settings" onclick="switchView('settings')">Settings &amp; Logo</button>
         <div class="sidebar-note">
           <strong>Safe Archive Active:</strong><br>
-          Payment slips, Refunds, Installments, PDF/Print receipts, and Delete &amp; Restore Archive are enabled for every entry.
+          Payment slips, Refunds, Accuracy Statements, Auto Gmail Reports, and Delete &amp; Restore Archive are enabled.
         </div>
       </aside>
 
@@ -558,6 +590,7 @@
         <section id="view-folders"></section>
         <section id="view-folder-detail" style="display:none;"></section>
         <section id="view-dashboard" style="display:none;"></section>
+        <section id="view-statement" style="display:none;"></section>
         <section id="view-customers" style="display:none;"></section>
         <section id="view-customer-detail" style="display:none;"></section>
         <section id="view-transactions" style="display:none;"></section>
@@ -607,9 +640,12 @@
           <label>Reason for Edit *</label>
           <input type="text" id="custEditReason" placeholder="e.g. Updated passport number or Gmail" />
         </div>
-        <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:10px;">
-          <button type="button" class="btn btn-outline" onclick="closeModal('customerModal')">Cancel</button>
-          <button type="submit" id="custSubmitBtn" class="btn btn-primary">Save Customer</button>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap;">
+          <button type="button" id="custModalDeleteBtn" class="btn btn-danger" style="display:none;" onclick="deleteFromCustomerModal()">Delete Customer</button>
+          <div style="display:flex;gap:10px;margin-left:auto;">
+            <button type="button" class="btn btn-outline" onclick="closeModal('customerModal')">Cancel</button>
+            <button type="submit" id="custSubmitBtn" class="btn btn-primary">Save Customer</button>
+          </div>
         </div>
       </form>
     </div>
@@ -964,6 +1000,12 @@
           <label>Reason for Delete (Optional)</label>
           <input type="text" id="delReason" placeholder="e.g. Duplicate entry / Cancelled" />
         </div>
+        <div id="delCascadeBox" style="display:none;margin-bottom:12px;padding:10px 12px;border-radius:8px;background:var(--danger-bg);border:1px solid #FECACA;">
+          <label style="display:flex;align-items:center;gap:8px;margin:0;cursor:pointer;color:var(--danger);font-size:12.5px;text-transform:none;letter-spacing:0;">
+            <input type="checkbox" id="delArchiveTx" checked style="width:auto;min-width:16px;height:16px;" />
+            <span id="delCascadeText">Also move this customer's ledger entries to Deleted Archive</span>
+          </label>
+        </div>
         <div class="audit-banner">
           Note: This record will be removed from the active ledger and safely preserved in the <strong>Deleted Archive</strong>.
         </div>
@@ -1114,7 +1156,9 @@
         CURRENCY: 'PKR',
         OFFICE_PHONE: '',
         OFFICE_ADDRESS: '',
-        LOGO_DATA: ''
+        LOGO_DATA: '',
+        AUTO_REPORT_FREQ: 'OFF',
+        LAST_AUTO_REPORT: ''
       },
       spreadsheetUrl: '',
       customers: [],
@@ -1133,6 +1177,11 @@
       txServiceFilter: '',
       ledgerFrom: '',
       ledgerTo: '',
+      stmtFrom: '',
+      stmtTo: '',
+      stmtAccount: '',
+      stmtFolder: '',
+      stmtPreset: 'ALL',
       pendingLogoData: undefined,
       slipDrafts: { tx: undefined, inst: '', refund: '' },
       instCurrentRemaining: 0,
@@ -1175,7 +1224,12 @@
     }
 
     function esc(s) {
-      return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+      return String(s || '')
+        .replace(/&/g,'&amp;')
+        .replace(/</g,'&lt;')
+        .replace(/>/g,'&gt;')
+        .replace(/"/g,'&quot;')
+        .replace(/'/g,'&#39;');
     }
 
     function money(n) {
@@ -1488,7 +1542,7 @@
         btn.classList.toggle('active', btn.dataset.view === navMap);
       });
 
-      ['folders', 'folder-detail', 'dashboard', 'customers', 'customer-detail', 'transactions', 'audit', 'settings'].forEach(v => {
+      ['folders', 'folder-detail', 'dashboard', 'statement', 'customers', 'customer-detail', 'transactions', 'audit', 'settings'].forEach(v => {
         document.getElementById('view-' + v).style.display = (v === view) ? 'block' : 'none';
       });
       renderCurrentView();
@@ -1504,6 +1558,7 @@
       if (STATE.activeView === 'folders') renderFoldersHome();
       else if (STATE.activeView === 'folder-detail') renderFolderDetail();
       else if (STATE.activeView === 'dashboard') renderDashboard();
+      else if (STATE.activeView === 'statement') renderStatement();
       else if (STATE.activeView === 'customers') renderCustomers();
       else if (STATE.activeView === 'customer-detail') renderCustomerDetail();
       else if (STATE.activeView === 'transactions') renderAllTransactions();
@@ -1657,6 +1712,7 @@
                         <div class="action-stack">
                           <button class="btn btn-primary btn-sm" onclick="switchView('customer-detail','${esc(c.CustomerID)}')">Open Ledger</button>
                           <button class="btn btn-gold btn-sm" onclick="downloadCustomerPdf('${esc(c.CustomerID)}')">PDF</button>
+                          <button class="btn btn-danger btn-sm" onclick="openDeleteModal('CUSTOMER','${esc(c.CustomerID)}','${esc(c.Name)}')">Delete</button>
                         </div>
                       </td>
                     </tr>
@@ -1981,6 +2037,319 @@
       `;
     }
 
+    /* ==================== VIEW: STATEMENT & LEDGER ACCURACY (EASYPAISA / JAZZCASH STYLE) ==================== */
+    function computeClientAccuracyAndStatement() {
+      let masterDebit = 0, masterCredit = 0, masterRefunded = 0;
+      let orphanCount = 0, negativeErrors = 0, slipCount = 0;
+      const folderSumMap = new Map();
+      FOLDERS.forEach(f => folderSumMap.set(f.id, { debit: 0, credit: 0 }));
+
+      const custBalMap = new Map();
+      const accountSet = new Set();
+
+      STATE.transactions.forEach(t => {
+        const d = Number(t.Debit) || 0;
+        const c = Number(t.Credit) || 0;
+        const r = Number(t.RefundAmount) || 0;
+        masterDebit += d;
+        masterCredit += c;
+        masterRefunded += r;
+        if (t.SlipData || t.SlipNo) slipCount++;
+        if (!getCustomer(t.CustomerID)) orphanCount++;
+        if (d < 0 && t.EntryType !== 'REFUND') negativeErrors++;
+
+        custBalMap.set(t.CustomerID, (custBalMap.get(t.CustomerID) || 0) + (d - c));
+        const fm = folderSumMap.get(t.ServiceType);
+        if (fm) { fm.debit += d; fm.credit += c; }
+
+        const accName = String(t.AccountReceive || '').trim() || 'Unassigned / Other';
+        accountSet.add(accName);
+      });
+
+      let sumCustBal = 0;
+      custBalMap.forEach(v => { sumCustBal += v; });
+      let sumFolderDeb = 0, sumFolderCred = 0;
+      folderSumMap.forEach(v => { sumFolderDeb += v.debit; sumFolderCred += v.credit; });
+
+      const masterRem = masterDebit - masterCredit;
+      const custDiff = Math.round((masterRem - sumCustBal) * 100) / 100;
+      const folderDiff = Math.round(((masterDebit - sumFolderDeb) + (masterCredit - sumFolderCred)) * 100) / 100;
+      const isBalanced = (Math.abs(custDiff) < 0.01 && Math.abs(folderDiff) < 0.01 && orphanCount === 0 && negativeErrors === 0);
+      const missingPassport = STATE.customers.filter(c => !String(c.PassportOrCNIC || '').trim()).length;
+      const missingPhone = STATE.customers.filter(c => !String(c.Phone || '').trim()).length;
+
+      const sorted = STATE.transactions.slice().sort((a, b) => a.Date !== b.Date ? (a.Date < b.Date ? -1 : 1) : (a.CreatedAt < b.CreatedAt ? -1 : 1));
+      const fFrom = STATE.stmtFrom || '';
+      const fTo = STATE.stmtTo || '';
+      const fAcc = STATE.stmtAccount || '';
+      const fFolder = STATE.stmtFolder || '';
+
+      let openingBal = 0;
+      const periodTxs = [];
+      const accMap = new Map();
+
+      sorted.forEach(t => {
+        const accName = String(t.AccountReceive || '').trim() || 'Unassigned / Other';
+        if (fAcc && accName !== fAcc) return;
+        if (fFolder && t.ServiceType !== fFolder) return;
+        if (fFrom && t.Date < fFrom) {
+          openingBal += (t.Debit - t.Credit);
+          return;
+        }
+        if (fTo && t.Date > fTo) return;
+        periodTxs.push(t);
+
+        let st = accMap.get(accName);
+        if (!st) {
+          st = { account: accName, entries: 0, debit: 0, inflow: 0, refundOutflow: 0, netCredit: 0, remaining: 0 };
+          accMap.set(accName, st);
+        }
+        st.entries++;
+        st.debit += t.Debit;
+        if (t.EntryType === 'REFUND' || (Number(t.RefundAmount) || 0) > 0) {
+          st.refundOutflow += (Number(t.RefundAmount) || Math.abs(t.Credit));
+        } else if (t.Credit > 0) {
+          st.inflow += t.Credit;
+        }
+        st.netCredit += t.Credit;
+        st.remaining = st.debit - st.netCredit;
+      });
+
+      const accountRows = Array.from(accMap.values()).sort((a, b) => b.netCredit - a.netCredit);
+      let periodDebit = 0, periodCredit = 0, periodInflow = 0, periodRefunded = 0;
+      let running = openingBal;
+      const passbook = periodTxs.map(t => {
+        periodDebit += t.Debit;
+        periodCredit += t.Credit;
+        const isRef = t.EntryType === 'REFUND' || (Number(t.RefundAmount) || 0) > 0;
+        if (isRef) periodRefunded += (Number(t.RefundAmount) || Math.abs(t.Credit));
+        else if (t.Credit > 0) periodInflow += t.Credit;
+        running += (t.Debit - t.Credit);
+        return { tx: t, running, isRefund: isRef };
+      });
+
+      const rawSig = Math.abs(Math.round((masterDebit * 7 + masterCredit * 13 + STATE.transactions.length * 31 + STATE.customers.length * 17))).toString(36).toUpperCase();
+      const verificationCode = 'GL-VER-' + ('000000' + rawSig).slice(-6);
+
+      return {
+        masterDebit, masterCredit, masterRefunded, masterRem, sumCustBal, custDiff, folderDiff,
+        orphanCount, negativeErrors, slipCount, missingPassport, missingPhone, isBalanced, verificationCode,
+        allAccounts: Array.from(accountSet).sort(),
+        openingBal, closingBal: running, periodDebit, periodCredit, periodInflow, periodRefunded,
+        accountRows, passbook
+      };
+    }
+
+    function applyStatementPreset(preset) {
+      const now = new Date();
+      const fmt = d => d.toISOString().slice(0, 10);
+      STATE.stmtPreset = preset;
+      if (preset === 'ALL') {
+        STATE.stmtFrom = ''; STATE.stmtTo = '';
+      } else if (preset === 'TODAY') {
+        const t = fmt(now);
+        STATE.stmtFrom = t; STATE.stmtTo = t;
+      } else if (preset === '7D') {
+        const s = new Date(now); s.setDate(s.getDate() - 6);
+        STATE.stmtFrom = fmt(s); STATE.stmtTo = fmt(now);
+      } else if (preset === 'MONTH') {
+        const s = new Date(now.getFullYear(), now.getMonth(), 1);
+        STATE.stmtFrom = fmt(s); STATE.stmtTo = fmt(now);
+      } else if (preset === 'LAST_MONTH') {
+        const s = new Date(now.getFullYear(), now.getMonth() - 1, 1);
+        const e = new Date(now.getFullYear(), now.getMonth(), 0);
+        STATE.stmtFrom = fmt(s); STATE.stmtTo = fmt(e);
+      }
+      renderStatement();
+    }
+
+    function renderStatement() {
+      const data = computeClientAccuracyAndStatement();
+      const totalAccNet = data.accountRows.reduce((s, a) => s + Math.max(0, a.netCredit), 0);
+      const curFreq = (STATE.settings && STATE.settings.AUTO_REPORT_FREQ) || 'OFF';
+      const lastAuto = (STATE.settings && STATE.settings.LAST_AUTO_REPORT) || 'Not sent yet';
+
+      document.getElementById('view-statement').innerHTML = `
+        <div class="page-header">
+          <div>
+            <h2>E-Statement &amp; Ledger Accuracy Center</h2>
+            <p style="color:var(--muted);font-size:13px;">Easypaisa / JazzCash / Bank Channel Reconciliation, Accuracy Proof &amp; Auto Gmail PDF</p>
+          </div>
+          <div class="toolbar">
+            <button class="btn btn-outline" onclick="downloadAccuracyStatementPdf(this)">Download Luxury PDF</button>
+            <button class="btn btn-gold" onclick="emailAccuracyStatementNow(this)">Verify &amp; Auto-Email to Gmail</button>
+          </div>
+        </div>
+
+        <div class="verify-banner">
+          <div>
+            <div style="font-size:10px;letter-spacing:2px;color:var(--gold-soft);font-weight:700;">AUTOMATED LEDGER INTEGRITY AUDIT</div>
+            <div style="font-size:19px;font-weight:700;margin-top:2px;font-family:'Playfair Display',serif;">
+              ${data.isBalanced ? 'All Accounts, Customers &amp; Folders 100% Matched' : 'Discrepancy Flagged &mdash; Please Review Checks'}
+            </div>
+            <div style="font-size:12px;color:#CBD5E1;margin-top:3px;">
+              Verification Seal: <strong style="color:var(--gold-soft);">${esc(data.verificationCode)}</strong> &bull;
+              Target Gmail: <strong>${esc(STATE.agencyEmail)}</strong> &bull;
+              Last Auto/Statement Email: <strong>${esc(lastAuto)}</strong>
+            </div>
+          </div>
+          <div class="verify-pill ${data.isBalanced ? 'pass' : 'warn'}">
+            ${data.isBalanced ? '&#10004; 100% ACCURATE &amp; BALANCED' : '&#9888; CHECK INTEGRITY'}
+          </div>
+        </div>
+
+        <div class="verify-grid">
+          <div class="verify-card">
+            <div class="verify-card-top">
+              <span class="verify-card-title">1. Customer vs Master Sum</span>
+              <span class="verify-status ${Math.abs(data.custDiff) < 0.01 ? 'pass' : 'warn'}">${Math.abs(data.custDiff) < 0.01 ? 'MATCHED' : 'DIFF'}</span>
+            </div>
+            <div style="font-size:12px;color:var(--muted);">Customers Remaining: <strong style="color:var(--navy);">${money(data.sumCustBal)}</strong></div>
+            <div style="font-size:12px;color:var(--muted);margin-top:2px;">Master Variance: <strong style="color:${Math.abs(data.custDiff) < 0.01 ? 'var(--success)' : 'var(--danger)'};">${money(data.custDiff)}</strong></div>
+          </div>
+
+          <div class="verify-card">
+            <div class="verify-card-top">
+              <span class="verify-card-title">2. 7 Folders vs Register</span>
+              <span class="verify-status ${Math.abs(data.folderDiff) < 0.01 ? 'pass' : 'warn'}">${Math.abs(data.folderDiff) < 0.01 ? 'MATCHED' : 'DIFF'}</span>
+            </div>
+            <div style="font-size:12px;color:var(--muted);">Master Billed: <strong style="color:var(--navy);">${money(data.masterDebit)}</strong></div>
+            <div style="font-size:12px;color:var(--muted);margin-top:2px;">Folder Variance: <strong style="color:${Math.abs(data.folderDiff) < 0.01 ? 'var(--success)' : 'var(--danger)'};">${money(data.folderDiff)}</strong></div>
+          </div>
+
+          <div class="verify-card">
+            <div class="verify-card-top">
+              <span class="verify-card-title">3. Database Integrity</span>
+              <span class="verify-status ${data.orphanCount === 0 && data.negativeErrors === 0 ? 'pass' : 'warn'}">${data.orphanCount === 0 && data.negativeErrors === 0 ? 'PASS' : 'CHECK'}</span>
+            </div>
+            <div style="font-size:12px;color:var(--muted);">Orphan Rows: <strong style="color:var(--navy);">${data.orphanCount}</strong> &bull; Negative Errors: <strong style="color:var(--navy);">${data.negativeErrors}</strong></div>
+            <div style="font-size:12px;color:var(--muted);margin-top:2px;">Active Customers: <strong>${STATE.customers.length}</strong> &bull; Entries: <strong>${STATE.transactions.length}</strong></div>
+          </div>
+
+          <div class="verify-card">
+            <div class="verify-card-top">
+              <span class="verify-card-title">4. Slips &amp; Profile Health</span>
+              <span class="verify-status pass">AUDIT</span>
+            </div>
+            <div style="font-size:12px;color:var(--muted);">Slips Attached: <strong style="color:var(--navy);">${data.slipCount} / ${STATE.transactions.length}</strong></div>
+            <div style="font-size:12px;color:var(--muted);margin-top:2px;">Missing PP: <strong>${data.missingPassport}</strong> &bull; Missing Phone: <strong>${data.missingPhone}</strong></div>
+          </div>
+        </div>
+
+        <div class="card" style="padding:16px 18px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px;">
+            <div class="preset-row">
+              <strong style="font-size:12px;color:var(--navy);margin-right:4px;">Statement Period:</strong>
+              ${[
+                { id: 'ALL', lbl: 'All Time' },
+                { id: 'TODAY', lbl: 'Today' },
+                { id: '7D', lbl: 'Last 7 Days' },
+                { id: 'MONTH', lbl: 'This Month' },
+                { id: 'LAST_MONTH', lbl: 'Last Month' }
+              ].map(p => `<button type="button" class="preset-chip ${STATE.stmtPreset === p.id ? 'active' : ''}" onclick="applyStatementPreset('${p.id}')">${p.lbl}</button>`).join('')}
+            </div>
+
+            <div class="toolbar">
+              <strong style="font-size:11.5px;color:var(--navy);">Auto-Email Schedule:</strong>
+              <select id="autoScheduleSelect" style="min-width:190px;">
+                <option value="OFF" ${curFreq === 'OFF' ? 'selected' : ''}>OFF (Manual / Instant Click)</option>
+                <option value="DAILY" ${curFreq === 'DAILY' ? 'selected' : ''}>Daily (Auto 11:00 PM to Gmail)</option>
+                <option value="WEEKLY" ${curFreq === 'WEEKLY' ? 'selected' : ''}>Weekly (Every Sunday to Gmail)</option>
+                <option value="MONTHLY" ${curFreq === 'MONTHLY' ? 'selected' : ''}>Monthly (1st of Month to Gmail)</option>
+              </select>
+              <button type="button" class="btn btn-primary btn-sm" onclick="saveAutoSchedule(this)">Save Auto-Email</button>
+            </div>
+          </div>
+
+          <div class="toolbar">
+            <input type="date" value="${esc(STATE.stmtFrom)}" onchange="STATE.stmtFrom=this.value;STATE.stmtPreset='CUSTOM';renderStatement();" title="From Date" />
+            <input type="date" value="${esc(STATE.stmtTo)}" onchange="STATE.stmtTo=this.value;STATE.stmtPreset='CUSTOM';renderStatement();" title="To Date" />
+            <select onchange="STATE.stmtAccount=this.value;renderStatement();">
+              <option value="">All Accounts / Wallets (Easypaisa, JazzCash, Banks)</option>
+              ${data.allAccounts.map(a => `<option value="${esc(a)}" ${STATE.stmtAccount === a ? 'selected' : ''}>${esc(a)}</option>`).join('')}
+            </select>
+            <select onchange="STATE.stmtFolder=this.value;renderStatement();">
+              <option value="">All 7 Service Folders</option>
+              ${FOLDERS.map(f => `<option value="${esc(f.id)}" ${STATE.stmtFolder === f.id ? 'selected' : ''}>${esc(f.label)}</option>`).join('')}
+            </select>
+            <button type="button" class="btn btn-outline btn-sm" onclick="STATE.stmtFrom='';STATE.stmtTo='';STATE.stmtAccount='';STATE.stmtFolder='';STATE.stmtPreset='ALL';renderStatement();">Reset Filters</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card"><div class="kpi-label">Opening Balance</div><div class="kpi-value">${money(data.openingBal)}</div></div>
+          <div class="kpi-card"><div class="kpi-label">Period Billed (Dr)</div><div class="kpi-value">${money(data.periodDebit)}</div></div>
+          <div class="kpi-card"><div class="kpi-label">Cash / Bank Inflow</div><div class="kpi-value" style="color:var(--success);">${money(data.periodInflow)}</div></div>
+          ${data.periodRefunded > 0 ? `<div class="kpi-card" style="border-left-color:var(--refund);"><div class="kpi-label">Refund Outflow</div><div class="kpi-value" style="color:var(--refund);">${money(data.periodRefunded)}</div></div>` : ''}
+          <div class="kpi-card"><div class="kpi-label">Closing Receivable</div><div class="kpi-value" style="color:${data.closingBal > 0 ? 'var(--danger)' : 'var(--success)'};">${money(data.closingBal)}</div></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3>Payment Channel Breakdown (Easypaisa, JazzCash, Banks &amp; Cash)</h3>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Account / Wallet</th><th>Entries</th><th class="num">Billed Value</th><th class="num">Inflow</th><th class="num">Refunds</th><th class="num">Net Collected</th><th class="num">Remaining</th><th class="num">Share %</th></tr>
+              </thead>
+              <tbody>
+                ${data.accountRows.length ? data.accountRows.map(a => {
+                  const share = totalAccNet > 0 ? Math.round((Math.max(0, a.netCredit) / totalAccNet) * 100) : 0;
+                  return `
+                    <tr>
+                      <td><strong>${esc(a.account)}</strong></td>
+                      <td>${a.entries}</td>
+                      <td class="num">${money(a.debit)}</td>
+                      <td class="num" style="color:var(--success);font-weight:700;">${money(a.inflow)}</td>
+                      <td class="num" style="color:var(--refund);">${a.refundOutflow > 0 ? money(a.refundOutflow) : '-'}</td>
+                      <td class="num" style="color:var(--success);font-weight:700;">${money(a.netCredit)}</td>
+                      <td class="num" style="color:${a.remaining > 0 ? 'var(--danger)' : 'var(--success)'};font-weight:700;">${money(a.remaining)}</td>
+                      <td class="num"><span class="badge badge-gold">${share}%</span></td>
+                    </tr>`;
+                }).join('') : '<tr><td colspan="8" style="text-align:center;color:var(--muted);padding:22px;">No transactions match selected statement filters.</td></tr>'}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3>Chronological E-Statement Passbook (${data.passbook.length} Entries)</h3>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Date &amp; Time</th><th>SR# / TxID</th><th>Customer &amp; Folder</th><th>Account / From / Slip</th><th>Description</th><th class="num">Billed</th><th class="num">Received</th><th class="num">Balance</th></tr>
+              </thead>
+              <tbody>
+                ${STATE.stmtFrom ? `<tr style="background:var(--gold-bg);font-weight:700;"><td colspan="7">Opening Balance Brought Forward</td><td class="num">${money(data.openingBal)}</td></tr>` : ''}
+                ${data.passbook.length ? data.passbook.map(item => {
+                  const t = item.tx;
+                  const c = getCustomer(t.CustomerID);
+                  return `
+                    <tr class="${item.isRefund ? 'row-refund' : ''}">
+                      <td style="white-space:nowrap;">${esc(t.Date)}<br><span style="font-size:11px;color:var(--muted);">${esc(formatTime12(t.Time))}</span></td>
+                      <td><strong>SR #${esc(t.SrNo)}</strong><br><span style="font-size:10px;color:var(--muted);">${esc(t.TxID)}</span></td>
+                      <td>${renderCustomerCellHtml(c, t.CustomerID)}<div style="margin-top:3px;"><span class="badge badge-gold">${esc(t.ServiceType)}</span></div></td>
+                      <td>
+                        <strong>${esc(t.AccountReceive || '-')}</strong>
+                        ${t.FromAccount ? `<br><span style="font-size:10.5px;color:var(--muted);">From: ${esc(t.FromAccount)}</span>` : ''}
+                        ${t.SlipNo ? `<br><span class="badge badge-gold" style="font-size:9px;margin-top:2px;">Slip: ${esc(t.SlipNo)}</span>` : ''}
+                      </td>
+                      <td>${renderDescriptionCellHtml(t)}</td>
+                      <td class="num" style="color:var(--danger);">${money(t.Debit)}</td>
+                      <td class="num" style="color:${item.isRefund ? 'var(--refund)' : 'var(--success)'};font-weight:700;">${money(t.Credit)}</td>
+                      <td class="num"><strong>${money(item.running)}</strong></td>
+                    </tr>`;
+                }).join('') : '<tr><td colspan="8" style="text-align:center;color:var(--muted);padding:26px;">No statement entries found for this filter.</td></tr>'}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
     /* ==================== VIEW: CUSTOMERS ==================== */
     function buildCustomersRowsHtml() {
       const q = STATE.custSearch.trim().toLowerCase();
@@ -2063,6 +2432,7 @@
             <button class="btn btn-gold btn-sm" onclick="downloadCustomerPdf('${esc(cust.CustomerID)}')">Full Statement PDF</button>
             <button class="btn btn-success btn-sm" onclick="openEmailModal('${esc(cust.CustomerID)}')">Email PDF</button>
             <button class="btn btn-outline btn-sm" onclick="shareWhatsApp('${esc(cust.CustomerID)}')">WhatsApp</button>
+            <button class="btn btn-danger btn-sm" onclick="openDeleteModal('CUSTOMER','${esc(cust.CustomerID)}','${esc(cust.Name)}')">Delete Customer</button>
           </div>
         </div>
 
@@ -2345,12 +2715,17 @@
             </div>
 
             <div class="card" style="padding:22px;margin-bottom:0;">
-              <h3 style="margin-bottom:8px;color:var(--navy);">Backend Database &amp; Backup</h3>
-              <p style="font-size:12.5px;color:var(--muted);margin-bottom:14px;">
-                Clicking below immediately emails a complete Ledger PDF backup directly to <strong>${esc(STATE.agencyEmail)}</strong>.
+              <h3 style="margin-bottom:8px;color:var(--navy);">Backend Database, Auto Reports &amp; Backup</h3>
+              <p style="font-size:12.5px;color:var(--muted);margin-bottom:10px;">
+                Immediately send a Verified Ledger PDF Backup to <strong>${esc(STATE.agencyEmail)}</strong>, or configure Daily/Weekly/Monthly automatic Gmail delivery in <strong>Statement &amp; Accuracy</strong>.
               </p>
+              <div class="audit-banner" style="margin-bottom:12px;">
+                Auto-Email Schedule: <strong>${esc(STATE.settings.AUTO_REPORT_FREQ || 'OFF')}</strong> &bull;
+                Last Auto/Statement Sent: <strong>${esc(STATE.settings.LAST_AUTO_REPORT || 'Not sent yet')}</strong>
+              </div>
               <div style="display:flex;gap:10px;flex-wrap:wrap;">
                 <button id="settingsBackupBtn" class="btn btn-gold" onclick="triggerBackupEmail(this)">Backup Your Data</button>
+                <button type="button" class="btn btn-primary" onclick="switchView('statement')">Open Statement &amp; Accuracy</button>
                 ${STATE.spreadsheetUrl ? `<a href="${esc(STATE.spreadsheetUrl)}" target="_blank" class="btn btn-outline">Open Google Sheet</a>` : ''}
               </div>
             </div>
@@ -2579,6 +2954,7 @@
       document.getElementById('custAuditBanner').style.display = isEdit ? 'block' : 'none';
       document.getElementById('custEditReasonGroup').style.display = isEdit ? 'block' : 'none';
       document.getElementById('custEditReason').required = isEdit;
+      document.getElementById('custModalDeleteBtn').style.display = isEdit ? 'inline-flex' : 'none';
 
       if (isEdit) {
         const c = getCustomer(custId);
@@ -2592,6 +2968,14 @@
         document.getElementById('custId').value = '';
       }
       openModal('customerModal');
+    }
+
+    function deleteFromCustomerModal() {
+      const id = document.getElementById('custId').value;
+      const name = document.getElementById('custName').value.trim() || id;
+      if (!id) return;
+      closeModal('customerModal');
+      openDeleteModal('CUSTOMER', id, name);
     }
 
     document.getElementById('customerForm').addEventListener('submit', async (e) => {
@@ -2947,6 +3331,21 @@
       document.getElementById('delType').value = type;
       document.getElementById('delTargetId').value = id;
       document.getElementById('delMessage').textContent = `Are you sure you want to delete "${label}"?`;
+      const cascadeBox = document.getElementById('delCascadeBox');
+      const archiveCheck = document.getElementById('delArchiveTx');
+      if (type === 'CUSTOMER') {
+        const txCount = STATE.transactions.filter(t => t.CustomerID === id).length;
+        if (txCount > 0) {
+          cascadeBox.style.display = 'block';
+          archiveCheck.checked = true;
+          document.getElementById('delCascadeText').textContent = `Also move this customer's ${txCount} ledger ${txCount === 1 ? 'entry' : 'entries'} to Deleted Archive`;
+        } else {
+          cascadeBox.style.display = 'none';
+          archiveCheck.checked = true;
+        }
+      } else {
+        cascadeBox.style.display = 'none';
+      }
       openModal('deleteModal');
     }
 
@@ -2955,6 +3354,7 @@
       const type = document.getElementById('delType').value;
       const id = document.getElementById('delTargetId').value;
       const reason = document.getElementById('delReason').value.trim() || 'Deleted by admin';
+      const archiveTx = document.getElementById('delArchiveTx') ? document.getElementById('delArchiveTx').checked : true;
       const btn = document.getElementById('delSubmitBtn');
       btn.disabled = true;
       btn.textContent = 'Deleting...';
@@ -2969,19 +3369,33 @@
             STATE.deletedTransactions.unshift(item);
           }
         } else {
-          await apiCall('deleteCustomer', { token: STATE.token, payload: { CustomerID: id, Reason: reason } });
+          const res = await apiCall('deleteCustomer', { token: STATE.token, payload: { CustomerID: id, Reason: reason, ArchiveTransactions: archiveTx } });
           const idx = STATE.customers.findIndex(c => c.CustomerID === id);
           if (idx !== -1) {
             const item = { ...STATE.customers[idx], Status: 'DELETED' };
             STATE.customers.splice(idx, 1);
             STATE.deletedCustomers.unshift(item);
           }
+          const archivedSet = new Set(res.archivedTxIds || []);
+          if (archiveTx) {
+            for (let i = STATE.transactions.length - 1; i >= 0; i--) {
+              if (STATE.transactions[i].CustomerID === id || archivedSet.has(STATE.transactions[i].TxID)) {
+                const moved = { ...STATE.transactions[i], Status: 'DELETED' };
+                STATE.transactions.splice(i, 1);
+                STATE.deletedTransactions.unshift(moved);
+              }
+            }
+          }
+          if (STATE.activeView === 'customer-detail' && STATE.selectedCustomerId === id) {
+            STATE.activeView = 'customers';
+            STATE.selectedCustomerId = null;
+          }
         }
         rebuildIndexes();
         saveLocalCache();
-        renderCurrentView();
+        switchView(STATE.activeView, STATE.selectedCustomerId, STATE.selectedFolder);
         closeModal('deleteModal');
-        toast('Record deleted (safely stored in Deleted Archive).');
+        toast(type === 'CUSTOMER' ? 'Customer deleted & moved to Deleted Archive.' : 'Entry deleted (safely stored in Deleted Archive).');
       } catch (err) { toast('Error: ' + err.message); }
       finally {
         btn.disabled = false;
@@ -3003,12 +3417,20 @@
             STATE.transactions.push(item);
           }
         } else {
-          await apiCall('restoreCustomer', { token: STATE.token, payload: { CustomerID: id } });
+          const res = await apiCall('restoreCustomer', { token: STATE.token, payload: { CustomerID: id, RestoreTransactions: true } });
           const idx = STATE.deletedCustomers.findIndex(c => c.CustomerID === id);
           if (idx !== -1) {
             const item = { ...STATE.deletedCustomers[idx], Status: 'ACTIVE' };
             STATE.deletedCustomers.splice(idx, 1);
             STATE.customers.push(item);
+          }
+          const restoredSet = new Set(res.restoredTxIds || []);
+          for (let i = STATE.deletedTransactions.length - 1; i >= 0; i--) {
+            if (restoredSet.has(STATE.deletedTransactions[i].TxID)) {
+              const moved = { ...STATE.deletedTransactions[i], Status: 'ACTIVE' };
+              STATE.deletedTransactions.splice(i, 1);
+              STATE.transactions.push(moved);
+            }
           }
         }
         rebuildIndexes();
@@ -3223,10 +3645,10 @@
         btn.textContent = 'Sending PDF to Gmail...';
       }
       setBusy(true, 'Sending PDF Backup...');
-      toast('Sending Ledger PDF Backup to ' + STATE.agencyEmail + '...');
+      toast('Sending Verified Ledger PDF Backup to ' + STATE.agencyEmail + '...');
       try {
         const res = await apiCall('sendBackupToAdminEmail', { token: STATE.token });
-        toast('PDF Backup sent to Gmail: ' + res.sentTo);
+        toast('Verified PDF Backup sent to Gmail: ' + res.sentTo);
       } catch (err) {
         toast('Backup Error: ' + err.message);
       } finally {
@@ -3234,6 +3656,76 @@
           btn.disabled = false;
           btn.textContent = origText;
         }
+        setBusy(false);
+      }
+    }
+
+    async function downloadAccuracyStatementPdf(btn) {
+      const origText = btn ? btn.textContent : 'Download Luxury PDF';
+      if (btn) { btn.disabled = true; btn.textContent = 'Generating PDF...'; }
+      setBusy(true, 'Generating Statement PDF...');
+      try {
+        const res = await apiCall('generateAccuracyStatementPdfBase64', {
+          token: STATE.token,
+          payload: {
+            DateFrom: STATE.stmtFrom,
+            DateTo: STATE.stmtTo,
+            AccountFilter: STATE.stmtAccount,
+            FolderFilter: STATE.stmtFolder
+          }
+        });
+        downloadBase64Pdf(res.base64, res.fileName);
+        toast('Luxury Accuracy Statement PDF downloaded! (' + res.verificationCode + ')');
+      } catch (err) {
+        toast('PDF Error: ' + err.message);
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = origText; }
+        setBusy(false);
+      }
+    }
+
+    async function emailAccuracyStatementNow(btn) {
+      const origText = btn ? btn.textContent : 'Verify & Auto-Email to Gmail';
+      if (btn) { btn.disabled = true; btn.textContent = 'Verifying & Sending...'; }
+      setBusy(true, 'Sending Statement PDF...');
+      try {
+        const res = await apiCall('sendAccuracyStatementToGmail', {
+          token: STATE.token,
+          payload: {
+            DateFrom: STATE.stmtFrom,
+            DateTo: STATE.stmtTo,
+            AccountFilter: STATE.stmtAccount,
+            FolderFilter: STATE.stmtFolder
+          }
+        });
+        STATE.settings.LAST_AUTO_REPORT = 'Just now (MANUAL)';
+        saveLocalCache();
+        toast('Luxury Accuracy Statement sent to ' + res.sentTo + ' (' + res.verificationCode + ')');
+        if (STATE.activeView === 'statement') renderStatement();
+      } catch (err) {
+        toast('Email Error: ' + err.message);
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = origText; }
+        setBusy(false);
+      }
+    }
+
+    async function saveAutoSchedule(btn) {
+      const freq = document.getElementById('autoScheduleSelect')?.value || 'OFF';
+      const origText = btn ? btn.textContent : 'Save Auto-Email';
+      if (btn) { btn.disabled = true; btn.textContent = 'Saving...'; }
+      setBusy(true, 'Saving Schedule...');
+      try {
+        const res = await apiCall('saveAutoReportSchedule', { token: STATE.token, payload: { freq } });
+        if (res.settings) STATE.settings = res.settings;
+        else STATE.settings.AUTO_REPORT_FREQ = freq;
+        saveLocalCache();
+        toast(freq === 'OFF' ? 'Auto-Email Schedule turned OFF.' : ('Auto-Email Statement enabled (' + freq + ') for ' + STATE.agencyEmail));
+        if (STATE.activeView === 'statement') renderStatement();
+      } catch (err) {
+        toast('Schedule Error: ' + err.message);
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = origText; }
         setBusy(false);
       }
     }
