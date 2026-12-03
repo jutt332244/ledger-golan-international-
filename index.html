@@ -191,6 +191,9 @@
       background: linear-gradient(135deg, #0B132B, #162347);
       color: var(--gold-soft); box-shadow: 0 4px 12px rgba(11,19,43,0.14);
     }
+    .nav-divider {
+      height: 1px; background: var(--border); margin: 6px 4px;
+    }
     .sidebar-note {
       margin-top: auto; padding: 12px; border-radius: 10px; background: var(--gold-bg);
       border: 1px solid var(--gold-border); font-size: 11px; color: #7A5C0C; line-height: 1.5;
@@ -237,6 +240,101 @@
     .folder-progress-head { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); font-weight: 600; }
     .folder-progress-bar { width: 100%; height: 6px; border-radius: 99px; background: #E2E8F0; overflow: hidden; }
     .folder-progress-fill { height: 100%; background: linear-gradient(90deg, #C9A227, #065F46); border-radius: 99px; transition: width 0.3s ease; }
+
+    /* LUXURY PARTNER COMPANIES / AGENTS SEPARATE BOX */
+    .partner-luxury-box {
+      background: linear-gradient(135deg, #0B132B 0%, #14203E 58%, #1C2541 100%);
+      border: 2px solid var(--gold);
+      border-radius: 16px;
+      padding: 22px 24px;
+      margin-top: 8px;
+      margin-bottom: 24px;
+      color: var(--white);
+      box-shadow: 0 18px 40px rgba(11, 19, 43, 0.22);
+      position: relative;
+      overflow: hidden;
+    }
+    .partner-luxury-box::after {
+      content: "";
+      position: absolute;
+      right: -40px; top: -40px;
+      width: 180px; height: 180px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(229,193,88,0.16), transparent 70%);
+      pointer-events: none;
+    }
+    .partner-box-head {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 14px; flex-wrap: wrap; margin-bottom: 16px; position: relative; z-index: 1;
+    }
+    .partner-box-eyebrow {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 10px; font-weight: 700; letter-spacing: 1.8px; text-transform: uppercase;
+      color: var(--gold-soft); background: rgba(201,162,39,0.14);
+      border: 1px solid rgba(229,193,88,0.35); padding: 4px 10px; border-radius: 6px; margin-bottom: 8px;
+    }
+    .partner-box-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 22px; color: var(--white); line-height: 1.25;
+    }
+    .partner-box-sub {
+      font-size: 12.5px; color: #CBD5E1; margin-top: 4px;
+    }
+    .partner-box-kpis {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px; margin-bottom: 16px; position: relative; z-index: 1;
+    }
+    .partner-mini-kpi {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(229,193,88,0.28);
+      border-radius: 10px; padding: 11px 14px;
+    }
+    .partner-mini-kpi .lbl { font-size: 10px; text-transform: uppercase; letter-spacing: 0.6px; color: var(--gold-soft); font-weight: 700; }
+    .partner-mini-kpi .val { font-size: 17px; font-weight: 700; color: var(--white); margin-top: 3px; font-variant-numeric: tabular-nums; }
+    .partner-quick-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px; position: relative; z-index: 1;
+    }
+    .partner-quick-card {
+      background: rgba(255,255,255,0.97); color: var(--text);
+      border-radius: 12px; padding: 14px 16px; border-top: 3.5px solid var(--gold);
+      cursor: pointer; transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .partner-quick-card:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(0,0,0,0.28); }
+    .partner-card-premium {
+      background: var(--white); border-radius: 15px; padding: 20px;
+      border: 1.5px solid var(--gold-border); border-top: 4px solid var(--navy);
+      box-shadow: var(--shadow); cursor: pointer;
+      transition: transform 0.16s, box-shadow 0.16s, border-color 0.16s;
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .partner-card-premium:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); border-color: var(--gold); }
+    .partner-type-pill {
+      display: inline-block; padding: 3px 9px; border-radius: 99px; font-size: 10px; font-weight: 700;
+      background: linear-gradient(135deg, #0B132B, #1C2541); color: var(--gold-soft);
+      border: 1px solid rgba(201,162,39,0.5); letter-spacing: 0.3px;
+    }
+    .section-tabs {
+      display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px;
+      background: var(--white); padding: 10px 12px; border-radius: 12px;
+      border: 1px solid var(--border); box-shadow: var(--shadow);
+    }
+    .section-tab {
+      padding: 8px 15px; border-radius: 8px; border: 1.5px solid var(--border);
+      background: var(--ivory); color: var(--navy); font-size: 12.5px; font-weight: 700;
+      cursor: pointer; font-family: inherit; display: inline-flex; align-items: center; gap: 7px;
+      transition: all 0.15s;
+    }
+    .section-tab:hover { border-color: var(--gold); background: var(--gold-bg); }
+    .section-tab.active {
+      background: linear-gradient(135deg, #0B132B, #162347);
+      color: var(--gold-soft); border-color: var(--gold);
+      box-shadow: 0 4px 12px rgba(11,19,43,0.16);
+    }
+    .section-tab .tab-cnt {
+      background: rgba(201,162,39,0.22); color: inherit; padding: 1px 7px;
+      border-radius: 99px; font-size: 10.5px;
+    }
 
     /* KPI CARDS */
     .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 14px; margin-bottom: 20px; }
@@ -565,6 +663,7 @@
         <span id="syncBadge" class="sync-badge">Syncing...</span>
         <button id="topbarBackupBtn" class="btn btn-gold btn-sm" onclick="triggerBackupEmail(this)">Backup Your Data</button>
         <button class="btn btn-topbar btn-sm" onclick="openTxModal()">+ Quick Entry</button>
+        <button class="btn btn-topbar btn-sm" onclick="switchView('companies')">Companies &amp; Agents</button>
         <button class="btn btn-topbar btn-sm" onclick="switchView('settings')">Settings</button>
         <button class="btn btn-topbar btn-sm" onclick="refreshData(false)">Refresh</button>
         <button class="btn btn-topbar btn-sm" onclick="handleLogout()">Logout</button>
@@ -574,6 +673,8 @@
     <div class="layout" id="mainLayout">
       <aside class="sidebar">
         <button class="nav-btn active" data-view="folders" onclick="switchView('folders')">Service Folders (Home)</button>
+        <button class="nav-btn" data-view="companies" onclick="switchView('companies')">Companies &amp; Agents</button>
+        <div class="nav-divider"></div>
         <button class="nav-btn" data-view="dashboard" onclick="switchView('dashboard')">Executive Dashboard</button>
         <button class="nav-btn" data-view="statement" onclick="switchView('statement')">Statement &amp; Accuracy</button>
         <button class="nav-btn" data-view="customers" onclick="switchView('customers')">Customers &amp; Passports</button>
@@ -582,13 +683,15 @@
         <button class="nav-btn" data-view="settings" onclick="switchView('settings')">Settings &amp; Logo</button>
         <div class="sidebar-note">
           <strong>Safe Archive Active:</strong><br>
-          Payment slips, Refunds, Accuracy Statements, Auto Gmail Reports, and Delete &amp; Restore Archive are enabled.
+          Customers &amp; Partner Companies data are stored separately. Old data stays 100% safe.
         </div>
       </aside>
 
       <main class="main">
         <section id="view-folders"></section>
         <section id="view-folder-detail" style="display:none;"></section>
+        <section id="view-companies" style="display:none;"></section>
+        <section id="view-company-detail" style="display:none;"></section>
         <section id="view-dashboard" style="display:none;"></section>
         <section id="view-statement" style="display:none;"></section>
         <section id="view-customers" style="display:none;"></section>
@@ -646,6 +749,274 @@
             <button type="button" class="btn btn-outline" onclick="closeModal('customerModal')">Cancel</button>
             <button type="submit" id="custSubmitBtn" class="btn btn-primary">Save Customer</button>
           </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: PARTNER COMPANY / AGENT ADD / EDIT -->
+  <div id="partnerCompanyModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="pcModalTitle">Add Partner Company / Agent</h3>
+        <button class="close-x" onclick="closeModal('partnerCompanyModal')">&times;</button>
+      </div>
+      <form id="partnerCompanyForm">
+        <input type="hidden" id="pcId" />
+        <div class="audit-banner">
+          Company / Agent records are saved in a <strong>separate ledger</strong> (separate from your Customer data). Inside this folder you can manage <strong>Tickets</strong>, <strong>Umrah Packages</strong>, and <strong>Visas (3-Month / Multiple / Visit)</strong>.
+        </div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label>Company / Agent Name *</label>
+            <input type="text" id="pcName" required placeholder="e.g. Al-Harmain Travels / AirBlue Consolidator" />
+          </div>
+          <div class="form-group">
+            <label>Category / Work Type *</label>
+            <select id="pcType" required>
+              <option value="Travel Partner / Company">Travel Partner / Company</option>
+              <option value="Visa Agent / Supplier">Visa Agent / Supplier</option>
+              <option value="Ticketing Consolidator">Ticketing Consolidator</option>
+              <option value="Umrah Operator">Umrah Operator</option>
+              <option value="B2B Sub-Agent">B2B Sub-Agent</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label>Contact Person / Owner Name</label>
+            <input type="text" id="pcContactPerson" placeholder="e.g. Haji Rashid" />
+          </div>
+          <div class="form-group">
+            <label>Phone / WhatsApp Number</label>
+            <input type="text" id="pcPhone" placeholder="e.g. +92 300 1234567" />
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" id="pcEmail" placeholder="company@gmail.com" />
+          </div>
+          <div class="form-group">
+            <label>City / Office Address</label>
+            <input type="text" id="pcAddress" placeholder="e.g. Blue Area, Islamabad" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Agreement / Dealing Notes</label>
+          <textarea id="pcNotes" rows="2" placeholder="Optional credit terms, bank details, or notes..."></textarea>
+        </div>
+        <div class="form-group" id="pcEditReasonGroup" style="display:none;">
+          <label>Reason for Edit *</label>
+          <input type="text" id="pcEditReason" placeholder="e.g. Updated phone or bank notes" />
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap;">
+          <button type="button" id="pcModalDeleteBtn" class="btn btn-danger" style="display:none;" onclick="deleteFromPartnerModal()">Delete Company</button>
+          <div style="display:flex;gap:10px;margin-left:auto;">
+            <button type="button" class="btn btn-outline" onclick="closeModal('partnerCompanyModal')">Cancel</button>
+            <button type="submit" id="pcSubmitBtn" class="btn btn-gold">Save Company / Agent</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: PARTNER COMPANY ENTRY (TICKETS / UMRAH / VISAS) -->
+  <div id="partnerTxModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="ptxModalTitle">Add Company Ledger Entry</h3>
+        <button class="close-x" onclick="closeModal('partnerTxModal')">&times;</button>
+      </div>
+      <form id="partnerTxForm">
+        <input type="hidden" id="ptxId" />
+        <div id="ptxAuditBanner" class="audit-banner" style="display:none;">
+          Previous values will remain permanently saved in Audit History.
+        </div>
+
+        <div class="grid-3">
+          <div class="form-group">
+            <label>SR NO</label>
+            <input type="text" id="ptxSrNo" placeholder="Auto" />
+          </div>
+          <div class="form-group">
+            <label>Company / Agent *</label>
+            <select id="ptxCompanyId" required></select>
+          </div>
+          <div class="form-group">
+            <label>Section Folder *</label>
+            <select id="ptxSection" required onchange="applyPartnerSectionLabels()">
+              <option value="Tickets">Tickets</option>
+              <option value="Umrah Packages">Umrah Packages</option>
+              <option value="Visas">Visas (3-Month / Multiple / Visit)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="form-group">
+            <label id="ptxSubTypeLabel">Type / Category</label>
+            <select id="ptxSubType"></select>
+          </div>
+          <div class="form-group">
+            <label>Passenger / Client Name</label>
+            <input type="text" id="ptxPassenger" placeholder="e.g. Muhammad Bilal" />
+          </div>
+          <div class="form-group">
+            <label id="ptxCountryLabel">Country (Optional)</label>
+            <input type="text" id="ptxCountry" list="countryList" placeholder="Select or type country..." />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label id="ptxRefLabel">PNR / Ticket #</label>
+            <input type="text" id="ptxRefNo" placeholder="e.g. PNR XYZ123" />
+          </div>
+          <div class="form-group">
+            <label id="ptxDetailLabel">Airline / Route / Details</label>
+            <input type="text" id="ptxDetails" placeholder="e.g. Saudia SV-737 LHE-JED" />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label>Date *</label>
+            <input type="date" id="ptxDate" required />
+          </div>
+          <div class="form-group">
+            <label>Time *</label>
+            <input type="time" id="ptxTime" required />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label>Total Cost / Bill Amount *</label>
+            <input type="number" id="ptxTotal" step="0.01" value="0" required oninput="updatePartnerRemainingPreview()" />
+          </div>
+          <div class="form-group">
+            <label>Paid Amount (Given to Company)</label>
+            <input type="number" id="ptxPaid" step="0.01" value="0" oninput="updatePartnerRemainingPreview()" />
+          </div>
+        </div>
+
+        <div class="remaining-preview">
+          <span>Remaining Payable to Company:</span>
+          <span id="ptxRemainingPreview">PKR 0.00</span>
+        </div>
+
+        <div class="grid-3">
+          <div class="form-group">
+            <label>Paid From (Our Account / Cash)</label>
+            <input type="text" id="ptxAccountPaidFrom" list="accountReceiveList" placeholder="e.g. Meezan Bank / Cash" />
+          </div>
+          <div class="form-group">
+            <label>To (Company Bank / Account)</label>
+            <input type="text" id="ptxCompanyAccount" placeholder="e.g. Company HBL #4455" />
+          </div>
+          <div class="form-group">
+            <label>Slip # / Invoice Ref</label>
+            <input type="text" id="ptxSlipNo" placeholder="e.g. INV-908" />
+          </div>
+        </div>
+
+        <div class="slip-box">
+          <label style="margin-bottom:6px;">Attach Company Slip / Invoice / Payment Proof (Optional)</label>
+          <input type="file" id="ptxSlipFile" accept="image/*" style="padding:6px;font-size:12px;" onchange="handleSlipUpload(event, 'ptx')" />
+          <div id="ptxSlipPreviewBox" class="slip-preview-wrap" style="display:none;">
+            <img id="ptxSlipPreviewImg" class="slip-thumb" alt="Slip Preview" />
+            <div>
+              <div style="font-size:11.5px;font-weight:700;color:var(--success);">Slip image ready</div>
+              <button type="button" class="btn btn-danger btn-sm" style="margin-top:4px;" onclick="clearSlipUpload('ptx')">Remove Slip</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Description / Particulars</label>
+          <textarea id="ptxDesc" rows="2" placeholder="Pax count, visa validity, hotel nights, ticket remarks..."></textarea>
+        </div>
+
+        <div class="form-group" id="ptxEditReasonGroup" style="display:none;">
+          <label>Reason for Edit *</label>
+          <input type="text" id="ptxEditReason" placeholder="e.g. Updated rate or slip number" />
+        </div>
+
+        <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:8px;">
+          <button type="button" class="btn btn-outline" onclick="closeModal('partnerTxModal')">Cancel</button>
+          <button type="submit" id="ptxSubmitBtn" class="btn btn-gold">Save Company Entry</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: PAY NEXT INSTALLMENT TO PARTNER COMPANY -->
+  <div id="partnerPayModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>+ Pay Next Installment to Company</h3>
+        <button class="close-x" onclick="closeModal('partnerPayModal')">&times;</button>
+      </div>
+      <form id="partnerPayForm">
+        <input type="hidden" id="ppayParentId" />
+        <div id="ppaySummaryBox" class="audit-banner"></div>
+
+        <div class="grid-3">
+          <div class="form-group">
+            <label>Payment Amount *</label>
+            <input type="number" id="ppayAmount" step="0.01" min="0.01" required oninput="updatePartnerPayPreview()" />
+          </div>
+          <div class="form-group">
+            <label>Payment Date *</label>
+            <input type="date" id="ppayDate" required />
+          </div>
+          <div class="form-group">
+            <label>Payment Time *</label>
+            <input type="time" id="ppayTime" required />
+          </div>
+        </div>
+
+        <div class="remaining-preview">
+          <span>Remaining Payable After Payment:</span>
+          <span id="ppayRemainingAfter">PKR 0.00</span>
+        </div>
+
+        <div class="grid-3">
+          <div class="form-group">
+            <label>Paid From (Our Account / Cash) *</label>
+            <input type="text" id="ppayAccountPaidFrom" list="accountReceiveList" required placeholder="e.g. Meezan Bank" />
+          </div>
+          <div class="form-group">
+            <label>To (Company Bank Account)</label>
+            <input type="text" id="ppayCompanyAccount" placeholder="e.g. Company HBL #4455" />
+          </div>
+          <div class="form-group">
+            <label>Slip / Transfer #</label>
+            <input type="text" id="ppaySlipNo" placeholder="e.g. TRF-310" />
+          </div>
+        </div>
+
+        <div class="slip-box">
+          <label style="margin-bottom:6px;">Attach Transfer Slip Photo (Optional)</label>
+          <input type="file" id="ppaySlipFile" accept="image/*" style="padding:6px;font-size:12px;" onchange="handleSlipUpload(event, 'ppay')" />
+          <div id="ppaySlipPreviewBox" class="slip-preview-wrap" style="display:none;">
+            <img id="ppaySlipPreviewImg" class="slip-thumb" alt="Slip Preview" />
+            <div>
+              <div style="font-size:11.5px;font-weight:700;color:var(--success);">Slip image ready</div>
+              <button type="button" class="btn btn-danger btn-sm" style="margin-top:4px;" onclick="clearSlipUpload('ppay')">Remove Slip</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Description / Payment Notes</label>
+          <textarea id="ppayDesc" rows="2" placeholder="e.g. Balance cleared via online bank transfer"></textarea>
+        </div>
+
+        <div style="display:flex;justify-content:flex-end;gap:10px;">
+          <button type="button" class="btn btn-outline" onclick="closeModal('partnerPayModal')">Cancel</button>
+          <button type="submit" id="ppaySubmitBtn" class="btn btn-gold">Save Company Payment</button>
         </div>
       </form>
     </div>
@@ -1003,7 +1374,7 @@
         <div id="delCascadeBox" style="display:none;margin-bottom:12px;padding:10px 12px;border-radius:8px;background:var(--danger-bg);border:1px solid #FECACA;">
           <label style="display:flex;align-items:center;gap:8px;margin:0;cursor:pointer;color:var(--danger);font-size:12.5px;text-transform:none;letter-spacing:0;">
             <input type="checkbox" id="delArchiveTx" checked style="width:auto;min-width:16px;height:16px;" />
-            <span id="delCascadeText">Also move this customer's ledger entries to Deleted Archive</span>
+            <span id="delCascadeText">Also move related ledger entries to Deleted Archive</span>
           </label>
         </div>
         <div class="audit-banner">
@@ -1122,6 +1493,47 @@
       }
     };
 
+    /* PARTNER COMPANIES / AGENTS SECTIONS */
+    const PARTNER_SECTIONS = [
+      { id: 'Tickets', label: 'Tickets', desc: 'Purchased Air & Umrah Tickets' },
+      { id: 'Umrah Packages', label: 'Umrah Packages', desc: 'Umrah Packages, Hotels & Transport' },
+      { id: 'Visas', label: 'Visas', desc: '3-Month, Multiple, Visit & KSA Visas' }
+    ];
+
+    const PARTNER_SECTION_META = {
+      'Tickets': {
+        refLabel: 'PNR / Ticket #',
+        detailLabel: 'Airline / Route',
+        refPlaceholder: 'e.g. PNR XYZ123 / 214-...',
+        detailPlaceholder: 'e.g. Saudia SV-737 LHE-JED',
+        countryLabel: 'Destination Country (Optional)',
+        subTypeLabel: 'Ticket Type',
+        subTypes: ['One-Way Ticket', 'Return Ticket', 'Umrah Return Ticket', 'Group Ticket', 'Other Ticket']
+      },
+      'Umrah Packages': {
+        refLabel: 'Package / Booking #',
+        detailLabel: 'Hotel / Package Details',
+        refPlaceholder: 'e.g. PKG-2026-09',
+        detailPlaceholder: 'e.g. 15 Days Makkah & Madinah + Transport',
+        countryLabel: 'Country (Default: Saudi Arabia)',
+        subTypeLabel: 'Package Type',
+        subTypes: ['Full Umrah Package', 'Makkah & Madinah Hotels', 'Transport / Ziyarat', 'VIP Umrah Package', 'Other Package']
+      },
+      'Visas': {
+        refLabel: 'Visa / E-Number',
+        detailLabel: 'Visa Duration / Category',
+        refPlaceholder: 'e.g. E-99887766 / App #',
+        detailPlaceholder: 'e.g. 3 Months Multiple Entry Visit Visa',
+        countryLabel: 'Visa Country (Select or Type)',
+        subTypeLabel: 'Visa Category',
+        subTypes: ['3 Months Visa', 'Multiple Entry Visa', 'Visit Visa (30 Days)', 'Visit Visa (60 Days)', 'Umrah Visa', 'KSA Work / Family Visa', 'Other Visa']
+      }
+    };
+
+    function getPartnerSectionMeta(secId) {
+      return PARTNER_SECTION_META[secId] || PARTNER_SECTION_META['Tickets'];
+    }
+
     function getFolderMeta(folderId) {
       return FOLDER_META[folderId] || FOLDER_META['Airline Ticket'];
     }
@@ -1165,13 +1577,22 @@
       deletedCustomers: [],
       transactions: [],
       deletedTransactions: [],
+      partnerCompanies: [],
+      deletedPartnerCompanies: [],
+      partnerTransactions: [],
+      deletedPartnerTransactions: [],
       auditLogs: [],
       activeView: 'folders',
       selectedFolder: 'Airline Ticket',
       selectedCustomerId: null,
+      selectedCompanyId: null,
+      selectedPartnerSection: 'ALL',
       globalSearch: '',
       folderSearch: '',
       folderCountryFilter: '',
+      companySearch: '',
+      companyDetailSearch: '',
+      companySubTypeFilter: '',
       custSearch: '',
       txSearch: '',
       txServiceFilter: '',
@@ -1183,15 +1604,20 @@
       stmtFolder: '',
       stmtPreset: 'ALL',
       pendingLogoData: undefined,
-      slipDrafts: { tx: undefined, inst: '', refund: '' },
+      slipDrafts: { tx: undefined, inst: '', refund: '', ptx: undefined, ppay: '' },
       instCurrentRemaining: 0,
+      partnerPayRemaining: 0,
       refundGroupStats: { groupTotal: 0, groupReceived: 0, groupRefunded: 0, groupRemaining: 0 },
       idx: {
         custMap: new Map(),
         custStats: new Map(),
         folderStats: new Map(),
         groupStats: new Map(),
-        totals: { debit: 0, credit: 0, refunded: 0, receivable: 0 }
+        totals: { debit: 0, credit: 0, refunded: 0, receivable: 0 },
+        partnerMap: new Map(),
+        partnerStats: new Map(),
+        partnerGroupStats: new Map(),
+        partnerTotals: { companies: 0, entries: 0, total: 0, paid: 0, remaining: 0 }
       }
     };
 
@@ -1364,12 +1790,89 @@
         custStats.set(cid, { txs: enriched, totalDebit: d, totalCredit: cr, totalRefunded: rf, balance: d - cr });
       });
 
+      /* PARTNER COMPANIES / AGENTS INDEXING */
+      const partnerMap = new Map();
+      STATE.partnerCompanies.forEach(p => partnerMap.set(p.CompanyID, p));
+
+      const partnerTxBuckets = new Map();
+      const partnerGroupStats = new Map();
+      let pTotalAll = 0;
+      let pPaidAll = 0;
+
+      for (let i = 0; i < STATE.partnerTransactions.length; i++) {
+        const pt = STATE.partnerTransactions[i];
+        const tot = Number(pt.TotalAmount) || 0;
+        const pd = Number(pt.PaidAmount) || 0;
+        pt.TotalAmount = tot;
+        pt.PaidAmount = pd;
+
+        pTotalAll += tot;
+        pPaidAll += pd;
+
+        let arr = partnerTxBuckets.get(pt.CompanyID);
+        if (!arr) { arr = []; partnerTxBuckets.set(pt.CompanyID, arr); }
+        arr.push(pt);
+
+        const rootId = pt.ParentTxID || pt.PTxID;
+        let pg = partnerGroupStats.get(rootId);
+        if (!pg) {
+          pg = { rootId, groupTotal: 0, groupPaid: 0, groupRemaining: 0, count: 0 };
+          partnerGroupStats.set(rootId, pg);
+        }
+        pg.count++;
+        pg.groupTotal += tot;
+        pg.groupPaid += pd;
+        pg.groupRemaining = pg.groupTotal - pg.groupPaid;
+      }
+
+      const partnerStats = new Map();
+      STATE.partnerCompanies.forEach(comp => {
+        const rawTxs = partnerTxBuckets.get(comp.CompanyID) || [];
+        rawTxs.sort((a, b) => (a.Date || '') !== (b.Date || '') ? ((a.Date || '') < (b.Date || '') ? -1 : 1) : ((a.CreatedAt || '') < (b.CreatedAt || '') ? -1 : 1));
+        let tSum = 0, pSum = 0;
+        const secMap = {
+          'Tickets': { count: 0, total: 0, paid: 0, remaining: 0 },
+          'Umrah Packages': { count: 0, total: 0, paid: 0, remaining: 0 },
+          'Visas': { count: 0, total: 0, paid: 0, remaining: 0 }
+        };
+        const enriched = rawTxs.map(pt => {
+          tSum += pt.TotalAmount;
+          pSum += pt.PaidAmount;
+          const sec = secMap[pt.Section];
+          if (sec) {
+            sec.count++;
+            sec.total += pt.TotalAmount;
+            sec.paid += pt.PaidAmount;
+            sec.remaining = sec.total - sec.paid;
+          }
+          return { ...pt, runningBalance: tSum - pSum };
+        });
+        partnerStats.set(comp.CompanyID, {
+          txs: enriched,
+          count: enriched.length,
+          total: tSum,
+          paid: pSum,
+          remaining: tSum - pSum,
+          sections: secMap
+        });
+      });
+
       STATE.idx = {
         custMap,
         custStats,
         folderStats,
         groupStats,
-        totals: { debit: grandDebit, credit: grandCredit, refunded: grandRefunded, receivable: grandDebit - grandCredit }
+        totals: { debit: grandDebit, credit: grandCredit, refunded: grandRefunded, receivable: grandDebit - grandCredit },
+        partnerMap,
+        partnerStats,
+        partnerGroupStats,
+        partnerTotals: {
+          companies: STATE.partnerCompanies.length,
+          entries: STATE.partnerTransactions.length,
+          total: pTotalAll,
+          paid: pPaidAll,
+          remaining: pTotalAll - pPaidAll
+        }
       };
     }
 
@@ -1380,6 +1883,10 @@
           deletedCustomers: STATE.deletedCustomers,
           transactions: STATE.transactions,
           deletedTransactions: STATE.deletedTransactions,
+          partnerCompanies: STATE.partnerCompanies,
+          deletedPartnerCompanies: STATE.deletedPartnerCompanies,
+          partnerTransactions: STATE.partnerTransactions,
+          deletedPartnerTransactions: STATE.deletedPartnerTransactions,
           auditLogs: STATE.auditLogs.slice(0, 120),
           settings: STATE.settings,
           currency: STATE.currency,
@@ -1395,6 +1902,10 @@
       STATE.deletedCustomers = data.deletedCustomers || [];
       STATE.transactions = data.transactions || [];
       STATE.deletedTransactions = data.deletedTransactions || [];
+      STATE.partnerCompanies = data.partnerCompanies || [];
+      STATE.deletedPartnerCompanies = data.deletedPartnerCompanies || [];
+      STATE.partnerTransactions = data.partnerTransactions || [];
+      STATE.deletedPartnerTransactions = data.deletedPartnerTransactions || [];
       STATE.auditLogs = data.auditLogs || [];
       STATE.settings = data.settings || STATE.settings;
       STATE.settings.TAGLINE = cleanTagline(STATE.settings.TAGLINE);
@@ -1409,6 +1920,36 @@
 
     function getCustomer(customerId) {
       return STATE.idx.custMap.get(customerId) || null;
+    }
+
+    function getPartnerCompany(companyId) {
+      return STATE.idx.partnerMap.get(companyId) || null;
+    }
+
+    function getPartnerStats(companyId) {
+      return STATE.idx.partnerStats.get(companyId) || {
+        txs: [],
+        count: 0,
+        total: 0,
+        paid: 0,
+        remaining: 0,
+        sections: {
+          'Tickets': { count: 0, total: 0, paid: 0, remaining: 0 },
+          'Umrah Packages': { count: 0, total: 0, paid: 0, remaining: 0 },
+          'Visas': { count: 0, total: 0, paid: 0, remaining: 0 }
+        }
+      };
+    }
+
+    function getPartnerGroupStats(pt) {
+      const rootId = pt.ParentTxID || pt.PTxID;
+      return STATE.idx.partnerGroupStats.get(rootId) || {
+        rootId,
+        groupTotal: pt.TotalAmount,
+        groupPaid: pt.PaidAmount,
+        groupRemaining: pt.TotalAmount - pt.PaidAmount,
+        count: 1
+      };
     }
 
     function getCustomerStats(customerId, folderFilter = '') {
@@ -1532,18 +2073,23 @@
     }
 
     /* ==================== NAVIGATION ==================== */
-    function switchView(view, customerId = null, folderId = null) {
+    function switchView(view, customerId = null, folderId = null, companyId = null) {
       STATE.activeView = view;
       if (customerId) STATE.selectedCustomerId = customerId;
       if (folderId) STATE.selectedFolder = folderId;
+      if (companyId) STATE.selectedCompanyId = companyId;
 
-      const navMap = view === 'folder-detail' ? 'folders' : (view === 'customer-detail' ? 'customers' : view);
+      const navMap = view === 'folder-detail' ? 'folders'
+        : (view === 'customer-detail' ? 'customers'
+        : (view === 'company-detail' ? 'companies' : view));
+
       document.querySelectorAll('.nav-btn').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.view === navMap);
       });
 
-      ['folders', 'folder-detail', 'dashboard', 'statement', 'customers', 'customer-detail', 'transactions', 'audit', 'settings'].forEach(v => {
-        document.getElementById('view-' + v).style.display = (v === view) ? 'block' : 'none';
+      ['folders', 'folder-detail', 'companies', 'company-detail', 'dashboard', 'statement', 'customers', 'customer-detail', 'transactions', 'audit', 'settings'].forEach(v => {
+        const el = document.getElementById('view-' + v);
+        if (el) el.style.display = (v === view) ? 'block' : 'none';
       });
       renderCurrentView();
     }
@@ -1554,9 +2100,19 @@
       switchView('folder-detail', null, folderId);
     }
 
+    function openCompanyFolder(companyId, section = 'ALL') {
+      STATE.selectedCompanyId = companyId;
+      STATE.selectedPartnerSection = section;
+      STATE.companyDetailSearch = '';
+      STATE.companySubTypeFilter = '';
+      switchView('company-detail', null, null, companyId);
+    }
+
     function renderCurrentView() {
       if (STATE.activeView === 'folders') renderFoldersHome();
       else if (STATE.activeView === 'folder-detail') renderFolderDetail();
+      else if (STATE.activeView === 'companies') renderCompanies();
+      else if (STATE.activeView === 'company-detail') renderCompanyDetail();
       else if (STATE.activeView === 'dashboard') renderDashboard();
       else if (STATE.activeView === 'statement') renderStatement();
       else if (STATE.activeView === 'customers') renderCustomers();
@@ -1603,7 +2159,7 @@
       return esc(line).replace(/\b(\d{1,3}(?:,\d{3})+|\d{4,})\b/g, '<span class="desc-amt">$1</span>');
     }
 
-    function renderDescriptionCellHtml(tx) {
+    function renderDescriptionCellHtml(tx, isPartner = false) {
       const raw = String(tx.Description || '').trim();
       if (!raw) return '<span style="color:var(--muted);">-</span>';
       const lines = parseDescriptionLines(raw);
@@ -1612,12 +2168,13 @@
       const shownLines = isTruncated && lines.length === 1
         ? [raw.slice(0, 115).trim() + '...']
         : previewLines;
+      const idVal = isPartner ? tx.PTxID : tx.TxID;
 
       return `
         <div class="desc-card">
           ${shownLines.map(ln => `<div class="desc-line">${formatDescLineHtml(ln)}</div>`).join('')}
           ${isTruncated ? `
-            <button type="button" class="desc-more-btn" onclick="openDescModal('${esc(tx.TxID)}')">
+            <button type="button" class="desc-more-btn" onclick="openDescModal('${esc(idVal)}', ${isPartner ? 'true' : 'false'})">
               View Full Details ${lines.length > 1 ? `(${lines.length} items)` : ''}
             </button>
           ` : ''}
@@ -1625,7 +2182,55 @@
       `;
     }
 
-    function openDescModal(txId) {
+    function openDescModal(txId, isPartner = false) {
+      if (isPartner) {
+        const pt = STATE.partnerTransactions.find(t => t.PTxID === txId);
+        if (!pt) return;
+        const comp = getPartnerCompany(pt.CompanyID);
+        const grp = getPartnerGroupStats(pt);
+        const meta = getPartnerSectionMeta(pt.Section);
+        const lines = parseDescriptionLines(pt.Description || '');
+
+        document.getElementById('descModalTitle').textContent = 'Company Entry Particulars • SR #' + (pt.SrNo || '-');
+        document.getElementById('descModalMeta').innerHTML = `
+          <strong>Company / Agent:</strong> ${esc(comp ? comp.Name : pt.CompanyID)} &bull;
+          <strong>Section:</strong> ${esc(pt.Section)}${pt.SubType ? ' (' + esc(pt.SubType) + ')' : ''}<br>
+          ${pt.PassengerName ? `<strong>Passenger:</strong> ${esc(pt.PassengerName)} &bull; ` : ''}
+          <strong>${esc(meta.refLabel)}:</strong> ${esc(pt.RefNo || '-')} &bull;
+          <strong>${esc(meta.detailLabel)}:</strong> ${esc(pt.Details || '-')}<br>
+          <strong>Date &amp; Time:</strong> ${esc(pt.Date)} ${esc(formatTime12(pt.Time))} &bull;
+          <strong>Paid From:</strong> ${esc(pt.AccountPaidFrom || '-')}${pt.CompanyAccount ? ' &rarr; ' + esc(pt.CompanyAccount) : ''}
+          ${pt.SlipNo ? ` &bull; <strong>Slip #:</strong> ${esc(pt.SlipNo)}` : ''}
+        `;
+
+        document.getElementById('descModalLines').innerHTML = lines.length
+          ? lines.map((ln, i) => `
+              <div class="desc-modal-item">
+                <span class="desc-modal-num">${i + 1}</span>
+                <div>${formatDescLineHtml(ln)}</div>
+              </div>
+            `).join('')
+          : '<div style="color:var(--muted);font-size:13px;">No description entered.</div>';
+
+        document.getElementById('descModalSummary').innerHTML = `
+          <span>Total Cost: <strong>${money(grp.groupTotal)}</strong></span>
+          <span>Paid: <strong style="color:#6EE7B7;">${money(grp.groupPaid)}</strong></span>
+          <span>Remaining Payable: <strong style="color:${grp.groupRemaining > 0 ? '#FCA5A5' : '#6EE7B7'};">${money(grp.groupRemaining)}</strong></span>
+        `;
+
+        document.getElementById('descCopyBtn').onclick = async () => {
+          try {
+            await navigator.clipboard.writeText(lines.join('\n') || pt.Description || '');
+            toast('Description copied to clipboard!');
+          } catch (e) {}
+        };
+        document.getElementById('descPrintBtn').onclick = () => printSinglePartnerEntry(pt.PTxID);
+        document.getElementById('descPdfBtn').style.display = 'none';
+        openModal('descModal');
+        return;
+      }
+
+      document.getElementById('descPdfBtn').style.display = 'inline-flex';
       const tx = STATE.transactions.find(t => t.TxID === txId);
       if (!tx) return;
       const c = getCustomer(tx.CustomerID);
@@ -1675,7 +2280,7 @@
       openModal('descModal');
     }
 
-    /* ==================== VIEW: FOLDERS HOME ==================== */
+    /* ==================== VIEW: FOLDERS HOME + LUXURY PARTNER COMPANIES BOX ==================== */
     function buildGlobalSearchHtml() {
       const q = STATE.globalSearch.trim().toLowerCase();
       if (!q) return '';
@@ -1733,11 +2338,14 @@
     }
 
     function renderFoldersHome() {
+      const pt = STATE.idx.partnerTotals;
+      const topPartners = STATE.partnerCompanies.slice(0, 4);
+
       document.getElementById('view-folders').innerHTML = `
         <div class="page-header">
           <div>
             <h2>Travel Service Folders</h2>
-            <p style="color:var(--muted);font-size:13px;">Select any service folder to manage bookings, slips, refunds, PDFs, or print receipts</p>
+            <p style="color:var(--muted);font-size:13px;">Select any service folder to manage customer bookings, slips, refunds, PDFs, or print receipts</p>
           </div>
           <div class="toolbar">
             <button class="btn btn-outline" onclick="openCustomerModal()">+ New Customer</button>
@@ -1789,24 +2397,352 @@
             `;
           }).join('')}
         </div>
+
+        <!-- SEPARATE LUXURY BOX FOR PARTNER COMPANIES & AGENTS -->
+        <div class="partner-luxury-box">
+          <div class="partner-box-head">
+            <div>
+              <div class="partner-box-eyebrow">SEPARATE B2B &amp; SUPPLIER LEDGER WORKSPACE</div>
+              <h3 class="partner-box-title">Partner Companies &amp; Agents (Working Companies)</h3>
+              <p class="partner-box-sub">Manage companies you work with in a dedicated ledger &mdash; Tickets, Umrah Packages &amp; Visas (3-Month, Multiple, Visit)</p>
+            </div>
+            <div class="toolbar">
+              <button class="btn btn-topbar" onclick="switchView('companies')">Open All Companies (${pt.companies})</button>
+              <button class="btn btn-gold" onclick="openPartnerCompanyModal()">+ Add Company / Agent</button>
+            </div>
+          </div>
+
+          <div class="partner-box-kpis">
+            <div class="partner-mini-kpi"><div class="lbl">Partner Companies</div><div class="val">${pt.companies}</div></div>
+            <div class="partner-mini-kpi"><div class="lbl">Total Deals / Entries</div><div class="val">${pt.entries}</div></div>
+            <div class="partner-mini-kpi"><div class="lbl">Total Billed</div><div class="val">${money(pt.total)}</div></div>
+            <div class="partner-mini-kpi"><div class="lbl">Total Paid</div><div class="val" style="color:#6EE7B7;">${money(pt.paid)}</div></div>
+            <div class="partner-mini-kpi"><div class="lbl">Remaining Payable</div><div class="val" style="color:${pt.remaining > 0 ? '#FCA5A5' : '#6EE7B7'};">${money(pt.remaining)}</div></div>
+          </div>
+
+          ${topPartners.length ? `
+            <div class="partner-quick-grid">
+              ${topPartners.map(comp => {
+                const st = getPartnerStats(comp.CompanyID);
+                return `
+                  <div class="partner-quick-card" onclick="openCompanyFolder('${esc(comp.CompanyID)}','ALL')">
+                    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:8px;">
+                      <div>
+                        <div style="font-family:'Playfair Display',serif;font-weight:700;font-size:16px;color:var(--navy);">${esc(comp.Name)}</div>
+                        <div style="font-size:11px;color:var(--muted);">${esc(comp.ContactPerson || comp.Phone || comp.CompanyID)}</div>
+                      </div>
+                      <span class="partner-type-pill">${esc(comp.CompanyType || 'Company')}</span>
+                    </div>
+                    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
+                      <span class="badge badge-gold">Tickets: ${st.sections['Tickets'].count}</span>
+                      <span class="badge badge-gold">Umrah: ${st.sections['Umrah Packages'].count}</span>
+                      <span class="badge badge-country">Visas: ${st.sections['Visas'].count}</span>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;font-size:12px;border-top:1px solid #E2E8F0;padding-top:7px;">
+                      <span>Paid: <strong style="color:var(--success);">${money(st.paid)}</strong></span>
+                      <span>Due: <strong style="color:${st.remaining > 0 ? 'var(--danger)' : 'var(--success)'};">${money(st.remaining)}</strong></span>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          ` : `
+            <div style="background:rgba(255,255,255,0.06);border:1px dashed rgba(229,193,88,0.4);border-radius:10px;padding:16px;text-align:center;font-size:13px;color:#E2E8F0;position:relative;z-index:1;">
+              No Partner Company / Agent added yet. Click <strong>"+ Add Company / Agent"</strong> to create a separate folder for any company you work with!
+            </div>
+          `}
+        </div>
       `;
     }
 
-    /* ==================== ROW ACTIONS HELPER ==================== */
-    function renderTxActionButtons(t, grp) {
-      const isRoot = !t.ParentTxID;
-      const canAddNext = (isRoot && grp.groupRemaining > 0);
-      const canRefund = (grp.groupReceived > 0 && t.EntryType !== 'REFUND');
-      const hasSlip = Boolean(t.SlipData || t.SlipNo);
+    /* ==================== VIEW: PARTNER COMPANIES & AGENTS DIRECTORY ==================== */
+    function buildCompaniesGridHtml() {
+      const q = STATE.companySearch.trim().toLowerCase();
+      const list = STATE.partnerCompanies.filter(c =>
+        !q ||
+        c.Name.toLowerCase().includes(q) ||
+        (c.CompanyType || '').toLowerCase().includes(q) ||
+        (c.ContactPerson || '').toLowerCase().includes(q) ||
+        (c.Phone || '').toLowerCase().includes(q) ||
+        (c.Email || '').toLowerCase().includes(q)
+      );
+
+      if (!list.length) {
+        return `
+          <div class="card" style="padding:36px;text-align:center;">
+            <h3 style="color:var(--navy);margin-bottom:8px;">No Partner Companies / Agents Found</h3>
+            <p style="color:var(--muted);font-size:13px;margin-bottom:16px;">Add any company or agent you purchase Tickets, Umrah Packages, or Visas (3-Month / Multiple / Visit) from.</p>
+            <button class="btn btn-gold" onclick="openPartnerCompanyModal()">+ Add Your First Company / Agent</button>
+          </div>
+        `;
+      }
+
       return `
-        <div class="action-stack">
-          ${canAddNext ? `<button class="btn btn-gold btn-sm" onclick="openInstallmentModal('${esc(t.TxID)}')">+ Next Pay</button>` : ''}
-          ${canRefund ? `<button class="btn btn-refund btn-sm" onclick="openRefundModal('${esc(t.TxID)}')">Refund</button>` : ''}
-          ${hasSlip ? `<button class="btn btn-slip btn-sm" onclick="openSlipModal('${esc(t.TxID)}')">Slip</button>` : ''}
-          <button class="btn btn-primary btn-sm" onclick="downloadSingleTxPdf('${esc(t.TxID)}')">PDF</button>
-          <button class="btn btn-outline btn-sm" onclick="printSingleEntry('${esc(t.TxID)}')">Print</button>
-          <button class="btn btn-outline btn-sm" onclick="openTxModal('${esc(t.TxID)}')">Edit</button>
-          <button class="btn btn-danger btn-sm" onclick="openDeleteModal('TRANSACTION','${esc(t.TxID)}','SR #${esc(t.SrNo)} (${esc(t.PNR || t.ServiceType)})')">Del</button>
+        <div class="folder-grid">
+          ${list.map(comp => {
+            const st = getPartnerStats(comp.CompanyID);
+            const pct = st.total > 0 ? Math.min(100, Math.max(0, Math.round((st.paid / st.total) * 100))) : 0;
+            return `
+              <div class="partner-card-premium" onclick="openCompanyFolder('${esc(comp.CompanyID)}','ALL')">
+                <div class="folder-top">
+                  <div>
+                    <span class="partner-type-pill" style="margin-bottom:6px;">${esc(comp.CompanyType || 'Company')}</span>
+                    <div class="folder-title">${esc(comp.Name)}</div>
+                    <div class="folder-sub">
+                      ${comp.ContactPerson ? `Contact: <strong>${esc(comp.ContactPerson)}</strong>` : ''}
+                      ${comp.Phone ? `${comp.ContactPerson ? ' &bull; ' : ''}${esc(comp.Phone)}` : ''}
+                      ${!comp.ContactPerson && !comp.Phone ? esc(comp.CompanyID) : ''}
+                    </div>
+                  </div>
+                  <div class="folder-icon">
+                    <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 9h1"/><path d="M14 9h1"/><path d="M9 13h1"/><path d="M14 13h1"/><path d="M10 21v-4h4v4"/>
+                    </svg>
+                  </div>
+                </div>
+
+                <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                  <span class="badge badge-gold">Tickets: ${st.sections['Tickets'].count}</span>
+                  <span class="badge badge-gold">Umrah: ${st.sections['Umrah Packages'].count}</span>
+                  <span class="badge badge-country">Visas: ${st.sections['Visas'].count}</span>
+                </div>
+
+                <div class="folder-stats">
+                  <div><div class="folder-stat-lbl">Entries</div><div class="folder-stat-val">${st.count}</div></div>
+                  <div><div class="folder-stat-lbl">Total Cost</div><div class="folder-stat-val">${money(st.total)}</div></div>
+                  <div><div class="folder-stat-lbl">Paid Amount</div><div class="folder-stat-val" style="color:var(--success);">${money(st.paid)}</div></div>
+                  <div><div class="folder-stat-lbl">Remaining Due</div><div class="folder-stat-val" style="color:${st.remaining > 0 ? 'var(--danger)' : 'var(--success)'};">${money(st.remaining)}</div></div>
+                </div>
+
+                <div class="folder-progress-wrap">
+                  <div class="folder-progress-head">
+                    <span>Payment Cleared</span>
+                    <span>${st.total > 0 ? pct + '%' : 'Ready'}</span>
+                  </div>
+                  <div class="folder-progress-bar">
+                    <div class="folder-progress-fill" style="width:${st.total > 0 ? pct : 0}%;"></div>
+                  </div>
+                </div>
+
+                <div style="display:flex;gap:6px;flex-wrap:wrap;border-top:1px solid var(--border);padding-top:10px;" onclick="event.stopPropagation()">
+                  <button class="btn btn-primary btn-sm" onclick="openCompanyFolder('${esc(comp.CompanyID)}','ALL')">Open Folder</button>
+                  <button class="btn btn-gold btn-sm" onclick="openPartnerTxModal(null,'${esc(comp.CompanyID)}','Tickets')">+ Add Entry</button>
+                  <button class="btn btn-outline btn-sm" onclick="openPartnerCompanyModal('${esc(comp.CompanyID)}')">Edit</button>
+                  <button class="btn btn-danger btn-sm" onclick="openDeleteModal('PARTNER_COMPANY','${esc(comp.CompanyID)}','${esc(comp.Name)}')">Del</button>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function updateCompaniesGridOnly() {
+      const box = document.getElementById('companiesGridContainer');
+      if (box) box.innerHTML = buildCompaniesGridHtml();
+    }
+
+    function renderCompanies() {
+      const pt = STATE.idx.partnerTotals;
+      document.getElementById('view-companies').innerHTML = `
+        <div class="page-header">
+          <div>
+            <h2>Partner Companies &amp; Agents</h2>
+            <p style="color:var(--muted);font-size:13px;">Separate B2B Workspace &mdash; Open any company folder to manage Tickets, Umrah Packages, and Visas</p>
+          </div>
+          <div class="toolbar">
+            <input type="text" id="companySearchInput" value="${esc(STATE.companySearch)}"
+              placeholder="Search Company, Agent, Contact, Phone..."
+              oninput="STATE.companySearch=this.value;updateCompaniesGridOnly();" />
+            <button class="btn btn-primary" onclick="openPartnerTxModal()">+ Quick Company Entry</button>
+            <button class="btn btn-gold" onclick="openPartnerCompanyModal()">+ Add Company / Agent</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card"><div class="kpi-label">Total Companies / Agents</div><div class="kpi-value">${pt.companies}</div></div>
+          <div class="kpi-card"><div class="kpi-label">Total B2B Entries</div><div class="kpi-value">${pt.entries}</div></div>
+          <div class="kpi-card"><div class="kpi-label">Total Payable Billed</div><div class="kpi-value">${money(pt.total)}</div></div>
+          <div class="kpi-card"><div class="kpi-label">Total Paid</div><div class="kpi-value" style="color:var(--success);">${money(pt.paid)}</div></div>
+          <div class="kpi-card"><div class="kpi-label">Remaining Payable</div><div class="kpi-value" style="color:${pt.remaining > 0 ? 'var(--danger)' : 'var(--success)'};">${money(pt.remaining)}</div></div>
+        </div>
+
+        <div id="companiesGridContainer">${buildCompaniesGridHtml()}</div>
+      `;
+    }
+
+    /* ==================== VIEW: INSIDE A PARTNER COMPANY FOLDER (TICKETS / UMRAH / VISAS) ==================== */
+    function buildCompanyRowsHtml(companyId) {
+      const st = getPartnerStats(companyId);
+      const sec = STATE.selectedPartnerSection;
+      const q = STATE.companyDetailSearch.trim().toLowerCase();
+      const subF = STATE.companySubTypeFilter;
+
+      const rows = st.txs
+        .filter(pt => sec === 'ALL' || pt.Section === sec)
+        .filter(pt => !subF || (pt.SubType || '') === subF)
+        .filter(pt => {
+          if (!q) return true;
+          return (pt.PassengerName || '').toLowerCase().includes(q) ||
+            (pt.RefNo || '').toLowerCase().includes(q) ||
+            (pt.Details || '').toLowerCase().includes(q) ||
+            (pt.Country || '').toLowerCase().includes(q) ||
+            (pt.SubType || '').toLowerCase().includes(q) ||
+            (pt.SlipNo || '').toLowerCase().includes(q) ||
+            (pt.Description || '').toLowerCase().includes(q) ||
+            (pt.SrNo || '').toLowerCase().includes(q);
+        })
+        .sort((a, b) => (Number(a.SrNo) || 0) - (Number(b.SrNo) || 0) || (a.Date || '').localeCompare(b.Date || ''));
+
+      return rows.length ? rows.map((pt, idx) => {
+        const grp = getPartnerGroupStats(pt);
+        const isInstallment = Boolean(pt.ParentTxID);
+        const hasSlip = Boolean(pt.SlipData || pt.SlipNo);
+        const canPayNext = (!pt.ParentTxID && grp.groupRemaining > 0);
+        return `
+          <tr style="${isInstallment ? 'background:#F4FBF7;' : ''}">
+            <td>
+              <strong>${esc(pt.SrNo || (idx + 1))}</strong>
+              ${isInstallment ? '<br><span class="badge badge-paid" style="font-size:9px;margin-top:2px;">Next Pay</span>' : ''}
+            </td>
+            <td>
+              <span class="badge badge-gold">${esc(pt.Section)}</span>
+              ${pt.SubType ? `<br><span class="badge badge-country" style="font-size:9.5px;margin-top:3px;">${esc(pt.SubType)}</span>` : ''}
+            </td>
+            <td>
+              <strong>${esc(pt.PassengerName || '-')}</strong>
+              ${pt.Country ? `<br><span style="font-size:10.5px;color:var(--muted);">Country: <strong>${esc(pt.Country)}</strong></span>` : ''}
+            </td>
+            <td>
+              <strong>${esc(pt.RefNo || '-')}</strong>
+              ${pt.Details ? `<br><span style="font-size:10.5px;color:var(--muted);">${esc(pt.Details)}</span>` : ''}
+              ${pt.SlipNo ? `<br><span style="font-size:10px;color:#8A6B11;">Slip: <strong>${esc(pt.SlipNo)}</strong></span>` : ''}
+            </td>
+            <td style="white-space:nowrap;"><strong>${esc(pt.Date)}</strong><br><span style="font-size:10.5px;color:var(--muted);">${esc(formatTime12(pt.Time))}</span></td>
+            <td class="num" style="color:var(--danger);font-weight:600;">${pt.TotalAmount !== 0 ? money(pt.TotalAmount) : '-'}</td>
+            <td class="num" style="color:var(--success);font-weight:600;">${pt.PaidAmount !== 0 ? money(pt.PaidAmount) : '-'}</td>
+            <td class="num">
+              <span class="badge ${grp.groupRemaining > 0 ? 'badge-due' : 'badge-paid'}">
+                ${grp.groupRemaining > 0 ? money(grp.groupRemaining) : 'Cleared'}
+              </span>
+            </td>
+            <td>
+              ${esc(pt.AccountPaidFrom || '-')}
+              ${pt.CompanyAccount ? `<br><span style="font-size:10.5px;color:var(--muted);">To: ${esc(pt.CompanyAccount)}</span>` : ''}
+            </td>
+            <td>${renderDescriptionCellHtml(pt, true)}</td>
+            <td>
+              <div class="action-stack">
+                ${canPayNext ? `<button class="btn btn-gold btn-sm" onclick="openPartnerPayModal('${esc(pt.PTxID)}')">+ Pay Next</button>` : ''}
+                ${hasSlip ? `<button class="btn btn-slip btn-sm" onclick="openSlipModal('${esc(pt.PTxID)}', true)">Slip</button>` : ''}
+                <button class="btn btn-outline btn-sm" onclick="printSinglePartnerEntry('${esc(pt.PTxID)}')">Print</button>
+                <button class="btn btn-outline btn-sm" onclick="openPartnerTxModal('${esc(pt.PTxID)}')">Edit</button>
+                <button class="btn btn-danger btn-sm" onclick="openDeleteModal('PARTNER_TX','${esc(pt.PTxID)}','SR #${esc(pt.SrNo)} (${esc(pt.Section)})')">Del</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('') : `<tr><td colspan="11" style="text-align:center;color:var(--muted);padding:32px;">No entries in this section yet. Click "+ Add Entry" above to record Tickets, Umrah Packages, or Visas.</td></tr>`;
+    }
+
+    function updateCompanyRowsOnly(companyId) {
+      const tbody = document.getElementById('companyRowsBody');
+      if (tbody) tbody.innerHTML = buildCompanyRowsHtml(companyId);
+    }
+
+    function renderCompanyDetail() {
+      const comp = getPartnerCompany(STATE.selectedCompanyId);
+      if (!comp) { switchView('companies'); return; }
+      const st = getPartnerStats(comp.CompanyID);
+      const sec = STATE.selectedPartnerSection;
+      const activeKpi = sec === 'ALL'
+        ? { count: st.count, total: st.total, paid: st.paid, remaining: st.remaining }
+        : (st.sections[sec] || { count: 0, total: 0, paid: 0, remaining: 0 });
+
+      const subTypeOptions = sec === 'ALL'
+        ? []
+        : getPartnerSectionMeta(sec).subTypes;
+
+      document.getElementById('view-company-detail').innerHTML = `
+        <div class="page-header">
+          <div>
+            <button class="btn btn-outline btn-sm" style="margin-bottom:8px;" onclick="switchView('companies')">&larr; Back to Companies &amp; Agents</button>
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+              <h2>${esc(comp.Name)}</h2>
+              <span class="partner-type-pill">${esc(comp.CompanyType || 'Company')}</span>
+            </div>
+            <p style="color:var(--muted);font-size:13px;margin-top:3px;">
+              ${comp.ContactPerson ? `Contact: <strong>${esc(comp.ContactPerson)}</strong> &bull; ` : ''}
+              Phone: <strong>${esc(comp.Phone || '-')}</strong> &bull;
+              Email: <strong>${esc(comp.Email || '-')}</strong>
+              ${comp.Address ? ` &bull; ${esc(comp.Address)}` : ''}
+            </p>
+          </div>
+          <div class="toolbar">
+            <button class="btn btn-outline btn-sm" onclick="openPartnerCompanyModal('${esc(comp.CompanyID)}')">Edit Company</button>
+            <button class="btn btn-primary btn-sm" onclick="printCompanyLedger('${esc(comp.CompanyID)}')">Print Ledger</button>
+            <button class="btn btn-gold btn-sm" onclick="openPartnerTxModal(null,'${esc(comp.CompanyID)}','${esc(sec === 'ALL' ? 'Tickets' : sec)}')">+ Add ${sec === 'ALL' ? 'Entry' : esc(sec)}</button>
+            <button class="btn btn-danger btn-sm" onclick="openDeleteModal('PARTNER_COMPANY','${esc(comp.CompanyID)}','${esc(comp.Name)}')">Delete Company</button>
+          </div>
+        </div>
+
+        <!-- SEPARATE SECTION FOLDERS INSIDE COMPANY (ALL / TICKETS / UMRAH PACKAGES / VISAS) -->
+        <div class="section-tabs">
+          <button type="button" class="section-tab ${sec === 'ALL' ? 'active' : ''}" onclick="STATE.selectedPartnerSection='ALL';STATE.companySubTypeFilter='';renderCompanyDetail();">
+            All Sections <span class="tab-cnt">${st.count}</span>
+          </button>
+          ${PARTNER_SECTIONS.map(s => `
+            <button type="button" class="section-tab ${sec === s.id ? 'active' : ''}" onclick="STATE.selectedPartnerSection='${esc(s.id)}';STATE.companySubTypeFilter='';renderCompanyDetail();">
+              ${esc(s.label)} <span class="tab-cnt">${st.sections[s.id].count}</span>
+            </button>
+          `).join('')}
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card"><div class="kpi-label">${sec === 'ALL' ? 'Total Entries' : esc(sec) + ' Entries'}</div><div class="kpi-value">${activeKpi.count}</div></div>
+          <div class="kpi-card"><div class="kpi-label">Total Billed / Cost</div><div class="kpi-value">${money(activeKpi.total)}</div></div>
+          <div class="kpi-card"><div class="kpi-label">Total Paid</div><div class="kpi-value" style="color:var(--success);">${money(activeKpi.paid)}</div></div>
+          <div class="kpi-card"><div class="kpi-label">Remaining Payable</div><div class="kpi-value" style="color:${activeKpi.remaining > 0 ? 'var(--danger)' : 'var(--success)'};">${money(activeKpi.remaining)}</div></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3>${esc(comp.Name)} &mdash; ${sec === 'ALL' ? 'Complete Ledger (Tickets, Umrah & Visas)' : esc(sec) + ' Ledger'}</h3>
+            <div class="toolbar">
+              <input type="text" placeholder="Search Passenger, PNR, Visa #, Country, Slip..."
+                value="${esc(STATE.companyDetailSearch)}"
+                oninput="STATE.companyDetailSearch=this.value;updateCompanyRowsOnly('${esc(comp.CompanyID)}');" />
+              ${subTypeOptions.length ? `
+                <select onchange="STATE.companySubTypeFilter=this.value;updateCompanyRowsOnly('${esc(comp.CompanyID)}');">
+                  <option value="">All ${esc(sec)} Types</option>
+                  ${subTypeOptions.map(stOpt => `<option value="${esc(stOpt)}" ${STATE.companySubTypeFilter === stOpt ? 'selected' : ''}>${esc(stOpt)}</option>`).join('')}
+                </select>
+              ` : ''}
+              <button class="btn btn-gold btn-sm" onclick="openPartnerTxModal(null,'${esc(comp.CompanyID)}','Tickets')">+ Ticket</button>
+              <button class="btn btn-gold btn-sm" onclick="openPartnerTxModal(null,'${esc(comp.CompanyID)}','Umrah Packages')">+ Umrah</button>
+              <button class="btn btn-gold btn-sm" onclick="openPartnerTxModal(null,'${esc(comp.CompanyID)}','Visas')">+ Visa</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>SR#</th>
+                  <th>Section / Category</th>
+                  <th>Passenger / Country</th>
+                  <th>Ref / Details / Slip</th>
+                  <th>Date &amp; Time</th>
+                  <th class="num">Total Cost</th>
+                  <th class="num">Paid Amount</th>
+                  <th class="num">Remaining</th>
+                  <th>Account / Bank</th>
+                  <th>Description</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="companyRowsBody">${buildCompanyRowsHtml(comp.CompanyID)}</tbody>
+            </table>
+          </div>
         </div>
       `;
     }
@@ -1945,9 +2881,29 @@
       `;
     }
 
+    /* ==================== ROW ACTIONS HELPER ==================== */
+    function renderTxActionButtons(t, grp) {
+      const isRoot = !t.ParentTxID;
+      const canAddNext = (isRoot && grp.groupRemaining > 0);
+      const canRefund = (grp.groupReceived > 0 && t.EntryType !== 'REFUND');
+      const hasSlip = Boolean(t.SlipData || t.SlipNo);
+      return `
+        <div class="action-stack">
+          ${canAddNext ? `<button class="btn btn-gold btn-sm" onclick="openInstallmentModal('${esc(t.TxID)}')">+ Next Pay</button>` : ''}
+          ${canRefund ? `<button class="btn btn-refund btn-sm" onclick="openRefundModal('${esc(t.TxID)}')">Refund</button>` : ''}
+          ${hasSlip ? `<button class="btn btn-slip btn-sm" onclick="openSlipModal('${esc(t.TxID)}')">Slip</button>` : ''}
+          <button class="btn btn-primary btn-sm" onclick="downloadSingleTxPdf('${esc(t.TxID)}')">PDF</button>
+          <button class="btn btn-outline btn-sm" onclick="printSingleEntry('${esc(t.TxID)}')">Print</button>
+          <button class="btn btn-outline btn-sm" onclick="openTxModal('${esc(t.TxID)}')">Edit</button>
+          <button class="btn btn-danger btn-sm" onclick="openDeleteModal('TRANSACTION','${esc(t.TxID)}','SR #${esc(t.SrNo)} (${esc(t.PNR || t.ServiceType)})')">Del</button>
+        </div>
+      `;
+    }
+
     /* ==================== VIEW: DASHBOARD ==================== */
     function renderDashboard() {
       const { debit: totalDebit, credit: totalCredit, refunded: totalRefunded, receivable } = STATE.idx.totals;
+      const pt = STATE.idx.partnerTotals;
       const topBalances = STATE.customers.map(c => ({ ...c, ...getCustomerStats(c.CustomerID) }))
         .sort((a, b) => b.balance - a.balance).slice(0, 6);
       const recentTx = [...STATE.transactions].sort((a, b) => b.CreatedAt.localeCompare(a.CreatedAt)).slice(0, 8);
@@ -1960,16 +2916,18 @@
           </div>
           <div class="toolbar">
             <button class="btn btn-outline" onclick="openCustomerModal()">+ New Customer</button>
+            <button class="btn btn-outline" onclick="openPartnerCompanyModal()">+ New Company</button>
             <button class="btn btn-primary" onclick="openTxModal()">+ Add Entry</button>
           </div>
         </div>
 
         <div class="kpi-grid">
           <div class="kpi-card"><div class="kpi-label">Total Customers</div><div class="kpi-value">${STATE.customers.length}</div></div>
-          <div class="kpi-card"><div class="kpi-label">Total Amount</div><div class="kpi-value">${money(totalDebit)}</div></div>
+          <div class="kpi-card"><div class="kpi-label">Customer Total Amount</div><div class="kpi-value">${money(totalDebit)}</div></div>
           <div class="kpi-card"><div class="kpi-label">Net Receive Amount</div><div class="kpi-value" style="color:var(--success);">${money(totalCredit)}</div></div>
           <div class="kpi-card" style="border-left-color:var(--refund);"><div class="kpi-label">Total Refunded</div><div class="kpi-value" style="color:var(--refund);">${money(totalRefunded)}</div></div>
-          <div class="kpi-card"><div class="kpi-label">Total Remaining Due</div><div class="kpi-value" style="color:${receivable > 0 ? 'var(--danger)' : 'var(--success)'};">${money(receivable)}</div></div>
+          <div class="kpi-card"><div class="kpi-label">Customer Remaining Due</div><div class="kpi-value" style="color:${receivable > 0 ? 'var(--danger)' : 'var(--success)'};">${money(receivable)}</div></div>
+          <div class="kpi-card" style="border-left-color:var(--navy);"><div class="kpi-label">Companies Payable Due</div><div class="kpi-value" style="color:${pt.remaining > 0 ? 'var(--danger)' : 'var(--success)'};">${money(pt.remaining)}</div></div>
         </div>
 
         <div class="card">
@@ -2037,7 +2995,7 @@
       `;
     }
 
-    /* ==================== VIEW: STATEMENT & LEDGER ACCURACY (EASYPAISA / JAZZCASH STYLE) ==================== */
+    /* ==================== VIEW: STATEMENT & LEDGER ACCURACY ==================== */
     function computeClientAccuracyAndStatement() {
       let masterDebit = 0, masterCredit = 0, masterRefunded = 0;
       let orphanCount = 0, negativeErrors = 0, slipCount = 0;
@@ -2568,6 +3526,7 @@
     /* ==================== VIEW: AUDIT & DELETED ARCHIVE ==================== */
     function renderAudit() {
       const logsToShow = STATE.auditLogs.slice(0, 120);
+      const totalDeleted = STATE.deletedTransactions.length + STATE.deletedCustomers.length + STATE.deletedPartnerCompanies.length + STATE.deletedPartnerTransactions.length;
       document.getElementById('view-audit').innerHTML = `
         <div class="page-header">
           <div>
@@ -2578,7 +3537,7 @@
 
         <div class="card">
           <div class="card-head">
-            <h3>Deleted Archive / Recycle Bin (${STATE.deletedTransactions.length} Entries, ${STATE.deletedCustomers.length} Customers)</h3>
+            <h3>Deleted Archive / Recycle Bin (${STATE.deletedTransactions.length} Entries, ${STATE.deletedCustomers.length} Customers, ${STATE.deletedPartnerCompanies.length} Companies, ${STATE.deletedPartnerTransactions.length} Company Entries)</h3>
           </div>
           <div class="table-wrap">
             <table>
@@ -2588,7 +3547,7 @@
               <tbody>
                 ${STATE.deletedTransactions.map(t => `
                   <tr>
-                    <td><span class="badge badge-due">Entry</span></td>
+                    <td><span class="badge badge-due">Customer Entry</span></td>
                     <td>SR #${esc(t.SrNo)}<br><span style="font-size:11px;color:var(--muted);">${esc(t.TxID)}</span></td>
                     <td><strong>${esc(t.ServiceType)}</strong> &bull; ${esc(t.PNR || '-')} &bull; ${esc(t.Date)}</td>
                     <td class="num">Total: ${money(t.Debit)} / Recv: ${money(t.Credit)}</td>
@@ -2604,7 +3563,25 @@
                     <td><button class="btn btn-success btn-sm" onclick="restoreRecord('CUSTOMER','${esc(c.CustomerID)}',this)">Restore</button></td>
                   </tr>
                 `).join('')}
-                ${(!STATE.deletedTransactions.length && !STATE.deletedCustomers.length) ? '<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:20px;">Deleted Archive is empty.</td></tr>' : ''}
+                ${STATE.deletedPartnerTransactions.map(pt => `
+                  <tr>
+                    <td><span class="badge badge-gold">Company Entry</span></td>
+                    <td>SR #${esc(pt.SrNo)}<br><span style="font-size:11px;color:var(--muted);">${esc(pt.PTxID)}</span></td>
+                    <td><strong>${esc(pt.Section)}</strong>${pt.SubType ? ' (' + esc(pt.SubType) + ')' : ''} &bull; ${esc(pt.RefNo || '-')} &bull; ${esc(pt.Date)}</td>
+                    <td class="num">Cost: ${money(pt.TotalAmount)} / Paid: ${money(pt.PaidAmount)}</td>
+                    <td><button class="btn btn-success btn-sm" onclick="restoreRecord('PARTNER_TX','${esc(pt.PTxID)}',this)">Restore</button></td>
+                  </tr>
+                `).join('')}
+                ${STATE.deletedPartnerCompanies.map(pc => `
+                  <tr>
+                    <td><span class="badge badge-gold">Company</span></td>
+                    <td>${esc(pc.CompanyID)}</td>
+                    <td><strong>${esc(pc.Name)}</strong> &bull; ${esc(pc.CompanyType || '-')}</td>
+                    <td class="num">-</td>
+                    <td><button class="btn btn-success btn-sm" onclick="restoreRecord('PARTNER_COMPANY','${esc(pc.CompanyID)}',this)">Restore</button></td>
+                  </tr>
+                `).join('')}
+                ${totalDeleted === 0 ? '<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:20px;">Deleted Archive is empty.</td></tr>' : ''}
               </tbody>
             </table>
           </div>
@@ -2887,7 +3864,38 @@
       }
     }
 
-    function openSlipModal(txId) {
+    function openSlipModal(txId, isPartner = false) {
+      if (isPartner) {
+        const pt = STATE.partnerTransactions.find(t => t.PTxID === txId);
+        if (!pt) return;
+        const comp = getPartnerCompany(pt.CompanyID);
+        document.getElementById('slipModalTitle').textContent = 'Company Slip • SR #' + (pt.SrNo || '-');
+        document.getElementById('slipModalMeta').innerHTML = `
+          <strong>Company:</strong> ${esc(comp ? comp.Name : pt.CompanyID)} &bull;
+          <strong>Section:</strong> ${esc(pt.Section)}<br>
+          <strong>Slip #:</strong> ${esc(pt.SlipNo || 'Not numbered')} &bull;
+          <strong>Date:</strong> ${esc(pt.Date)} ${esc(formatTime12(pt.Time))} &bull;
+          <strong>Paid From:</strong> ${esc(pt.AccountPaidFrom || '-')}
+        `;
+        const body = document.getElementById('slipModalBody');
+        const printBtn = document.getElementById('slipPrintBtn');
+        const dlLink = document.getElementById('slipDownloadLink');
+        if (pt.SlipData) {
+          body.innerHTML = `<img src="${pt.SlipData}" alt="Payment Slip" style="max-width:100%;max-height:60vh;border-radius:8px;border:1px solid #CBD5E1;" />`;
+          printBtn.style.display = 'inline-flex';
+          printBtn.onclick = () => printSlipImage({ SrNo: pt.SrNo, SlipNo: pt.SlipNo, Date: pt.Date, SlipData: pt.SlipData }, comp ? comp.Name : pt.CompanyID);
+          dlLink.style.display = 'inline-flex';
+          dlLink.href = pt.SlipData;
+          dlLink.download = 'Company_Slip_SR' + (pt.SrNo || '1') + '.jpg';
+        } else {
+          body.innerHTML = `<div style="padding:24px;color:var(--muted);font-size:13px;">Slip Reference: <strong>${esc(pt.SlipNo)}</strong><br><br>No slip photo attached yet.</div>`;
+          printBtn.style.display = 'none';
+          dlLink.style.display = 'none';
+        }
+        openModal('slipModal');
+        return;
+      }
+
       const tx = STATE.transactions.find(t => t.TxID === txId);
       if (!tx) return;
       const c = getCustomer(tx.CustomerID);
@@ -2907,7 +3915,7 @@
       if (tx.SlipData) {
         body.innerHTML = `<img src="${tx.SlipData}" alt="Payment Slip" style="max-width:100%;max-height:60vh;border-radius:8px;border:1px solid #CBD5E1;" />`;
         printBtn.style.display = 'inline-flex';
-        printBtn.onclick = () => printSlipImage(tx);
+        printBtn.onclick = () => printSlipImage(tx, c ? c.Name : tx.CustomerID);
         dlLink.style.display = 'inline-flex';
         dlLink.href = tx.SlipData;
         dlLink.download = 'Slip_SR' + (tx.SrNo || '1') + '.jpg';
@@ -2923,8 +3931,8 @@
       openModal('slipModal');
     }
 
-    function printSlipImage(tx) {
-      const c = getCustomer(tx.CustomerID) || { Name: tx.CustomerID };
+    function printSlipImage(tx, partyName) {
+      const cName = partyName || ((getCustomer(tx.CustomerID) || {}).Name) || tx.CustomerID || '';
       const frame = document.getElementById('printFrame');
       const doc = frame.contentWindow.document;
       doc.open();
@@ -2933,12 +3941,421 @@
         <body style="font-family:Arial,sans-serif;padding:24px;text-align:center;">
           <h2 style="margin-bottom:4px;">${esc(STATE.agencyName)}</h2>
           <p style="color:#475569;font-size:13px;margin-top:0;">
-            Customer: <strong>${esc(c.Name)}</strong> | SR #${esc(tx.SrNo)} | Slip #: ${esc(tx.SlipNo || '-')} | ${esc(tx.Date)}
+            Name: <strong>${esc(cName)}</strong> | SR #${esc(tx.SrNo)} | Slip #: ${esc(tx.SlipNo || '-')} | ${esc(tx.Date)}
           </p>
           <img src="${tx.SlipData}" style="max-width:100%;max-height:80vh;border:1px solid #CBD5E1;border-radius:8px;" />
         </body></html>
       `);
       doc.close();
+      setTimeout(() => { frame.contentWindow.focus(); frame.contentWindow.print(); }, 250);
+    }
+
+    /* ==================== PARTNER COMPANY MODALS & ACTIONS ==================== */
+    function openPartnerCompanyModal(companyId = null) {
+      const form = document.getElementById('partnerCompanyForm');
+      form.reset();
+      const isEdit = Boolean(companyId);
+      document.getElementById('pcModalTitle').textContent = isEdit ? 'Edit Partner Company / Agent' : 'Add Partner Company / Agent';
+      document.getElementById('pcEditReasonGroup').style.display = isEdit ? 'block' : 'none';
+      document.getElementById('pcEditReason').required = isEdit;
+      document.getElementById('pcModalDeleteBtn').style.display = isEdit ? 'inline-flex' : 'none';
+
+      if (isEdit) {
+        const comp = getPartnerCompany(companyId);
+        document.getElementById('pcId').value = comp.CompanyID;
+        document.getElementById('pcName').value = comp.Name || '';
+        document.getElementById('pcType').value = comp.CompanyType || 'Travel Partner / Company';
+        document.getElementById('pcContactPerson').value = comp.ContactPerson || '';
+        document.getElementById('pcPhone').value = comp.Phone || '';
+        document.getElementById('pcEmail').value = comp.Email || '';
+        document.getElementById('pcAddress').value = comp.Address || '';
+        document.getElementById('pcNotes').value = comp.Notes || '';
+      } else {
+        document.getElementById('pcId').value = '';
+      }
+      openModal('partnerCompanyModal');
+    }
+
+    function deleteFromPartnerModal() {
+      const id = document.getElementById('pcId').value;
+      const name = document.getElementById('pcName').value.trim() || id;
+      if (!id) return;
+      closeModal('partnerCompanyModal');
+      openDeleteModal('PARTNER_COMPANY', id, name);
+    }
+
+    document.getElementById('partnerCompanyForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const id = document.getElementById('pcId').value;
+      const btn = document.getElementById('pcSubmitBtn');
+      const payload = {
+        CompanyID: id,
+        Name: document.getElementById('pcName').value.trim(),
+        CompanyType: document.getElementById('pcType').value,
+        ContactPerson: document.getElementById('pcContactPerson').value.trim(),
+        Phone: document.getElementById('pcPhone').value.trim(),
+        Email: document.getElementById('pcEmail').value.trim(),
+        Address: document.getElementById('pcAddress').value.trim(),
+        Notes: document.getElementById('pcNotes').value.trim(),
+        EditReason: document.getElementById('pcEditReason').value.trim()
+      };
+      btn.disabled = true;
+      btn.textContent = 'Saving...';
+      setBusy(true);
+      try {
+        const res = await apiCall(id ? 'updatePartnerCompany' : 'addPartnerCompany', { token: STATE.token, payload });
+        if (res.company) {
+          if (id) {
+            const idx = STATE.partnerCompanies.findIndex(c => c.CompanyID === id);
+            if (idx !== -1) STATE.partnerCompanies[idx] = res.company;
+          } else {
+            STATE.partnerCompanies.push(res.company);
+          }
+          rebuildIndexes();
+          saveLocalCache();
+          renderCurrentView();
+        }
+        closeModal('partnerCompanyModal');
+        toast(id ? 'Partner company updated!' : 'Partner company added!');
+      } catch (err) { toast('Error: ' + err.message); }
+      finally {
+        btn.disabled = false;
+        btn.textContent = 'Save Company / Agent';
+        setBusy(false);
+      }
+    });
+
+    function applyPartnerSectionLabels() {
+      const sec = document.getElementById('ptxSection').value;
+      const meta = getPartnerSectionMeta(sec);
+      document.getElementById('ptxRefLabel').textContent = meta.refLabel;
+      document.getElementById('ptxRefNo').placeholder = meta.refPlaceholder;
+      document.getElementById('ptxDetailLabel').textContent = meta.detailLabel;
+      document.getElementById('ptxDetails').placeholder = meta.detailPlaceholder;
+      document.getElementById('ptxCountryLabel').textContent = meta.countryLabel;
+      document.getElementById('ptxSubTypeLabel').textContent = meta.subTypeLabel;
+
+      const subSel = document.getElementById('ptxSubType');
+      const prevVal = subSel.value;
+      subSel.innerHTML = meta.subTypes.map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join('');
+      if (meta.subTypes.includes(prevVal)) subSel.value = prevVal;
+
+      const countryInput = document.getElementById('ptxCountry');
+      if (sec === 'Umrah Packages' && !countryInput.value) countryInput.value = 'Saudi Arabia';
+    }
+
+    function updatePartnerRemainingPreview() {
+      const tot = Number(document.getElementById('ptxTotal').value) || 0;
+      const pd = Number(document.getElementById('ptxPaid').value) || 0;
+      document.getElementById('ptxRemainingPreview').textContent = money(tot - pd);
+    }
+
+    function openPartnerTxModal(ptxId = null, preCompanyId = null, preSection = null) {
+      if (!STATE.partnerCompanies.length && !ptxId) {
+        toast('Please add a Partner Company / Agent first!');
+        openPartnerCompanyModal();
+        return;
+      }
+      const compSelect = document.getElementById('ptxCompanyId');
+      compSelect.innerHTML = STATE.partnerCompanies.map(c =>
+        `<option value="${esc(c.CompanyID)}">${esc(c.Name)} (${esc(c.CompanyType || 'Company')})</option>`
+      ).join('');
+
+      const isEdit = Boolean(ptxId);
+      document.getElementById('ptxModalTitle').textContent = isEdit ? 'Edit Company Ledger Entry' : 'Add Company Ledger Entry';
+      document.getElementById('ptxAuditBanner').style.display = isEdit ? 'block' : 'none';
+      document.getElementById('ptxEditReasonGroup').style.display = isEdit ? 'block' : 'none';
+      document.getElementById('ptxEditReason').required = isEdit;
+      compSelect.disabled = isEdit;
+
+      if (isEdit) {
+        const pt = STATE.partnerTransactions.find(x => x.PTxID === ptxId);
+        document.getElementById('ptxId').value = pt.PTxID;
+        document.getElementById('ptxSrNo').value = pt.SrNo || '';
+        compSelect.value = pt.CompanyID;
+        document.getElementById('ptxSection').value = pt.Section || 'Tickets';
+        applyPartnerSectionLabels();
+        if (pt.SubType) document.getElementById('ptxSubType').value = pt.SubType;
+        document.getElementById('ptxPassenger').value = pt.PassengerName || '';
+        document.getElementById('ptxCountry').value = pt.Country || '';
+        document.getElementById('ptxRefNo').value = pt.RefNo || '';
+        document.getElementById('ptxDetails').value = pt.Details || '';
+        document.getElementById('ptxDate').value = pt.Date || todayISO();
+        document.getElementById('ptxTime').value = pt.Time || nowTimeHHMM();
+        document.getElementById('ptxTotal').value = pt.TotalAmount;
+        document.getElementById('ptxPaid').value = pt.PaidAmount;
+        document.getElementById('ptxAccountPaidFrom').value = pt.AccountPaidFrom || '';
+        document.getElementById('ptxCompanyAccount').value = pt.CompanyAccount || '';
+        document.getElementById('ptxSlipNo').value = pt.SlipNo || '';
+        document.getElementById('ptxDesc').value = pt.Description || '';
+        document.getElementById('ptxEditReason').value = '';
+        setSlipPreviewState('ptx', pt.SlipData || '');
+      } else {
+        document.getElementById('partnerTxForm').reset();
+        document.getElementById('ptxId').value = '';
+        const compIdToUse = preCompanyId || STATE.selectedCompanyId || STATE.partnerCompanies[0].CompanyID;
+        compSelect.value = compIdToUse;
+        const secToUse = preSection || (STATE.selectedPartnerSection !== 'ALL' ? STATE.selectedPartnerSection : 'Tickets');
+        document.getElementById('ptxSection').value = secToUse;
+        const compStats = getPartnerStats(compIdToUse);
+        document.getElementById('ptxSrNo').value = compStats.count + 1;
+document.getElementById('ptxDate').value = todayISO();
+        document.getElementById('ptxTime').value = nowTimeHHMM();
+        document.getElementById('ptxTotal').value = 0;
+        document.getElementById('ptxPaid').value = 0;
+        applyPartnerSectionLabels();
+        setSlipPreviewState('ptx', '');
+      }
+      updatePartnerRemainingPreview();
+      openModal('partnerTxModal');
+    }
+
+    document.getElementById('partnerTxForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const id = document.getElementById('ptxId').value;
+      const btn = document.getElementById('ptxSubmitBtn');
+      const payload = {
+        PTxID: id,
+        SrNo: document.getElementById('ptxSrNo').value.trim(),
+        CompanyID: document.getElementById('ptxCompanyId').value,
+        Section: document.getElementById('ptxSection').value,
+        SubType: document.getElementById('ptxSubType').value,
+        PassengerName: document.getElementById('ptxPassenger').value.trim(),
+        Country: document.getElementById('ptxCountry').value.trim(),
+        RefNo: document.getElementById('ptxRefNo').value.trim(),
+        Details: document.getElementById('ptxDetails').value.trim(),
+        Date: document.getElementById('ptxDate').value,
+        Time: document.getElementById('ptxTime').value,
+        TotalAmount: Number(document.getElementById('ptxTotal').value) || 0,
+        PaidAmount: Number(document.getElementById('ptxPaid').value) || 0,
+        AccountPaidFrom: document.getElementById('ptxAccountPaidFrom').value.trim(),
+        CompanyAccount: document.getElementById('ptxCompanyAccount').value.trim(),
+        SlipNo: document.getElementById('ptxSlipNo').value.trim(),
+        SlipData: STATE.slipDrafts.ptx !== undefined ? STATE.slipDrafts.ptx : undefined,
+        Description: document.getElementById('ptxDesc').value.trim(),
+        EditReason: document.getElementById('ptxEditReason').value.trim()
+      };
+      btn.disabled = true;
+      btn.textContent = 'Saving...';
+      setBusy(true);
+      try {
+        const res = await apiCall(id ? 'updatePartnerTx' : 'addPartnerTx', { token: STATE.token, payload });
+        if (res.transaction) {
+          if (id) {
+            const idx = STATE.partnerTransactions.findIndex(t => t.PTxID === id);
+            if (idx !== -1) STATE.partnerTransactions[idx] = res.transaction;
+          } else {
+            STATE.partnerTransactions.push(res.transaction);
+          }
+          rebuildIndexes();
+          saveLocalCache();
+          renderCurrentView();
+        }
+        closeModal('partnerTxModal');
+        toast(id ? 'Company entry updated!' : 'Company entry saved!');
+      } catch (err) { toast('Error: ' + err.message); }
+      finally {
+        btn.disabled = false;
+        btn.textContent = 'Save Company Entry';
+        setBusy(false);
+      }
+    });
+
+    function openPartnerPayModal(ptxId) {
+      const pt = STATE.partnerTransactions.find(t => t.PTxID === ptxId);
+      if (!pt) return;
+      const comp = getPartnerCompany(pt.CompanyID);
+      const grp = getPartnerGroupStats(pt);
+      const meta = getPartnerSectionMeta(pt.Section);
+      STATE.partnerPayRemaining = grp.groupRemaining;
+
+      document.getElementById('partnerPayForm').reset();
+      setSlipPreviewState('ppay', '');
+      document.getElementById('ppayParentId').value = grp.rootId;
+      document.getElementById('ppaySummaryBox').innerHTML = `
+        <strong>Company:</strong> ${esc(comp ? comp.Name : pt.CompanyID)} &bull;
+        <strong>Section:</strong> ${esc(pt.Section)} ${pt.SubType ? '(' + esc(pt.SubType) + ')' : ''}<br>
+        <strong>${esc(meta.refLabel)}:</strong> ${esc(pt.RefNo || '-')} &bull;
+        <strong>Total Cost:</strong> ${money(grp.groupTotal)} &nbsp;|&nbsp;
+        <strong>Already Paid:</strong> ${money(grp.groupPaid)} &nbsp;|&nbsp;
+        <strong>Remaining Payable:</strong> ${money(grp.groupRemaining)}
+      `;
+      document.getElementById('ppayAmount').value = grp.groupRemaining > 0 ? grp.groupRemaining : '';
+      document.getElementById('ppayDate').value = todayISO();
+      document.getElementById('ppayTime').value = nowTimeHHMM();
+      updatePartnerPayPreview();
+      openModal('partnerPayModal');
+    }
+
+    function updatePartnerPayPreview() {
+      const pay = Number(document.getElementById('ppayAmount').value) || 0;
+      document.getElementById('ppayRemainingAfter').textContent = money(STATE.partnerPayRemaining - pay);
+    }
+
+    document.getElementById('partnerPayForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('ppaySubmitBtn');
+      const payload = {
+        ParentTxID: document.getElementById('ppayParentId').value,
+        PaidAmount: Number(document.getElementById('ppayAmount').value) || 0,
+        Date: document.getElementById('ppayDate').value,
+        Time: document.getElementById('ppayTime').value,
+        AccountPaidFrom: document.getElementById('ppayAccountPaidFrom').value.trim(),
+        CompanyAccount: document.getElementById('ppayCompanyAccount').value.trim(),
+        SlipNo: document.getElementById('ppaySlipNo').value.trim(),
+        SlipData: STATE.slipDrafts.ppay || '',
+        Description: document.getElementById('ppayDesc').value.trim()
+      };
+      btn.disabled = true;
+      btn.textContent = 'Saving...';
+      setBusy(true);
+      try {
+        const res = await apiCall('addPartnerPayment', { token: STATE.token, payload });
+        if (res.transaction) {
+          STATE.partnerTransactions.push(res.transaction);
+          rebuildIndexes();
+          saveLocalCache();
+          renderCurrentView();
+        }
+        closeModal('partnerPayModal');
+        toast('Company payment saved! Remaining payable updated.');
+      } catch (err) { toast('Error: ' + err.message); }
+      finally {
+        btn.disabled = false;
+        btn.textContent = 'Save Company Payment';
+        setBusy(false);
+      }
+    });
+
+    function printSinglePartnerEntry(ptxId) {
+      const pt = STATE.partnerTransactions.find(t => t.PTxID === ptxId);
+      if (!pt) return;
+      const comp = getPartnerCompany(pt.CompanyID) || { Name: pt.CompanyID, ContactPerson: '-', Phone: '-', Email: '-' };
+      const grp = getPartnerGroupStats(pt);
+      const meta = getPartnerSectionMeta(pt.Section);
+      const logoHtml = STATE.settings.LOGO_DATA
+        ? `<img src="${STATE.settings.LOGO_DATA}" style="width:54px;height:54px;border-radius:8px;border:1.5px solid #C9A227;object-fit:cover;" />`
+        : `<div style="width:48px;height:48px;border-radius:50%;border:2px solid #C9A227;background:#1C2541;color:#C9A227;text-align:center;line-height:48px;font-weight:bold;font-size:16px;">GI</div>`;
+
+      const html = `
+        <!DOCTYPE html><html><head><title>Company Voucher SR #${esc(pt.SrNo)}</title>
+        <style>
+          body{font-family:Arial,sans-serif;color:#1E293B;padding:24px;margin:0;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+          .hdr{background:#0B132B;color:#fff;padding:18px 22px;border-radius:8px;display:flex;justify-content:space-between;align-items:center;border-bottom:4px solid #C9A227;}
+          .box{border:1px solid #CBD5E1;border-radius:8px;padding:14px 16px;margin-top:16px;background:#FAF8F5;}
+          table{width:100%;border-collapse:collapse;margin-top:16px;}
+          th{background:#0B132B;color:#E5C158;padding:9px;text-align:left;font-size:12px;}
+          td{padding:9px;border-bottom:1px solid #E2E8F0;font-size:13px;}
+          .sum{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px;}
+          .sc{border:1px solid #CBD5E1;border-radius:8px;padding:10px;text-align:center;background:#FBF7EB;}
+          .sl{font-size:10px;color:#64748B;text-transform:uppercase;}
+          .sv{font-size:15px;font-weight:bold;margin-top:4px;color:#0B132B;}
+          @media print { body{padding:0;} }
+        </style></head><body>
+        <div class="hdr">
+          <div style="display:flex;align-items:center;gap:14px;">
+            ${logoHtml}
+            <div>
+              <div style="font-size:10px;letter-spacing:2px;color:#E5C158;">B2B PARTNER / SUPPLIER PAYMENT VOUCHER</div>
+              <div style="font-size:19px;font-weight:bold;margin-top:2px;">${esc(STATE.agencyName)}</div>
+              <div style="font-size:11px;color:#CBD5E1;margin-top:2px;">${esc(STATE.agencyEmail)} ${STATE.settings.OFFICE_PHONE ? '| ' + esc(STATE.settings.OFFICE_PHONE) : ''}</div>
+            </div>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-size:11px;color:#E5C158;">SR NO</div>
+            <div style="font-size:18px;font-weight:bold;">#${esc(pt.SrNo || '-')}</div>
+            <div style="font-size:10px;color:#CBD5E1;">${esc(pt.PTxID)}</div>
+          </div>
+        </div>
+        <div class="box" style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+          <div>
+            <div style="font-size:10px;color:#64748B;text-transform:uppercase;">Partner Company / Agent</div>
+            <div style="font-size:16px;font-weight:bold;margin-top:2px;">${esc(comp.Name)}</div>
+            <div style="font-size:12px;margin-top:3px;">Contact: <strong>${esc(comp.ContactPerson || '-')}</strong> &bull; Phone: ${esc(comp.Phone || '-')}</div>
+            ${pt.PassengerName ? `<div style="font-size:12px;margin-top:2px;">Passenger: <strong>${esc(pt.PassengerName)}</strong></div>` : ''}
+          </div>
+          <div style="font-size:12.5px;">
+            <div><strong>Section:</strong> ${esc(pt.Section)} ${pt.SubType ? '(' + esc(pt.SubType) + ')' : ''}</div>
+            <div style="margin-top:4px;"><strong>${esc(meta.refLabel)}:</strong> ${esc(pt.RefNo || '-')} ${pt.Country ? '&bull; ' + esc(pt.Country) : ''}</div>
+            <div style="margin-top:4px;"><strong>${esc(meta.detailLabel)}:</strong> ${esc(pt.Details || '-')}</div>
+            ${pt.SlipNo ? `<div style="margin-top:4px;"><strong>Slip #:</strong> ${esc(pt.SlipNo)}</div>` : ''}
+            <div style="margin-top:4px;"><strong>Date &amp; Time:</strong> ${esc(pt.Date)} &bull; ${esc(formatTime12(pt.Time))}</div>
+          </div>
+        </div>
+        <table>
+          <thead><tr><th>Paid From (Our Account)</th><th>To (Company Account)</th><th>Description / Particulars</th></tr></thead>
+          <tbody><tr>
+            <td>${esc(pt.AccountPaidFrom || '-')}</td>
+            <td>${esc(pt.CompanyAccount || '-')}</td>
+            <td>${esc(pt.Description || '-')}</td>
+          </tr></tbody>
+        </table>
+        <div class="sum">
+          <div class="sc"><div class="sl">Deal Total Cost</div><div class="sv">${money(grp.groupTotal)}</div></div>
+          <div class="sc"><div class="sl">Total Paid</div><div class="sv" style="color:#065F46;">${money(grp.groupPaid)}</div></div>
+          <div class="sc"><div class="sl">Remaining Payable</div><div class="sv" style="color:${grp.groupRemaining > 0 ? '#991B1B' : '#065F46'};">${money(grp.groupRemaining)}</div></div>
+        </div>
+        </body></html>
+      `;
+      const frame = document.getElementById('printFrame');
+      const doc = frame.contentWindow.document;
+      doc.open(); doc.write(html); doc.close();
+      setTimeout(() => { frame.contentWindow.focus(); frame.contentWindow.print(); }, 250);
+    }
+
+    function printCompanyLedger(companyId) {
+      const comp = getPartnerCompany(companyId);
+      if (!comp) return;
+      const st = getPartnerStats(companyId);
+      const sec = STATE.selectedPartnerSection;
+      const rows = st.txs.filter(pt => sec === 'ALL' || pt.Section === sec);
+      const activeKpi = sec === 'ALL' ? st : (st.sections[sec] || st);
+
+      const html = `
+        <!DOCTYPE html><html><head><title>${esc(comp.Name)} Ledger</title>
+        <style>
+          body{font-family:Arial,sans-serif;color:#1E293B;padding:20px;margin:0;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+          .hdr{background:#0B132B;color:#fff;padding:16px 20px;border-radius:8px;border-bottom:4px solid #C9A227;display:flex;justify-content:space-between;align-items:center;}
+          table{width:100%;border-collapse:collapse;margin-top:16px;font-size:11.5px;}
+          th{background:#0B132B;color:#E5C158;padding:8px;text-align:left;}
+          td{padding:7px 8px;border-bottom:1px solid #E2E8F0;}
+          .num{text-align:right;}
+          @media print { body{padding:0;} }
+        </style></head><body>
+        <div class="hdr">
+          <div>
+            <div style="font-size:10px;letter-spacing:2px;color:#E5C158;">PARTNER COMPANY / AGENT LEDGER STATEMENT</div>
+            <div style="font-size:18px;font-weight:bold;margin-top:2px;">${esc(STATE.agencyName)}</div>
+            <div style="font-size:12px;color:#CBD5E1;margin-top:3px;">Partner: <strong>${esc(comp.Name)}</strong> (${esc(comp.CompanyType || 'Company')}) &bull; Section: <strong>${esc(sec)}</strong></div>
+          </div>
+          <div style="text-align:right;font-size:12px;">
+            <div>Total Cost: <strong>${money(activeKpi.total)}</strong></div>
+            <div>Total Paid: <strong style="color:#6EE7B7;">${money(activeKpi.paid)}</strong></div>
+            <div>Remaining: <strong style="color:#FCA5A5;">${money(activeKpi.remaining)}</strong></div>
+          </div>
+        </div>
+        <table>
+          <thead><tr><th>SR#</th><th>Date</th><th>Section / Type</th><th>Passenger</th><th>Ref / Details</th><th>Account</th><th class="num">Total</th><th class="num">Paid</th></tr></thead>
+          <tbody>
+            ${rows.map((pt, i) => `
+              <tr>
+                <td>${esc(pt.SrNo || (i + 1))}</td>
+                <td>${esc(pt.Date)}</td>
+                <td>${esc(pt.Section)}${pt.SubType ? ' (' + esc(pt.SubType) + ')' : ''}</td>
+                <td>${esc(pt.PassengerName || '-')}</td>
+                <td>${esc(pt.RefNo || '-')} ${pt.Details ? '&bull; ' + esc(pt.Details) : ''}</td>
+                <td>${esc(pt.AccountPaidFrom || '-')}</td>
+                <td class="num">${money(pt.TotalAmount)}</td>
+                <td class="num">${money(pt.PaidAmount)}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+        </body></html>
+      `;
+      const frame = document.getElementById('printFrame');
+      const doc = frame.contentWindow.document;
+      doc.open(); doc.write(html); doc.close();
       setTimeout(() => { frame.contentWindow.focus(); frame.contentWindow.print(); }, 250);
     }
 
@@ -3343,6 +4760,16 @@
           cascadeBox.style.display = 'none';
           archiveCheck.checked = true;
         }
+      } else if (type === 'PARTNER_COMPANY') {
+        const ptxCount = STATE.partnerTransactions.filter(t => t.CompanyID === id).length;
+        if (ptxCount > 0) {
+          cascadeBox.style.display = 'block';
+          archiveCheck.checked = true;
+          document.getElementById('delCascadeText').textContent = `Also move this company's ${ptxCount} ledger ${ptxCount === 1 ? 'entry' : 'entries'} to Deleted Archive`;
+        } else {
+          cascadeBox.style.display = 'none';
+          archiveCheck.checked = true;
+        }
       } else {
         cascadeBox.style.display = 'none';
       }
@@ -3368,7 +4795,7 @@
             STATE.transactions.splice(idx, 1);
             STATE.deletedTransactions.unshift(item);
           }
-        } else {
+        } else if (type === 'CUSTOMER') {
           const res = await apiCall('deleteCustomer', { token: STATE.token, payload: { CustomerID: id, Reason: reason, ArchiveTransactions: archiveTx } });
           const idx = STATE.customers.findIndex(c => c.CustomerID === id);
           if (idx !== -1) {
@@ -3390,12 +4817,42 @@
             STATE.activeView = 'customers';
             STATE.selectedCustomerId = null;
           }
+        } else if (type === 'PARTNER_TX') {
+          await apiCall('deletePartnerTx', { token: STATE.token, payload: { PTxID: id, Reason: reason } });
+          const idx = STATE.partnerTransactions.findIndex(t => t.PTxID === id);
+          if (idx !== -1) {
+            const item = { ...STATE.partnerTransactions[idx], Status: 'DELETED' };
+            STATE.partnerTransactions.splice(idx, 1);
+            STATE.deletedPartnerTransactions.unshift(item);
+          }
+        } else if (type === 'PARTNER_COMPANY') {
+          const res = await apiCall('deletePartnerCompany', { token: STATE.token, payload: { CompanyID: id, Reason: reason, ArchiveTransactions: archiveTx } });
+          const idx = STATE.partnerCompanies.findIndex(c => c.CompanyID === id);
+          if (idx !== -1) {
+            const item = { ...STATE.partnerCompanies[idx], Status: 'DELETED' };
+            STATE.partnerCompanies.splice(idx, 1);
+            STATE.deletedPartnerCompanies.unshift(item);
+          }
+          const archivedSet = new Set(res.archivedTxIds || []);
+          if (archiveTx) {
+            for (let i = STATE.partnerTransactions.length - 1; i >= 0; i--) {
+              if (STATE.partnerTransactions[i].CompanyID === id || archivedSet.has(STATE.partnerTransactions[i].PTxID)) {
+                const moved = { ...STATE.partnerTransactions[i], Status: 'DELETED' };
+                STATE.partnerTransactions.splice(i, 1);
+                STATE.deletedPartnerTransactions.unshift(moved);
+              }
+            }
+          }
+          if (STATE.activeView === 'company-detail' && STATE.selectedCompanyId === id) {
+            STATE.activeView = 'companies';
+            STATE.selectedCompanyId = null;
+          }
         }
         rebuildIndexes();
         saveLocalCache();
-        switchView(STATE.activeView, STATE.selectedCustomerId, STATE.selectedFolder);
+        switchView(STATE.activeView, STATE.selectedCustomerId, STATE.selectedFolder, STATE.selectedCompanyId);
         closeModal('deleteModal');
-        toast(type === 'CUSTOMER' ? 'Customer deleted & moved to Deleted Archive.' : 'Entry deleted (safely stored in Deleted Archive).');
+        toast('Record moved to Deleted Archive safely.');
       } catch (err) { toast('Error: ' + err.message); }
       finally {
         btn.disabled = false;
@@ -3416,7 +4873,7 @@
             STATE.deletedTransactions.splice(idx, 1);
             STATE.transactions.push(item);
           }
-        } else {
+        } else if (type === 'CUSTOMER') {
           const res = await apiCall('restoreCustomer', { token: STATE.token, payload: { CustomerID: id, RestoreTransactions: true } });
           const idx = STATE.deletedCustomers.findIndex(c => c.CustomerID === id);
           if (idx !== -1) {
@@ -3430,6 +4887,30 @@
               const moved = { ...STATE.deletedTransactions[i], Status: 'ACTIVE' };
               STATE.deletedTransactions.splice(i, 1);
               STATE.transactions.push(moved);
+            }
+          }
+        } else if (type === 'PARTNER_TX') {
+          await apiCall('restorePartnerTx', { token: STATE.token, payload: { PTxID: id } });
+          const idx = STATE.deletedPartnerTransactions.findIndex(t => t.PTxID === id);
+          if (idx !== -1) {
+            const item = { ...STATE.deletedPartnerTransactions[idx], Status: 'ACTIVE' };
+            STATE.deletedPartnerTransactions.splice(idx, 1);
+            STATE.partnerTransactions.push(item);
+          }
+        } else if (type === 'PARTNER_COMPANY') {
+          const res = await apiCall('restorePartnerCompany', { token: STATE.token, payload: { CompanyID: id, RestoreTransactions: true } });
+          const idx = STATE.deletedPartnerCompanies.findIndex(c => c.CompanyID === id);
+          if (idx !== -1) {
+            const item = { ...STATE.deletedPartnerCompanies[idx], Status: 'ACTIVE' };
+            STATE.deletedPartnerCompanies.splice(idx, 1);
+            STATE.partnerCompanies.push(item);
+          }
+          const restoredSet = new Set(res.restoredTxIds || []);
+          for (let i = STATE.deletedPartnerTransactions.length - 1; i >= 0; i--) {
+            if (restoredSet.has(STATE.deletedPartnerTransactions[i].PTxID)) {
+              const moved = { ...STATE.deletedPartnerTransactions[i], Status: 'ACTIVE' };
+              STATE.deletedPartnerTransactions.splice(i, 1);
+              STATE.partnerTransactions.push(moved);
             }
           }
         }
