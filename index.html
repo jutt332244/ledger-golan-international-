@@ -102,6 +102,12 @@
       border-radius: 8px; font-family: inherit; font-size: 13px;
       color: var(--text); background: var(--white); transition: border-color 0.18s, box-shadow 0.18s;
     }
+    select {
+      padding-right: 28px;
+      text-overflow: ellipsis;
+      overflow: hidden;
+      white-space: nowrap;
+    }
     input:focus, select:focus, textarea:focus {
       outline: none; border-color: var(--gold);
       box-shadow: 0 0 0 3px rgba(201, 162, 39, 0.15);
@@ -191,9 +197,7 @@
       background: linear-gradient(135deg, #0B132B, #162347);
       color: var(--gold-soft); box-shadow: 0 4px 12px rgba(11,19,43,0.14);
     }
-    .nav-divider {
-      height: 1px; background: var(--border); margin: 6px 4px;
-    }
+    .nav-divider { height: 1px; background: var(--border); margin: 6px 4px; }
     .sidebar-note {
       margin-top: auto; padding: 12px; border-radius: 10px; background: var(--gold-bg);
       border: 1px solid var(--gold-border); font-size: 11px; color: #7A5C0C; line-height: 1.5;
@@ -277,9 +281,7 @@
       font-family: 'Playfair Display', Georgia, serif;
       font-size: 22px; color: var(--white); line-height: 1.25;
     }
-    .partner-box-sub {
-      font-size: 12.5px; color: #CBD5E1; margin-top: 4px;
-    }
+    .partner-box-sub { font-size: 12.5px; color: #CBD5E1; margin-top: 4px; }
     .partner-box-kpis {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
       gap: 12px; margin-bottom: 16px; position: relative; z-index: 1;
@@ -314,6 +316,108 @@
       background: linear-gradient(135deg, #0B132B, #1C2541); color: var(--gold-soft);
       border: 1px solid rgba(201,162,39,0.5); letter-spacing: 0.3px;
     }
+
+    /* LUXURY COMPANY PAYMENT & SETTLEMENT WALLET BOX */
+    .company-wallet-box {
+      background: linear-gradient(135deg, #080F24 0%, #0E1838 55%, #182752 100%);
+      border: 2px solid var(--gold);
+      border-radius: 16px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      color: var(--white);
+      box-shadow: 0 20px 44px rgba(11, 19, 43, 0.24);
+      position: relative;
+      overflow: hidden;
+    }
+    .company-wallet-box::before {
+      content: "";
+      position: absolute; right: -60px; top: -60px; width: 240px; height: 240px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(229,193,88,0.18), transparent 70%);
+      pointer-events: none;
+    }
+    .wallet-top {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 14px; flex-wrap: wrap; margin-bottom: 16px; position: relative; z-index: 1;
+    }
+    .wallet-eyebrow {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 10px; font-weight: 700; letter-spacing: 1.7px; text-transform: uppercase;
+      color: var(--gold-soft); background: rgba(201,162,39,0.16);
+      border: 1px solid rgba(229,193,88,0.4); padding: 4px 10px; border-radius: 6px; margin-bottom: 7px;
+    }
+    .wallet-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 21px; color: var(--white);
+    }
+    .wallet-sub { font-size: 12px; color: #CBD5E1; margin-top: 3px; }
+    .wallet-stats-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 13px; position: relative; z-index: 1;
+    }
+    .wallet-stat-card {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(229,193,88,0.3);
+      border-radius: 12px;
+      padding: 14px 16px;
+      backdrop-filter: blur(4px);
+    }
+    .wallet-stat-card.paid-card {
+      border-color: rgba(110, 231, 183, 0.42);
+      background: rgba(6, 95, 70, 0.22);
+    }
+    .wallet-stat-card.due-card {
+      border-color: rgba(229, 193, 88, 0.65);
+      background: rgba(201, 162, 39, 0.14);
+    }
+    .wallet-stat-lbl {
+      font-size: 10.5px; font-weight: 700; letter-spacing: 0.7px; text-transform: uppercase;
+      color: var(--gold-soft);
+    }
+    .wallet-stat-val {
+      font-size: 23px; font-weight: 700; margin-top: 5px; font-variant-numeric: tabular-nums;
+      color: var(--white);
+    }
+    .wallet-stat-note { font-size: 11px; color: #CBD5E1; margin-top: 4px; }
+    .wallet-slips-wrap {
+      margin-top: 16px; padding-top: 15px;
+      border-top: 1px solid rgba(229,193,88,0.28);
+      position: relative; z-index: 1;
+    }
+    .wallet-slips-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      flex-wrap: wrap; margin-bottom: 10px;
+    }
+    .wallet-slips-title {
+      font-size: 12px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase;
+      color: var(--gold-soft);
+    }
+    .wallet-slips-strip {
+      display: flex; gap: 10px; overflow-x: auto; padding-bottom: 4px;
+    }
+    .wallet-slip-chip {
+      display: flex; align-items: center; gap: 10px; flex-shrink: 0;
+      background: rgba(255,255,255,0.96); color: var(--navy);
+      border: 1.5px solid var(--gold); border-radius: 10px;
+      padding: 8px 11px; cursor: pointer; transition: transform 0.15s, box-shadow 0.15s;
+      min-width: 215px;
+    }
+    .wallet-slip-chip:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,0.28); }
+    .wallet-slip-thumb {
+      width: 44px; height: 44px; border-radius: 7px; object-fit: cover;
+      border: 1.5px solid var(--gold); background: var(--ivory); flex-shrink: 0;
+    }
+    .table-slip-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--gold-bg); border: 1.5px solid var(--gold-border);
+      border-radius: 7px; padding: 4px 8px; cursor: pointer; font-family: inherit;
+      font-size: 11px; font-weight: 700; color: #7A5C0C; margin-top: 4px;
+    }
+    .table-slip-btn:hover { background: #F5EBC8; border-color: var(--gold); }
+    .table-slip-mini {
+      width: 24px; height: 24px; border-radius: 4px; object-fit: cover; border: 1px solid var(--gold);
+    }
+
     .section-tabs {
       display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px;
       background: var(--white); padding: 10px 12px; border-radius: 12px;
@@ -375,10 +479,11 @@
     .badge-adv { background: #EFF6FF; color: #1D4ED8; border: 1px solid #BFDBFE; }
     .badge-gold { background: var(--gold-bg); color: #8A6B11; border: 1px solid var(--gold-border); }
     .badge-country { background: #EEF2FF; color: #3730A3; border: 1px solid #C7D2FE; }
-    .action-stack { display: flex; gap: 4px; flex-wrap: wrap; min-width: 175px; }
+    .badge-bill { background: #0B132B; color: var(--gold-soft); border: 1px solid var(--gold); }
+    .action-stack { display: flex; gap: 4px; flex-wrap: wrap; min-width: 155px; }
     .desc-card {
-      min-width: 245px;
-      max-width: 340px;
+      min-width: 225px;
+      max-width: 320px;
       background: linear-gradient(180deg, #FCFBF7 0%, #F7F3E6 100%);
       border: 1px solid #EAE2C8;
       border-left: 3px solid var(--gold);
@@ -390,55 +495,25 @@
       white-space: normal;
       word-break: break-word;
     }
-    .desc-line {
-      padding: 2.5px 0;
-      border-bottom: 1px dashed rgba(201, 162, 39, 0.28);
-    }
+    .desc-line { padding: 2.5px 0; border-bottom: 1px dashed rgba(201, 162, 39, 0.28); }
     .desc-line:last-of-type { border-bottom: none; }
     .desc-amt { color: var(--navy); font-weight: 700; }
     .desc-more-btn {
-      margin-top: 6px;
-      background: var(--navy);
-      color: var(--gold-soft);
-      border: 1px solid var(--gold);
-      border-radius: 5px;
-      padding: 3.5px 9px;
-      font-size: 10px;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      letter-spacing: 0.25px;
-      font-family: inherit;
+      margin-top: 6px; background: var(--navy); color: var(--gold-soft);
+      border: 1px solid var(--gold); border-radius: 5px; padding: 3.5px 9px;
+      font-size: 10px; font-weight: 700; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 4px; letter-spacing: 0.25px; font-family: inherit;
     }
     .desc-more-btn:hover { background: var(--navy-light); }
     .desc-modal-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 9px;
-      padding: 8px 10px;
-      background: var(--white);
-      border: 1px solid #ECE6D3;
-      border-left: 3px solid var(--gold);
-      border-radius: 7px;
-      font-size: 13px;
-      line-height: 1.5;
-      color: var(--navy);
+      display: flex; align-items: flex-start; gap: 9px; padding: 8px 10px;
+      background: var(--white); border: 1px solid #ECE6D3; border-left: 3px solid var(--gold);
+      border-radius: 7px; font-size: 13px; line-height: 1.5; color: var(--navy);
     }
     .desc-modal-num {
-      min-width: 22px;
-      height: 22px;
-      border-radius: 5px;
-      background: var(--navy);
-      color: var(--gold-soft);
-      font-size: 11px;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      margin-top: 1px;
+      min-width: 22px; height: 22px; border-radius: 5px; background: var(--navy); color: var(--gold-soft);
+      font-size: 11px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center;
+      flex-shrink: 0; margin-top: 1px;
     }
 
     /* STATEMENT & ACCURACY AUDIT STYLES */
@@ -507,13 +582,11 @@
       background: var(--ivory); border: 1px solid var(--gold-border); padding: 13px; border-radius: 10px; margin-bottom: 14px;
     }
     .slip-box {
-      background: #F8FAFC; border: 1.5px dashed #CBD5E1; padding: 12px; border-radius: 10px; margin-bottom: 14px;
+      background: #FBF9F2; border: 1.5px dashed var(--gold); padding: 13px; border-radius: 10px; margin-bottom: 14px;
     }
-    .slip-preview-wrap {
-      display: flex; align-items: center; gap: 12px; margin-top: 8px;
-    }
+    .slip-preview-wrap { display: flex; align-items: center; gap: 12px; margin-top: 8px; }
     .slip-thumb {
-      width: 72px; height: 72px; object-fit: cover; border-radius: 8px;
+      width: 76px; height: 76px; object-fit: cover; border-radius: 8px;
       border: 1.5px solid var(--gold); background: var(--white);
     }
     .remaining-preview {
@@ -764,12 +837,12 @@
       <form id="partnerCompanyForm">
         <input type="hidden" id="pcId" />
         <div class="audit-banner">
-          Company / Agent records are saved in a <strong>separate ledger</strong> (separate from your Customer data). Inside this folder you can manage <strong>Tickets</strong>, <strong>Umrah Packages</strong>, and <strong>Visas (3-Month / Multiple / Visit)</strong>.
+          Company / Agent records are saved in a <strong>separate ledger</strong> (separate from your Customer data). Inside this folder you can manage <strong>Tickets</strong>, <strong>Umrah Packages</strong>, and <strong>Visas (3-Month / Multiple / Visit)</strong>, plus weekly lump-sum payments &amp; slips.
         </div>
         <div class="grid-2">
           <div class="form-group">
             <label>Company / Agent Name *</label>
-            <input type="text" id="pcName" required placeholder="e.g. Al-Harmain Travels / AirBlue Consolidator" />
+            <input type="text" id="pcName" required placeholder="e.g. Flying Zone International" />
           </div>
           <div class="form-group">
             <label>Category / Work Type *</label>
@@ -821,15 +894,18 @@
     </div>
   </div>
 
-  <!-- MODAL: PARTNER COMPANY ENTRY (TICKETS / UMRAH / VISAS) -->
+  <!-- MODAL: PARTNER COMPANY BILL ENTRY (TICKETS / UMRAH / VISAS - CLEAN NO SLIP/REMAINING) -->
   <div id="partnerTxModal" class="modal-backdrop">
     <div class="modal">
       <div class="modal-head">
-        <h3 id="ptxModalTitle">Add Company Ledger Entry</h3>
+        <h3 id="ptxModalTitle">Add Company Bill Entry</h3>
         <button class="close-x" onclick="closeModal('partnerTxModal')">&times;</button>
       </div>
       <form id="partnerTxForm">
         <input type="hidden" id="ptxId" />
+        <div class="audit-banner" style="margin-bottom:12px;">
+          Yeh entry company ke ledger mein <strong>+ (Bill / Payable)</strong> ke taur par auto add hogi. Haftay ke end par payment &amp; slip lagane ke liye company folder ke top box se <strong>"+ Add Payment &amp; Slip"</strong> use karein.
+        </div>
         <div id="ptxAuditBanner" class="audit-banner" style="display:none;">
           Previous values will remain permanently saved in Audit History.
         </div>
@@ -879,7 +955,11 @@
           </div>
         </div>
 
-        <div class="grid-2">
+        <div class="grid-3">
+          <div class="form-group">
+            <label>Total Cost / Bill Amount *</label>
+            <input type="number" id="ptxTotal" step="0.01" min="0" required placeholder="e.g. 85000" />
+          </div>
           <div class="form-group">
             <label>Date *</label>
             <input type="date" id="ptxDate" required />
@@ -890,49 +970,6 @@
           </div>
         </div>
 
-        <div class="grid-2">
-          <div class="form-group">
-            <label>Total Cost / Bill Amount *</label>
-            <input type="number" id="ptxTotal" step="0.01" value="0" required oninput="updatePartnerRemainingPreview()" />
-          </div>
-          <div class="form-group">
-            <label>Paid Amount (Given to Company)</label>
-            <input type="number" id="ptxPaid" step="0.01" value="0" oninput="updatePartnerRemainingPreview()" />
-          </div>
-        </div>
-
-        <div class="remaining-preview">
-          <span>Remaining Payable to Company:</span>
-          <span id="ptxRemainingPreview">PKR 0.00</span>
-        </div>
-
-        <div class="grid-3">
-          <div class="form-group">
-            <label>Paid From (Our Account / Cash)</label>
-            <input type="text" id="ptxAccountPaidFrom" list="accountReceiveList" placeholder="e.g. Meezan Bank / Cash" />
-          </div>
-          <div class="form-group">
-            <label>To (Company Bank / Account)</label>
-            <input type="text" id="ptxCompanyAccount" placeholder="e.g. Company HBL #4455" />
-          </div>
-          <div class="form-group">
-            <label>Slip # / Invoice Ref</label>
-            <input type="text" id="ptxSlipNo" placeholder="e.g. INV-908" />
-          </div>
-        </div>
-
-        <div class="slip-box">
-          <label style="margin-bottom:6px;">Attach Company Slip / Invoice / Payment Proof (Optional)</label>
-          <input type="file" id="ptxSlipFile" accept="image/*" style="padding:6px;font-size:12px;" onchange="handleSlipUpload(event, 'ptx')" />
-          <div id="ptxSlipPreviewBox" class="slip-preview-wrap" style="display:none;">
-            <img id="ptxSlipPreviewImg" class="slip-thumb" alt="Slip Preview" />
-            <div>
-              <div style="font-size:11.5px;font-weight:700;color:var(--success);">Slip image ready</div>
-              <button type="button" class="btn btn-danger btn-sm" style="margin-top:4px;" onclick="clearSlipUpload('ptx')">Remove Slip</button>
-            </div>
-          </div>
-        </div>
-
         <div class="form-group">
           <label>Description / Particulars</label>
           <textarea id="ptxDesc" rows="2" placeholder="Pax count, visa validity, hotel nights, ticket remarks..."></textarea>
@@ -940,83 +977,92 @@
 
         <div class="form-group" id="ptxEditReasonGroup" style="display:none;">
           <label>Reason for Edit *</label>
-          <input type="text" id="ptxEditReason" placeholder="e.g. Updated rate or slip number" />
+          <input type="text" id="ptxEditReason" placeholder="e.g. Updated ticket rate or PNR" />
         </div>
 
         <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:8px;">
           <button type="button" class="btn btn-outline" onclick="closeModal('partnerTxModal')">Cancel</button>
-          <button type="submit" id="ptxSubmitBtn" class="btn btn-gold">Save Company Entry</button>
+          <button type="submit" id="ptxSubmitBtn" class="btn btn-gold">Save Bill Entry (+)</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- MODAL: PAY NEXT INSTALLMENT TO PARTNER COMPANY -->
-  <div id="partnerPayModal" class="modal-backdrop">
+  <!-- MODAL: COMPANY WEEKLY PAYMENT & SLIP (AUTO MINUS IN LEDGER) -->
+  <div id="partnerWeeklyPayModal" class="modal-backdrop">
     <div class="modal">
       <div class="modal-head">
-        <h3>+ Pay Next Installment to Company</h3>
-        <button class="close-x" onclick="closeModal('partnerPayModal')">&times;</button>
+        <h3 id="pwModalTitle">+ Add Company Payment &amp; Slip</h3>
+        <button class="close-x" onclick="closeModal('partnerWeeklyPayModal')">&times;</button>
       </div>
-      <form id="partnerPayForm">
-        <input type="hidden" id="ppayParentId" />
-        <div id="ppaySummaryBox" class="audit-banner"></div>
+      <form id="partnerWeeklyPayForm">
+        <input type="hidden" id="pwPayId" />
+        <input type="hidden" id="pwCompanyId" />
+        <div id="pwSummaryBox" class="audit-banner"></div>
 
         <div class="grid-3">
           <div class="form-group">
-            <label>Payment Amount *</label>
-            <input type="number" id="ppayAmount" step="0.01" min="0.01" required oninput="updatePartnerPayPreview()" />
+            <label style="display:flex;justify-content:space-between;align-items:center;">
+              <span>Payment Amount *</span>
+              <button type="button" id="pwFillFullBtn" class="btn btn-slip btn-sm" style="padding:2px 6px;font-size:10px;" onclick="fillFullCompanyDue()">Fill Full Due</button>
+            </label>
+            <input type="number" id="pwAmount" step="0.01" min="0.01" required placeholder="e.g. 250000" oninput="updateWeeklyPayPreview()" />
           </div>
           <div class="form-group">
             <label>Payment Date *</label>
-            <input type="date" id="ppayDate" required />
+            <input type="date" id="pwDate" required />
           </div>
           <div class="form-group">
             <label>Payment Time *</label>
-            <input type="time" id="ppayTime" required />
+            <input type="time" id="pwTime" required />
           </div>
         </div>
 
         <div class="remaining-preview">
-          <span>Remaining Payable After Payment:</span>
-          <span id="ppayRemainingAfter">PKR 0.00</span>
+          <span>Remaining Payable After This Payment:</span>
+          <span id="pwRemainingAfter">PKR 0.00</span>
         </div>
 
         <div class="grid-3">
           <div class="form-group">
             <label>Paid From (Our Account / Cash) *</label>
-            <input type="text" id="ppayAccountPaidFrom" list="accountReceiveList" required placeholder="e.g. Meezan Bank" />
+            <input type="text" id="pwAccountPaidFrom" list="accountReceiveList" required placeholder="e.g. Meezan Bank / Cash" />
           </div>
           <div class="form-group">
-            <label>To (Company Bank Account)</label>
-            <input type="text" id="ppayCompanyAccount" placeholder="e.g. Company HBL #4455" />
+            <label>To (Company Bank / Account)</label>
+            <input type="text" id="pwCompanyAccount" placeholder="e.g. Company HBL #4455" />
           </div>
           <div class="form-group">
-            <label>Slip / Transfer #</label>
-            <input type="text" id="ppaySlipNo" placeholder="e.g. TRF-310" />
+            <label>Slip # / Transfer Ref</label>
+            <input type="text" id="pwSlipNo" placeholder="e.g. TRF-908" />
           </div>
         </div>
 
         <div class="slip-box">
-          <label style="margin-bottom:6px;">Attach Transfer Slip Photo (Optional)</label>
-          <input type="file" id="ppaySlipFile" accept="image/*" style="padding:6px;font-size:12px;" onchange="handleSlipUpload(event, 'ppay')" />
-          <div id="ppaySlipPreviewBox" class="slip-preview-wrap" style="display:none;">
-            <img id="ppaySlipPreviewImg" class="slip-thumb" alt="Slip Preview" />
+          <label style="margin-bottom:6px;">Attach Payment Slip / Bank Transfer Proof (Shows in Company Box &amp; Ledger)</label>
+          <input type="file" id="pwSlipFile" accept="image/*" style="padding:6px;font-size:12px;" onchange="handleSlipUpload(event, 'pw')" />
+          <div id="pwSlipPreviewBox" class="slip-preview-wrap" style="display:none;">
+            <img id="pwSlipPreviewImg" class="slip-thumb" alt="Slip Preview" />
             <div>
-              <div style="font-size:11.5px;font-weight:700;color:var(--success);">Slip image ready</div>
-              <button type="button" class="btn btn-danger btn-sm" style="margin-top:4px;" onclick="clearSlipUpload('ppay')">Remove Slip</button>
+              <div style="font-size:11.5px;font-weight:700;color:var(--success);">Slip image ready — will be displayed in your company ledger</div>
+              <button type="button" class="btn btn-danger btn-sm" style="margin-top:4px;" onclick="clearSlipUpload('pw')">Remove Slip</button>
             </div>
           </div>
         </div>
 
         <div class="form-group">
-          <label>Description / Payment Notes</label>
-          <textarea id="ppayDesc" rows="2" placeholder="e.g. Balance cleared via online bank transfer"></textarea>
+          <label>Description / Weekly Payment Notes</label>
+          <textarea id="pwDesc" rows="2" placeholder="e.g. Weekly settlement payment via online bank transfer..."></textarea>
+        </div>
+
+        <div class="form-group" id="pwEditReasonGroup" style="display:none;">
+          <label>Reason for Edit *</label>
+          <input type="text" id="pwEditReason" placeholder="e.g. Updated payment amount or slip" />
         </div>
 
         <div style="display:flex;justify-content:flex-end;gap:10px;">
-          <button type="button" class="btn btn-outline" onclick="closeModal('partnerPayModal')">Cancel</button>
-          <button type="submit" id="ppaySubmitBtn" class="btn btn-gold">Save Company Payment</button>
+          <button type="button" class="btn btn-outline" onclick="closeModal('partnerWeeklyPayModal')">Cancel</button>
+          <button type="submit" id="pwSubmitBtn" class="btn btn-gold">Save Payment &amp; Slip (-)</button>
         </div>
       </form>
     </div>
@@ -1058,7 +1104,6 @@
           </div>
         </div>
 
-        <!-- CUSTOMER DETAILS & CONTACT SYNC PANEL (ALWAYS VISIBLE FOR BOTH NEW & EXISTING) -->
         <div class="quick-cust-box">
           <div id="custBoxHeading" style="font-size:12px;font-weight:700;color:var(--navy);margin-bottom:8px;">
             Customer Contact Details (Editable - Saved Automatically)
@@ -1604,9 +1649,10 @@
       stmtFolder: '',
       stmtPreset: 'ALL',
       pendingLogoData: undefined,
-      slipDrafts: { tx: undefined, inst: '', refund: '', ptx: undefined, ppay: '' },
+      slipDrafts: { tx: undefined, inst: '', refund: '', pw: undefined },
       instCurrentRemaining: 0,
-      partnerPayRemaining: 0,
+      partnerPayCurrentRemaining: 0,
+      editingPartnerLegacy: null,
       refundGroupStats: { groupTotal: 0, groupReceived: 0, groupRefunded: 0, groupRemaining: 0 },
       idx: {
         custMap: new Map(),
@@ -1620,6 +1666,15 @@
         partnerTotals: { companies: 0, entries: 0, total: 0, paid: 0, remaining: 0 }
       }
     };
+
+    function isPartnerPaymentRow(pt) {
+      return Boolean(
+        pt &&
+        (pt.Section === 'Payment' ||
+         pt.EntryType === 'PAYMENT' ||
+         (Number(pt.TotalAmount) === 0 && Number(pt.PaidAmount) > 0))
+      );
+    }
 
     function toggleSidebar() {
       document.getElementById('mainLayout').classList.toggle('sidebar-hidden');
@@ -1790,7 +1845,7 @@
         custStats.set(cid, { txs: enriched, totalDebit: d, totalCredit: cr, totalRefunded: rf, balance: d - cr });
       });
 
-      /* PARTNER COMPANIES / AGENTS INDEXING */
+      /* PARTNER COMPANIES / AGENTS INDEXING (AUTO + / - LEDGER) */
       const partnerMap = new Map();
       STATE.partnerCompanies.forEach(p => partnerMap.set(p.CompanyID, p));
 
@@ -1828,8 +1883,15 @@
       const partnerStats = new Map();
       STATE.partnerCompanies.forEach(comp => {
         const rawTxs = partnerTxBuckets.get(comp.CompanyID) || [];
-        rawTxs.sort((a, b) => (a.Date || '') !== (b.Date || '') ? ((a.Date || '') < (b.Date || '') ? -1 : 1) : ((a.CreatedAt || '') < (b.CreatedAt || '') ? -1 : 1));
-        let tSum = 0, pSum = 0;
+        rawTxs.sort((a, b) => {
+          const da = a.Date || '', db = b.Date || '';
+          if (da !== db) return da < db ? -1 : 1;
+          const ca = a.CreatedAt || '', cb = b.CreatedAt || '';
+          if (ca !== cb) return ca < cb ? -1 : 1;
+          return (Number(a.SrNo) || 0) - (Number(b.SrNo) || 0);
+        });
+        let tSum = 0, pSum = 0, billsCount = 0, paymentsCount = 0;
+        const slips = [];
         const secMap = {
           'Tickets': { count: 0, total: 0, paid: 0, remaining: 0 },
           'Umrah Packages': { count: 0, total: 0, paid: 0, remaining: 0 },
@@ -1838,18 +1900,32 @@
         const enriched = rawTxs.map(pt => {
           tSum += pt.TotalAmount;
           pSum += pt.PaidAmount;
-          const sec = secMap[pt.Section];
-          if (sec) {
-            sec.count++;
-            sec.total += pt.TotalAmount;
-            sec.paid += pt.PaidAmount;
-            sec.remaining = sec.total - sec.paid;
+          const isPay = isPartnerPaymentRow(pt);
+          if (isPay) {
+            paymentsCount++;
+          } else {
+            billsCount++;
+            const sec = secMap[pt.Section];
+            if (sec) {
+              sec.count++;
+              sec.total += pt.TotalAmount;
+              sec.paid += pt.PaidAmount;
+              sec.remaining = sec.total - sec.paid;
+            }
           }
-          return { ...pt, runningBalance: tSum - pSum };
+          if (pt.SlipData || pt.SlipNo) {
+            slips.push(pt);
+          }
+          return { ...pt, isPayment: isPay, runningBalance: tSum - pSum };
         });
+        slips.sort((a, b) => (b.Date || '').localeCompare(a.Date || '') || (b.CreatedAt || '').localeCompare(a.CreatedAt || ''));
+
         partnerStats.set(comp.CompanyID, {
           txs: enriched,
           count: enriched.length,
+          billsCount,
+          paymentsCount,
+          slips,
           total: tSum,
           paid: pSum,
           remaining: tSum - pSum,
@@ -1930,6 +2006,9 @@
       return STATE.idx.partnerStats.get(companyId) || {
         txs: [],
         count: 0,
+        billsCount: 0,
+        paymentsCount: 0,
+        slips: [],
         total: 0,
         paid: 0,
         remaining: 0,
@@ -2187,19 +2266,21 @@
         const pt = STATE.partnerTransactions.find(t => t.PTxID === txId);
         if (!pt) return;
         const comp = getPartnerCompany(pt.CompanyID);
-        const grp = getPartnerGroupStats(pt);
+        const st = getPartnerStats(pt.CompanyID);
+        const enriched = st.txs.find(x => x.PTxID === pt.PTxID) || pt;
+        const isPay = isPartnerPaymentRow(pt);
         const meta = getPartnerSectionMeta(pt.Section);
         const lines = parseDescriptionLines(pt.Description || '');
 
-        document.getElementById('descModalTitle').textContent = 'Company Entry Particulars • SR #' + (pt.SrNo || '-');
+        document.getElementById('descModalTitle').textContent = (isPay ? 'Company Payment Particulars' : 'Company Bill Particulars') + ' • SR #' + (pt.SrNo || '-');
         document.getElementById('descModalMeta').innerHTML = `
           <strong>Company / Agent:</strong> ${esc(comp ? comp.Name : pt.CompanyID)} &bull;
-          <strong>Section:</strong> ${esc(pt.Section)}${pt.SubType ? ' (' + esc(pt.SubType) + ')' : ''}<br>
-          ${pt.PassengerName ? `<strong>Passenger:</strong> ${esc(pt.PassengerName)} &bull; ` : ''}
-          <strong>${esc(meta.refLabel)}:</strong> ${esc(pt.RefNo || '-')} &bull;
-          <strong>${esc(meta.detailLabel)}:</strong> ${esc(pt.Details || '-')}<br>
-          <strong>Date &amp; Time:</strong> ${esc(pt.Date)} ${esc(formatTime12(pt.Time))} &bull;
-          <strong>Paid From:</strong> ${esc(pt.AccountPaidFrom || '-')}${pt.CompanyAccount ? ' &rarr; ' + esc(pt.CompanyAccount) : ''}
+          <strong>Type:</strong> ${isPay ? 'Weekly / Lump-Sum Payment (-)' : esc(pt.Section) + (pt.SubType ? ' (' + esc(pt.SubType) + ')' : '')}<br>
+          ${!isPay && pt.PassengerName ? `<strong>Passenger:</strong> ${esc(pt.PassengerName)} &bull; ` : ''}
+          ${!isPay ? `<strong>${esc(meta.refLabel)}:</strong> ${esc(pt.RefNo || '-')} &bull; <strong>${esc(meta.detailLabel)}:</strong> ${esc(pt.Details || '-')}<br>` : ''}
+          <strong>Date &amp; Time:</strong> ${esc(pt.Date)} ${esc(formatTime12(pt.Time))}
+          ${pt.AccountPaidFrom ? ` &bull; <strong>Paid From:</strong> ${esc(pt.AccountPaidFrom)}` : ''}
+          ${pt.CompanyAccount ? ` &rarr; ${esc(pt.CompanyAccount)}` : ''}
           ${pt.SlipNo ? ` &bull; <strong>Slip #:</strong> ${esc(pt.SlipNo)}` : ''}
         `;
 
@@ -2213,9 +2294,9 @@
           : '<div style="color:var(--muted);font-size:13px;">No description entered.</div>';
 
         document.getElementById('descModalSummary').innerHTML = `
-          <span>Total Cost: <strong>${money(grp.groupTotal)}</strong></span>
-          <span>Paid: <strong style="color:#6EE7B7;">${money(grp.groupPaid)}</strong></span>
-          <span>Remaining Payable: <strong style="color:${grp.groupRemaining > 0 ? '#FCA5A5' : '#6EE7B7'};">${money(grp.groupRemaining)}</strong></span>
+          <span>Entry Bill (+): <strong>${money(pt.TotalAmount)}</strong></span>
+          <span>Entry Paid (-): <strong style="color:#6EE7B7;">${money(pt.PaidAmount)}</strong></span>
+          <span>Ledger Running Bal: <strong style="color:${enriched.runningBalance > 0 ? '#FCA5A5' : '#6EE7B7'};">${money(enriched.runningBalance)}</strong></span>
         `;
 
         document.getElementById('descCopyBtn').onclick = async () => {
@@ -2404,7 +2485,7 @@
             <div>
               <div class="partner-box-eyebrow">SEPARATE B2B &amp; SUPPLIER LEDGER WORKSPACE</div>
               <h3 class="partner-box-title">Partner Companies &amp; Agents (Working Companies)</h3>
-              <p class="partner-box-sub">Manage companies you work with in a dedicated ledger &mdash; Tickets, Umrah Packages &amp; Visas (3-Month, Multiple, Visit)</p>
+              <p class="partner-box-sub">Manage companies you work with in a dedicated auto + / - ledger &mdash; Tickets, Umrah, Visas &amp; Weekly Slips</p>
             </div>
             <div class="toolbar">
               <button class="btn btn-topbar" onclick="switchView('companies')">Open All Companies (${pt.companies})</button>
@@ -2414,10 +2495,10 @@
 
           <div class="partner-box-kpis">
             <div class="partner-mini-kpi"><div class="lbl">Partner Companies</div><div class="val">${pt.companies}</div></div>
-            <div class="partner-mini-kpi"><div class="lbl">Total Deals / Entries</div><div class="val">${pt.entries}</div></div>
-            <div class="partner-mini-kpi"><div class="lbl">Total Billed</div><div class="val">${money(pt.total)}</div></div>
-            <div class="partner-mini-kpi"><div class="lbl">Total Paid</div><div class="val" style="color:#6EE7B7;">${money(pt.paid)}</div></div>
-            <div class="partner-mini-kpi"><div class="lbl">Remaining Payable</div><div class="val" style="color:${pt.remaining > 0 ? '#FCA5A5' : '#6EE7B7'};">${money(pt.remaining)}</div></div>
+            <div class="partner-mini-kpi"><div class="lbl">Total Ledger Rows</div><div class="val">${pt.entries}</div></div>
+            <div class="partner-mini-kpi"><div class="lbl">+ Total Billed</div><div class="val">${money(pt.total)}</div></div>
+            <div class="partner-mini-kpi"><div class="lbl">- Total Paid</div><div class="val" style="color:#6EE7B7;">${money(pt.paid)}</div></div>
+            <div class="partner-mini-kpi"><div class="lbl">= Remaining Payable</div><div class="val" style="color:${pt.remaining > 0 ? '#FCA5A5' : '#6EE7B7'};">${money(pt.remaining)}</div></div>
           </div>
 
           ${topPartners.length ? `
@@ -2505,13 +2586,14 @@
                   <span class="badge badge-gold">Tickets: ${st.sections['Tickets'].count}</span>
                   <span class="badge badge-gold">Umrah: ${st.sections['Umrah Packages'].count}</span>
                   <span class="badge badge-country">Visas: ${st.sections['Visas'].count}</span>
+                  <span class="badge badge-paid">Payments: ${st.paymentsCount}</span>
                 </div>
 
                 <div class="folder-stats">
-                  <div><div class="folder-stat-lbl">Entries</div><div class="folder-stat-val">${st.count}</div></div>
-                  <div><div class="folder-stat-lbl">Total Cost</div><div class="folder-stat-val">${money(st.total)}</div></div>
-                  <div><div class="folder-stat-lbl">Paid Amount</div><div class="folder-stat-val" style="color:var(--success);">${money(st.paid)}</div></div>
-                  <div><div class="folder-stat-lbl">Remaining Due</div><div class="folder-stat-val" style="color:${st.remaining > 0 ? 'var(--danger)' : 'var(--success)'};">${money(st.remaining)}</div></div>
+                  <div><div class="folder-stat-lbl">Bills / Payments</div><div class="folder-stat-val">${st.billsCount} / ${st.paymentsCount}</div></div>
+                  <div><div class="folder-stat-lbl">+ Total Billed</div><div class="folder-stat-val">${money(st.total)}</div></div>
+                  <div><div class="folder-stat-lbl">- Total Paid</div><div class="folder-stat-val" style="color:var(--success);">${money(st.paid)}</div></div>
+                  <div><div class="folder-stat-lbl">= Remaining Due</div><div class="folder-stat-val" style="color:${st.remaining > 0 ? 'var(--danger)' : 'var(--success)'};">${money(st.remaining)}</div></div>
                 </div>
 
                 <div class="folder-progress-wrap">
@@ -2525,8 +2607,9 @@
                 </div>
 
                 <div style="display:flex;gap:6px;flex-wrap:wrap;border-top:1px solid var(--border);padding-top:10px;" onclick="event.stopPropagation()">
-                  <button class="btn btn-primary btn-sm" onclick="openCompanyFolder('${esc(comp.CompanyID)}','ALL')">Open Folder</button>
-                  <button class="btn btn-gold btn-sm" onclick="openPartnerTxModal(null,'${esc(comp.CompanyID)}','Tickets')">+ Add Entry</button>
+                  <button class="btn btn-primary btn-sm" onclick="openCompanyFolder('${esc(comp.CompanyID)}','ALL')">Open Ledger</button>
+                  <button class="btn btn-gold btn-sm" onclick="openPartnerTxModal(null,'${esc(comp.CompanyID)}','Tickets')">+ Add Bill</button>
+                  <button class="btn btn-success btn-sm" onclick="openPartnerWeeklyPayModal('${esc(comp.CompanyID)}')">+ Pay / Slip</button>
                   <button class="btn btn-outline btn-sm" onclick="openPartnerCompanyModal('${esc(comp.CompanyID)}')">Edit</button>
                   <button class="btn btn-danger btn-sm" onclick="openDeleteModal('PARTNER_COMPANY','${esc(comp.CompanyID)}','${esc(comp.Name)}')">Del</button>
                 </div>
@@ -2548,30 +2631,30 @@
         <div class="page-header">
           <div>
             <h2>Partner Companies &amp; Agents</h2>
-            <p style="color:var(--muted);font-size:13px;">Separate B2B Workspace &mdash; Open any company folder to manage Tickets, Umrah Packages, and Visas</p>
+            <p style="color:var(--muted);font-size:13px;">Separate B2B Workspace &mdash; Auto + / - Company Ledger with Weekly Payments &amp; Slips</p>
           </div>
           <div class="toolbar">
             <input type="text" id="companySearchInput" value="${esc(STATE.companySearch)}"
               placeholder="Search Company, Agent, Contact, Phone..."
               oninput="STATE.companySearch=this.value;updateCompaniesGridOnly();" />
-            <button class="btn btn-primary" onclick="openPartnerTxModal()">+ Quick Company Entry</button>
+            <button class="btn btn-primary" onclick="openPartnerTxModal()">+ Add Bill Entry</button>
             <button class="btn btn-gold" onclick="openPartnerCompanyModal()">+ Add Company / Agent</button>
           </div>
         </div>
 
         <div class="kpi-grid">
           <div class="kpi-card"><div class="kpi-label">Total Companies / Agents</div><div class="kpi-value">${pt.companies}</div></div>
-          <div class="kpi-card"><div class="kpi-label">Total B2B Entries</div><div class="kpi-value">${pt.entries}</div></div>
-          <div class="kpi-card"><div class="kpi-label">Total Payable Billed</div><div class="kpi-value">${money(pt.total)}</div></div>
-          <div class="kpi-card"><div class="kpi-label">Total Paid</div><div class="kpi-value" style="color:var(--success);">${money(pt.paid)}</div></div>
-          <div class="kpi-card"><div class="kpi-label">Remaining Payable</div><div class="kpi-value" style="color:${pt.remaining > 0 ? 'var(--danger)' : 'var(--success)'};">${money(pt.remaining)}</div></div>
+          <div class="kpi-card"><div class="kpi-label">Total Ledger Entries</div><div class="kpi-value">${pt.entries}</div></div>
+          <div class="kpi-card"><div class="kpi-label">+ Total Payable Billed</div><div class="kpi-value">${money(pt.total)}</div></div>
+          <div class="kpi-card"><div class="kpi-label">- Total Paid</div><div class="kpi-value" style="color:var(--success);">${money(pt.paid)}</div></div>
+          <div class="kpi-card"><div class="kpi-label">= Remaining Payable</div><div class="kpi-value" style="color:${pt.remaining > 0 ? 'var(--danger)' : 'var(--success)'};">${money(pt.remaining)}</div></div>
         </div>
 
         <div id="companiesGridContainer">${buildCompaniesGridHtml()}</div>
       `;
     }
 
-    /* ==================== VIEW: INSIDE A PARTNER COMPANY FOLDER (TICKETS / UMRAH / VISAS) ==================== */
+    /* ==================== VIEW: INSIDE A PARTNER COMPANY FOLDER (AUTO + / - LEDGER + LUXURY WALLET BOX) ==================== */
     function buildCompanyRowsHtml(companyId) {
       const st = getPartnerStats(companyId);
       const sec = STATE.selectedPartnerSection;
@@ -2579,7 +2662,11 @@
       const subF = STATE.companySubTypeFilter;
 
       const rows = st.txs
-        .filter(pt => sec === 'ALL' || pt.Section === sec)
+        .filter(pt => {
+          if (sec === 'ALL') return true;
+          if (sec === 'PAYMENTS') return pt.isPayment;
+          return !pt.isPayment && pt.Section === sec;
+        })
         .filter(pt => !subF || (pt.SubType || '') === subF)
         .filter(pt => {
           if (!q) return true;
@@ -2589,60 +2676,73 @@
             (pt.Country || '').toLowerCase().includes(q) ||
             (pt.SubType || '').toLowerCase().includes(q) ||
             (pt.SlipNo || '').toLowerCase().includes(q) ||
+            (pt.AccountPaidFrom || '').toLowerCase().includes(q) ||
             (pt.Description || '').toLowerCase().includes(q) ||
             (pt.SrNo || '').toLowerCase().includes(q);
-        })
-        .sort((a, b) => (Number(a.SrNo) || 0) - (Number(b.SrNo) || 0) || (a.Date || '').localeCompare(b.Date || ''));
+        });
 
       return rows.length ? rows.map((pt, idx) => {
-        const grp = getPartnerGroupStats(pt);
-        const isInstallment = Boolean(pt.ParentTxID);
+        const isPay = pt.isPayment;
         const hasSlip = Boolean(pt.SlipData || pt.SlipNo);
-        const canPayNext = (!pt.ParentTxID && grp.groupRemaining > 0);
+        const editClick = isPay
+          ? `openPartnerWeeklyPayModal('${esc(pt.CompanyID)}','${esc(pt.PTxID)}')`
+          : `openPartnerTxModal('${esc(pt.PTxID)}')`;
+
         return `
-          <tr style="${isInstallment ? 'background:#F4FBF7;' : ''}">
+          <tr style="${isPay ? 'background:#F1FBF6;' : ''}">
             <td>
               <strong>${esc(pt.SrNo || (idx + 1))}</strong>
-              ${isInstallment ? '<br><span class="badge badge-paid" style="font-size:9px;margin-top:2px;">Next Pay</span>' : ''}
+              <br>
+              ${isPay
+                ? '<span class="badge badge-paid" style="font-size:9px;margin-top:3px;">- PAID</span>'
+                : '<span class="badge badge-bill" style="font-size:9px;margin-top:3px;">+ BILL</span>'}
             </td>
             <td>
-              <span class="badge badge-gold">${esc(pt.Section)}</span>
-              ${pt.SubType ? `<br><span class="badge badge-country" style="font-size:9.5px;margin-top:3px;">${esc(pt.SubType)}</span>` : ''}
+              ${isPay
+                ? `<span class="badge badge-paid">Weekly / Lump-Sum Payment</span>`
+                : `<span class="badge badge-gold">${esc(pt.Section)}</span>${pt.SubType ? `<br><span class="badge badge-country" style="font-size:9.5px;margin-top:3px;">${esc(pt.SubType)}</span>` : ''}`}
             </td>
             <td>
-              <strong>${esc(pt.PassengerName || '-')}</strong>
-              ${pt.Country ? `<br><span style="font-size:10.5px;color:var(--muted);">Country: <strong>${esc(pt.Country)}</strong></span>` : ''}
+              ${isPay
+                ? `<strong style="color:var(--success);">Payment Settlement</strong>${pt.AccountPaidFrom ? `<br><span style="font-size:10.5px;color:var(--muted);">From: ${esc(pt.AccountPaidFrom)}${pt.CompanyAccount ? ' &rarr; ' + esc(pt.CompanyAccount) : ''}</span>` : ''}`
+                : `<strong>${esc(pt.PassengerName || '-')}</strong>${pt.Country ? `<br><span style="font-size:10.5px;color:var(--muted);">Country: <strong>${esc(pt.Country)}</strong></span>` : ''}${(pt.RefNo || pt.Details) ? `<br><span style="font-size:10.5px;color:var(--muted);">${esc(pt.RefNo || '')}${pt.RefNo && pt.Details ? ' &bull; ' : ''}${esc(pt.Details || '')}</span>` : ''}`}
             </td>
-            <td>
-              <strong>${esc(pt.RefNo || '-')}</strong>
-              ${pt.Details ? `<br><span style="font-size:10.5px;color:var(--muted);">${esc(pt.Details)}</span>` : ''}
-              ${pt.SlipNo ? `<br><span style="font-size:10px;color:#8A6B11;">Slip: <strong>${esc(pt.SlipNo)}</strong></span>` : ''}
+            <td style="white-space:nowrap;">
+              <strong>${esc(pt.Date)}</strong><br>
+              <span style="font-size:10.5px;color:var(--muted);">${esc(formatTime12(pt.Time))}</span>
             </td>
-            <td style="white-space:nowrap;"><strong>${esc(pt.Date)}</strong><br><span style="font-size:10.5px;color:var(--muted);">${esc(formatTime12(pt.Time))}</span></td>
-            <td class="num" style="color:var(--danger);font-weight:600;">${pt.TotalAmount !== 0 ? money(pt.TotalAmount) : '-'}</td>
-            <td class="num" style="color:var(--success);font-weight:600;">${pt.PaidAmount !== 0 ? money(pt.PaidAmount) : '-'}</td>
+            <td class="num" style="color:var(--danger);font-weight:700;">
+              ${pt.TotalAmount > 0 ? '+ ' + money(pt.TotalAmount) : '-'}
+            </td>
+            <td class="num" style="color:var(--success);font-weight:700;">
+              ${pt.PaidAmount > 0 ? '- ' + money(pt.PaidAmount) : '-'}
+            </td>
             <td class="num">
-              <span class="badge ${grp.groupRemaining > 0 ? 'badge-due' : 'badge-paid'}">
-                ${grp.groupRemaining > 0 ? money(grp.groupRemaining) : 'Cleared'}
+              <span class="badge ${pt.runningBalance > 0 ? 'badge-due' : (pt.runningBalance < 0 ? 'badge-adv' : 'badge-paid')}">
+                ${pt.runningBalance === 0 ? 'Settled' : (pt.runningBalance < 0 ? 'Adv: ' + money(Math.abs(pt.runningBalance)) : money(pt.runningBalance))}
               </span>
             </td>
             <td>
-              ${esc(pt.AccountPaidFrom || '-')}
-              ${pt.CompanyAccount ? `<br><span style="font-size:10.5px;color:var(--muted);">To: ${esc(pt.CompanyAccount)}</span>` : ''}
+              ${pt.SlipNo ? `<div style="font-size:11px;font-weight:700;color:#8A6B11;">Slip: ${esc(pt.SlipNo)}</div>` : ''}
+              ${pt.SlipData ? `
+                <button type="button" class="table-slip-btn" onclick="openSlipModal('${esc(pt.PTxID)}', true)">
+                  <img src="${pt.SlipData}" class="table-slip-mini" alt="Slip" />
+                  <span>View Slip</span>
+                </button>
+              ` : (pt.SlipNo ? `<button type="button" class="table-slip-btn" onclick="openSlipModal('${esc(pt.PTxID)}', true)">Slip Info</button>` : '<span style="color:var(--muted);">-</span>')}
             </td>
             <td>${renderDescriptionCellHtml(pt, true)}</td>
             <td>
               <div class="action-stack">
-                ${canPayNext ? `<button class="btn btn-gold btn-sm" onclick="openPartnerPayModal('${esc(pt.PTxID)}')">+ Pay Next</button>` : ''}
                 ${hasSlip ? `<button class="btn btn-slip btn-sm" onclick="openSlipModal('${esc(pt.PTxID)}', true)">Slip</button>` : ''}
                 <button class="btn btn-outline btn-sm" onclick="printSinglePartnerEntry('${esc(pt.PTxID)}')">Print</button>
-                <button class="btn btn-outline btn-sm" onclick="openPartnerTxModal('${esc(pt.PTxID)}')">Edit</button>
-                <button class="btn btn-danger btn-sm" onclick="openDeleteModal('PARTNER_TX','${esc(pt.PTxID)}','SR #${esc(pt.SrNo)} (${esc(pt.Section)})')">Del</button>
+                <button class="btn btn-outline btn-sm" onclick="${editClick}">Edit</button>
+                <button class="btn btn-danger btn-sm" onclick="openDeleteModal('PARTNER_TX','${esc(pt.PTxID)}','SR #${esc(pt.SrNo)} (${isPay ? 'Payment' : esc(pt.Section)})')">Del</button>
               </div>
             </td>
           </tr>
         `;
-      }).join('') : `<tr><td colspan="11" style="text-align:center;color:var(--muted);padding:32px;">No entries in this section yet. Click "+ Add Entry" above to record Tickets, Umrah Packages, or Visas.</td></tr>`;
+      }).join('') : `<tr><td colspan="10" style="text-align:center;color:var(--muted);padding:32px;">No entries in this view yet. Add a Bill (+ Tickets / Umrah / Visas) or add a Payment &amp; Slip from the top box.</td></tr>`;
     }
 
     function updateCompanyRowsOnly(companyId) {
@@ -2655,13 +2755,9 @@
       if (!comp) { switchView('companies'); return; }
       const st = getPartnerStats(comp.CompanyID);
       const sec = STATE.selectedPartnerSection;
-      const activeKpi = sec === 'ALL'
-        ? { count: st.count, total: st.total, paid: st.paid, remaining: st.remaining }
-        : (st.sections[sec] || { count: 0, total: 0, paid: 0, remaining: 0 });
-
-      const subTypeOptions = sec === 'ALL'
-        ? []
-        : getPartnerSectionMeta(sec).subTypes;
+      const isSectionTab = (sec === 'Tickets' || sec === 'Umrah Packages' || sec === 'Visas');
+      const subTypeOptions = isSectionTab ? getPartnerSectionMeta(sec).subTypes : [];
+      const balLabel = st.remaining > 0 ? 'PAYABLE DUE' : (st.remaining < 0 ? 'ADVANCE PAID' : 'ACCOUNT CLEARED');
 
       document.getElementById('view-company-detail').innerHTML = `
         <div class="page-header">
@@ -2681,33 +2777,94 @@
           <div class="toolbar">
             <button class="btn btn-outline btn-sm" onclick="openPartnerCompanyModal('${esc(comp.CompanyID)}')">Edit Company</button>
             <button class="btn btn-primary btn-sm" onclick="printCompanyLedger('${esc(comp.CompanyID)}')">Print Ledger</button>
-            <button class="btn btn-gold btn-sm" onclick="openPartnerTxModal(null,'${esc(comp.CompanyID)}','${esc(sec === 'ALL' ? 'Tickets' : sec)}')">+ Add ${sec === 'ALL' ? 'Entry' : esc(sec)}</button>
+            <button class="btn btn-gold btn-sm" onclick="openPartnerTxModal(null,'${esc(comp.CompanyID)}','${esc(isSectionTab ? sec : 'Tickets')}')">+ Add Bill (${isSectionTab ? esc(sec) : 'Ticket/Visa'})</button>
             <button class="btn btn-danger btn-sm" onclick="openDeleteModal('PARTNER_COMPANY','${esc(comp.CompanyID)}','${esc(comp.Name)}')">Delete Company</button>
           </div>
         </div>
 
-        <!-- SEPARATE SECTION FOLDERS INSIDE COMPANY (ALL / TICKETS / UMRAH PACKAGES / VISAS) -->
+        <!-- TOP LUXURY COMPANY PAYMENT, REMAINING BALANCE & SLIP GALLERY BOX -->
+        <div class="company-wallet-box">
+          <div class="wallet-top">
+            <div>
+              <div class="wallet-eyebrow">AUTO + / - COMPANY ACCOUNT SUMMARY &amp; WEEKLY SLIP CENTER</div>
+              <h3 class="wallet-title">${esc(comp.Name)} &mdash; Payment &amp; Balance Overview</h3>
+              <p class="wallet-sub">Har ticket / visa / package bill balance mein <strong>+ (Plus)</strong> hota hai, aur har payment / slip <strong>- (Minus)</strong> ho kar baqi hisaab auto update karti hai.</p>
+            </div>
+            <div class="toolbar">
+              <span class="verify-pill ${st.remaining > 0 ? 'warn' : 'pass'}" style="font-size:11px;">${balLabel}</span>
+              <button type="button" class="btn btn-gold" onclick="openPartnerWeeklyPayModal('${esc(comp.CompanyID)}')">+ Add Payment &amp; Slip</button>
+            </div>
+          </div>
+
+          <div class="wallet-stats-grid">
+            <div class="wallet-stat-card">
+              <div class="wallet-stat-lbl">+ Total Bill / Kaam (${st.billsCount} Bills)</div>
+              <div class="wallet-stat-val">${money(st.total)}</div>
+              <div class="wallet-stat-note">Tickets: ${money(st.sections['Tickets'].total)} &bull; Umrah: ${money(st.sections['Umrah Packages'].total)} &bull; Visas: ${money(st.sections['Visas'].total)}</div>
+            </div>
+            <div class="wallet-stat-card paid-card">
+              <div class="wallet-stat-lbl">- Total Payment De Di (${st.paymentsCount} Payments)</div>
+              <div class="wallet-stat-val" style="color:#6EE7B7;">${money(st.paid)}</div>
+              <div class="wallet-stat-note">Uploaded Slips: <strong>${st.slips.length}</strong> &bull; Automatically subtracted from total bill</div>
+            </div>
+            <div class="wallet-stat-card due-card">
+              <div class="wallet-stat-lbl">= Abhi Kitni Payment Deni Hai</div>
+              <div class="wallet-stat-val" style="color:${st.remaining > 0 ? '#FCA5A5' : '#6EE7B7'};">${money(st.remaining)}</div>
+              <div class="wallet-stat-note">${st.remaining > 0 ? 'Net payable remaining to ' + esc(comp.Name) : (st.remaining < 0 ? 'Advance credit lying with company' : 'All bills 100% cleared')}</div>
+            </div>
+          </div>
+
+          <div class="wallet-slips-wrap">
+            <div class="wallet-slips-head">
+              <span class="wallet-slips-title">Uploaded Payment Slips &amp; Proofs (${st.slips.length})</span>
+              <div class="toolbar">
+                ${st.slips.length ? `<button type="button" class="btn btn-topbar btn-sm" onclick="STATE.selectedPartnerSection='PAYMENTS';renderCompanyDetail();">View All Payments &amp; Slips</button>` : ''}
+                <button type="button" class="btn btn-gold btn-sm" onclick="openPartnerWeeklyPayModal('${esc(comp.CompanyID)}')">+ Upload New Payment Slip</button>
+              </div>
+            </div>
+            ${st.slips.length ? `
+              <div class="wallet-slips-strip">
+                ${st.slips.map(slp => `
+                  <div class="wallet-slip-chip" onclick="openSlipModal('${esc(slp.PTxID)}', true)">
+                    ${slp.SlipData
+                      ? `<img src="${slp.SlipData}" class="wallet-slip-thumb" alt="Slip" />`
+                      : `<div class="wallet-slip-thumb" style="display:flex;align-items:center;justify-content:center;font-weight:700;font-size:11px;color:#8A6B11;">SLIP</div>`}
+                    <div style="min-width:0;">
+                      <div style="font-size:12.5px;font-weight:700;color:var(--success);">${slp.PaidAmount > 0 ? money(slp.PaidAmount) : 'Slip Proof'}</div>
+                      <div style="font-size:10.5px;color:var(--navy);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+                        ${esc(slp.SlipNo ? 'Slip #' + slp.SlipNo : 'SR #' + (slp.SrNo || '-'))}
+                      </div>
+                      <div style="font-size:10px;color:var(--muted);">${esc(slp.Date)} &bull; Click to View</div>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            ` : `
+              <div style="background:rgba(255,255,255,0.05);border:1px dashed rgba(229,193,88,0.35);border-radius:9px;padding:11px 14px;font-size:12px;color:#CBD5E1;">
+                Abhi koi payment slip upload nahi hui. Haftay ke end par jab payment karein to <strong>"+ Add Payment &amp; Slip"</strong> par click karke slip lagayein — wo yahan foran show ho jayegi.
+              </div>
+            `}
+          </div>
+        </div>
+
+        <!-- SEPARATE SECTION FOLDERS INSIDE COMPANY -->
         <div class="section-tabs">
           <button type="button" class="section-tab ${sec === 'ALL' ? 'active' : ''}" onclick="STATE.selectedPartnerSection='ALL';STATE.companySubTypeFilter='';renderCompanyDetail();">
-            All Sections <span class="tab-cnt">${st.count}</span>
+            All Auto + / - Ledger <span class="tab-cnt">${st.count}</span>
           </button>
           ${PARTNER_SECTIONS.map(s => `
             <button type="button" class="section-tab ${sec === s.id ? 'active' : ''}" onclick="STATE.selectedPartnerSection='${esc(s.id)}';STATE.companySubTypeFilter='';renderCompanyDetail();">
               ${esc(s.label)} <span class="tab-cnt">${st.sections[s.id].count}</span>
             </button>
           `).join('')}
-        </div>
-
-        <div class="kpi-grid">
-          <div class="kpi-card"><div class="kpi-label">${sec === 'ALL' ? 'Total Entries' : esc(sec) + ' Entries'}</div><div class="kpi-value">${activeKpi.count}</div></div>
-          <div class="kpi-card"><div class="kpi-label">Total Billed / Cost</div><div class="kpi-value">${money(activeKpi.total)}</div></div>
-          <div class="kpi-card"><div class="kpi-label">Total Paid</div><div class="kpi-value" style="color:var(--success);">${money(activeKpi.paid)}</div></div>
-          <div class="kpi-card"><div class="kpi-label">Remaining Payable</div><div class="kpi-value" style="color:${activeKpi.remaining > 0 ? 'var(--danger)' : 'var(--success)'};">${money(activeKpi.remaining)}</div></div>
+          <button type="button" class="section-tab ${sec === 'PAYMENTS' ? 'active' : ''}" onclick="STATE.selectedPartnerSection='PAYMENTS';STATE.companySubTypeFilter='';renderCompanyDetail();">
+            Payments &amp; Slips <span class="tab-cnt">${st.paymentsCount}</span>
+          </button>
         </div>
 
         <div class="card">
           <div class="card-head">
-            <h3>${esc(comp.Name)} &mdash; ${sec === 'ALL' ? 'Complete Ledger (Tickets, Umrah & Visas)' : esc(sec) + ' Ledger'}</h3>
+            <h3>${esc(comp.Name)} &mdash; ${sec === 'ALL' ? 'Auto + / - Running Ledger' : (sec === 'PAYMENTS' ? 'Weekly Payments & Slips History' : esc(sec) + ' Bills')}</h3>
             <div class="toolbar">
               <input type="text" placeholder="Search Passenger, PNR, Visa #, Country, Slip..."
                 value="${esc(STATE.companyDetailSearch)}"
@@ -2721,21 +2878,21 @@
               <button class="btn btn-gold btn-sm" onclick="openPartnerTxModal(null,'${esc(comp.CompanyID)}','Tickets')">+ Ticket</button>
               <button class="btn btn-gold btn-sm" onclick="openPartnerTxModal(null,'${esc(comp.CompanyID)}','Umrah Packages')">+ Umrah</button>
               <button class="btn btn-gold btn-sm" onclick="openPartnerTxModal(null,'${esc(comp.CompanyID)}','Visas')">+ Visa</button>
+              <button class="btn btn-success btn-sm" onclick="openPartnerWeeklyPayModal('${esc(comp.CompanyID)}')">+ Payment &amp; Slip</button>
             </div>
           </div>
           <div class="table-wrap">
             <table>
               <thead>
                 <tr>
-                  <th>SR#</th>
+                  <th>SR# / Type</th>
                   <th>Section / Category</th>
-                  <th>Passenger / Country</th>
-                  <th>Ref / Details / Slip</th>
+                  <th>Passenger / Ref / Account</th>
                   <th>Date &amp; Time</th>
-                  <th class="num">Total Cost</th>
-                  <th class="num">Paid Amount</th>
-                  <th class="num">Remaining</th>
-                  <th>Account / Bank</th>
+                  <th class="num">+ Bill</th>
+                  <th class="num">- Paid</th>
+                  <th class="num">Running Bal</th>
+                  <th>Slip Proof</th>
                   <th>Description</th>
                   <th>Actions</th>
                 </tr>
@@ -3568,7 +3725,7 @@
                     <td><span class="badge badge-gold">Company Entry</span></td>
                     <td>SR #${esc(pt.SrNo)}<br><span style="font-size:11px;color:var(--muted);">${esc(pt.PTxID)}</span></td>
                     <td><strong>${esc(pt.Section)}</strong>${pt.SubType ? ' (' + esc(pt.SubType) + ')' : ''} &bull; ${esc(pt.RefNo || '-')} &bull; ${esc(pt.Date)}</td>
-                    <td class="num">Cost: ${money(pt.TotalAmount)} / Paid: ${money(pt.PaidAmount)}</td>
+                    <td class="num">Bill: ${money(pt.TotalAmount)} / Paid: ${money(pt.PaidAmount)}</td>
                     <td><button class="btn btn-success btn-sm" onclick="restoreRecord('PARTNER_TX','${esc(pt.PTxID)}',this)">Restore</button></td>
                   </tr>
                 `).join('')}
@@ -3645,7 +3802,7 @@
                 <input type="text" id="setTagline" value="${esc(cleanTagline(STATE.settings.TAGLINE))}" />
               </div>
               <div class="grid-2">
-                <div class="form-group">
+              <div class="form-group">
                   <label>Currency</label>
                   <select id="setCurrency">
                     ${['PKR','SAR','AED','USD','GBP','EUR'].map(c => `<option value="${c}" ${STATE.currency===c?'selected':''}>${c}</option>`).join('')}
@@ -3855,6 +4012,7 @@
       if (fileInput) fileInput.value = '';
       const box = document.getElementById(scope + 'SlipPreviewBox');
       const img = document.getElementById(scope + 'SlipPreviewImg');
+      if (!box || !img) return;
       if (dataUrl) {
         img.src = dataUrl;
         box.style.display = 'flex';
@@ -3869,13 +4027,14 @@
         const pt = STATE.partnerTransactions.find(t => t.PTxID === txId);
         if (!pt) return;
         const comp = getPartnerCompany(pt.CompanyID);
-        document.getElementById('slipModalTitle').textContent = 'Company Slip • SR #' + (pt.SrNo || '-');
+        document.getElementById('slipModalTitle').textContent = 'Company Payment Slip • SR #' + (pt.SrNo || '-');
         document.getElementById('slipModalMeta').innerHTML = `
           <strong>Company:</strong> ${esc(comp ? comp.Name : pt.CompanyID)} &bull;
-          <strong>Section:</strong> ${esc(pt.Section)}<br>
+          <strong>Paid Amount:</strong> <strong style="color:var(--success);">${money(pt.PaidAmount)}</strong><br>
           <strong>Slip #:</strong> ${esc(pt.SlipNo || 'Not numbered')} &bull;
           <strong>Date:</strong> ${esc(pt.Date)} ${esc(formatTime12(pt.Time))} &bull;
           <strong>Paid From:</strong> ${esc(pt.AccountPaidFrom || '-')}
+          ${pt.CompanyAccount ? ` &rarr; <strong>To:</strong> ${esc(pt.CompanyAccount)}` : ''}
         `;
         const body = document.getElementById('slipModalBody');
         const printBtn = document.getElementById('slipPrintBtn');
@@ -3950,7 +4109,7 @@
       setTimeout(() => { frame.contentWindow.focus(); frame.contentWindow.print(); }, 250);
     }
 
-    /* ==================== PARTNER COMPANY MODALS & ACTIONS ==================== */
+    /* ==================== PARTNER COMPANY MODALS & AUTO + / - ACTIONS ==================== */
     function openPartnerCompanyModal(companyId = null) {
       const form = document.getElementById('partnerCompanyForm');
       form.reset();
@@ -4044,25 +4203,28 @@
       if (sec === 'Umrah Packages' && !countryInput.value) countryInput.value = 'Saudi Arabia';
     }
 
-    function updatePartnerRemainingPreview() {
-      const tot = Number(document.getElementById('ptxTotal').value) || 0;
-      const pd = Number(document.getElementById('ptxPaid').value) || 0;
-      document.getElementById('ptxRemainingPreview').textContent = money(tot - pd);
-    }
-
     function openPartnerTxModal(ptxId = null, preCompanyId = null, preSection = null) {
       if (!STATE.partnerCompanies.length && !ptxId) {
         toast('Please add a Partner Company / Agent first!');
         openPartnerCompanyModal();
         return;
       }
+
+      if (ptxId) {
+        const existing = STATE.partnerTransactions.find(x => x.PTxID === ptxId);
+        if (existing && isPartnerPaymentRow(existing)) {
+          openPartnerWeeklyPayModal(existing.CompanyID, existing.PTxID);
+          return;
+        }
+      }
+
       const compSelect = document.getElementById('ptxCompanyId');
       compSelect.innerHTML = STATE.partnerCompanies.map(c =>
         `<option value="${esc(c.CompanyID)}">${esc(c.Name)} (${esc(c.CompanyType || 'Company')})</option>`
       ).join('');
 
       const isEdit = Boolean(ptxId);
-      document.getElementById('ptxModalTitle').textContent = isEdit ? 'Edit Company Ledger Entry' : 'Add Company Ledger Entry';
+      document.getElementById('ptxModalTitle').textContent = isEdit ? 'Edit Company Bill Entry' : 'Add Company Bill Entry (+)';
       document.getElementById('ptxAuditBanner').style.display = isEdit ? 'block' : 'none';
       document.getElementById('ptxEditReasonGroup').style.display = isEdit ? 'block' : 'none';
       document.getElementById('ptxEditReason').required = isEdit;
@@ -4070,10 +4232,17 @@
 
       if (isEdit) {
         const pt = STATE.partnerTransactions.find(x => x.PTxID === ptxId);
+        STATE.editingPartnerLegacy = {
+          PaidAmount: Number(pt.PaidAmount) || 0,
+          AccountPaidFrom: pt.AccountPaidFrom || '',
+          CompanyAccount: pt.CompanyAccount || '',
+          SlipNo: pt.SlipNo || '',
+          SlipData: pt.SlipData
+        };
         document.getElementById('ptxId').value = pt.PTxID;
         document.getElementById('ptxSrNo').value = pt.SrNo || '';
         compSelect.value = pt.CompanyID;
-        document.getElementById('ptxSection').value = pt.Section || 'Tickets';
+        document.getElementById('ptxSection').value = (pt.Section && pt.Section !== 'Payment') ? pt.Section : 'Tickets';
         applyPartnerSectionLabels();
         if (pt.SubType) document.getElementById('ptxSubType').value = pt.SubType;
         document.getElementById('ptxPassenger').value = pt.PassengerName || '';
@@ -4082,31 +4251,26 @@
         document.getElementById('ptxDetails').value = pt.Details || '';
         document.getElementById('ptxDate').value = pt.Date || todayISO();
         document.getElementById('ptxTime').value = pt.Time || nowTimeHHMM();
-        document.getElementById('ptxTotal').value = pt.TotalAmount;
-        document.getElementById('ptxPaid').value = pt.PaidAmount;
-        document.getElementById('ptxAccountPaidFrom').value = pt.AccountPaidFrom || '';
-        document.getElementById('ptxCompanyAccount').value = pt.CompanyAccount || '';
-        document.getElementById('ptxSlipNo').value = pt.SlipNo || '';
+        document.getElementById('ptxTotal').value = pt.TotalAmount || '';
         document.getElementById('ptxDesc').value = pt.Description || '';
         document.getElementById('ptxEditReason').value = '';
-        setSlipPreviewState('ptx', pt.SlipData || '');
       } else {
+        STATE.editingPartnerLegacy = null;
         document.getElementById('partnerTxForm').reset();
         document.getElementById('ptxId').value = '';
         const compIdToUse = preCompanyId || STATE.selectedCompanyId || STATE.partnerCompanies[0].CompanyID;
         compSelect.value = compIdToUse;
-        const secToUse = preSection || (STATE.selectedPartnerSection !== 'ALL' ? STATE.selectedPartnerSection : 'Tickets');
+        const secToUse = (preSection && preSection !== 'ALL' && preSection !== 'PAYMENTS')
+          ? preSection
+          : ((STATE.selectedPartnerSection !== 'ALL' && STATE.selectedPartnerSection !== 'PAYMENTS') ? STATE.selectedPartnerSection : 'Tickets');
         document.getElementById('ptxSection').value = secToUse;
         const compStats = getPartnerStats(compIdToUse);
         document.getElementById('ptxSrNo').value = compStats.count + 1;
-document.getElementById('ptxDate').value = todayISO();
+        document.getElementById('ptxDate').value = todayISO();
         document.getElementById('ptxTime').value = nowTimeHHMM();
-        document.getElementById('ptxTotal').value = 0;
-        document.getElementById('ptxPaid').value = 0;
+        document.getElementById('ptxTotal').value = '';
         applyPartnerSectionLabels();
-        setSlipPreviewState('ptx', '');
       }
-      updatePartnerRemainingPreview();
       openModal('partnerTxModal');
     }
 
@@ -4114,11 +4278,14 @@ document.getElementById('ptxDate').value = todayISO();
       e.preventDefault();
       const id = document.getElementById('ptxId').value;
       const btn = document.getElementById('ptxSubmitBtn');
+      const legacy = (id && STATE.editingPartnerLegacy) ? STATE.editingPartnerLegacy : null;
+
       const payload = {
         PTxID: id,
         SrNo: document.getElementById('ptxSrNo').value.trim(),
         CompanyID: document.getElementById('ptxCompanyId').value,
         Section: document.getElementById('ptxSection').value,
+        EntryType: 'BILL',
         SubType: document.getElementById('ptxSubType').value,
         PassengerName: document.getElementById('ptxPassenger').value.trim(),
         Country: document.getElementById('ptxCountry').value.trim(),
@@ -4127,11 +4294,11 @@ document.getElementById('ptxDate').value = todayISO();
         Date: document.getElementById('ptxDate').value,
         Time: document.getElementById('ptxTime').value,
         TotalAmount: Number(document.getElementById('ptxTotal').value) || 0,
-        PaidAmount: Number(document.getElementById('ptxPaid').value) || 0,
-        AccountPaidFrom: document.getElementById('ptxAccountPaidFrom').value.trim(),
-        CompanyAccount: document.getElementById('ptxCompanyAccount').value.trim(),
-        SlipNo: document.getElementById('ptxSlipNo').value.trim(),
-        SlipData: STATE.slipDrafts.ptx !== undefined ? STATE.slipDrafts.ptx : undefined,
+        PaidAmount: legacy ? legacy.PaidAmount : 0,
+        AccountPaidFrom: legacy ? legacy.AccountPaidFrom : '',
+        CompanyAccount: legacy ? legacy.CompanyAccount : '',
+        SlipNo: legacy ? legacy.SlipNo : '',
+        SlipData: legacy ? legacy.SlipData : '',
         Description: document.getElementById('ptxDesc').value.trim(),
         EditReason: document.getElementById('ptxEditReason').value.trim()
       };
@@ -4152,77 +4319,128 @@ document.getElementById('ptxDate').value = todayISO();
           renderCurrentView();
         }
         closeModal('partnerTxModal');
-        toast(id ? 'Company entry updated!' : 'Company entry saved!');
+        toast(id ? 'Company bill updated!' : 'Bill added (+). Ledger balance auto-updated!');
       } catch (err) { toast('Error: ' + err.message); }
       finally {
         btn.disabled = false;
-        btn.textContent = 'Save Company Entry';
+        btn.textContent = 'Save Bill Entry (+)';
         setBusy(false);
       }
     });
 
-    function openPartnerPayModal(ptxId) {
-      const pt = STATE.partnerTransactions.find(t => t.PTxID === ptxId);
-      if (!pt) return;
-      const comp = getPartnerCompany(pt.CompanyID);
-      const grp = getPartnerGroupStats(pt);
-      const meta = getPartnerSectionMeta(pt.Section);
-      STATE.partnerPayRemaining = grp.groupRemaining;
+    function openPartnerWeeklyPayModal(companyId, ptxId = null) {
+      const comp = getPartnerCompany(companyId || STATE.selectedCompanyId);
+      if (!comp) { toast('Company not found.'); return; }
+      const st = getPartnerStats(comp.CompanyID);
+      const isEdit = Boolean(ptxId);
 
-      document.getElementById('partnerPayForm').reset();
-      setSlipPreviewState('ppay', '');
-      document.getElementById('ppayParentId').value = grp.rootId;
-      document.getElementById('ppaySummaryBox').innerHTML = `
-        <strong>Company:</strong> ${esc(comp ? comp.Name : pt.CompanyID)} &bull;
-        <strong>Section:</strong> ${esc(pt.Section)} ${pt.SubType ? '(' + esc(pt.SubType) + ')' : ''}<br>
-        <strong>${esc(meta.refLabel)}:</strong> ${esc(pt.RefNo || '-')} &bull;
-        <strong>Total Cost:</strong> ${money(grp.groupTotal)} &nbsp;|&nbsp;
-        <strong>Already Paid:</strong> ${money(grp.groupPaid)} &nbsp;|&nbsp;
-        <strong>Remaining Payable:</strong> ${money(grp.groupRemaining)}
+      document.getElementById('partnerWeeklyPayForm').reset();
+      document.getElementById('pwModalTitle').textContent = isEdit ? 'Edit Company Payment & Slip' : '+ Add Company Payment & Slip';
+      document.getElementById('pwEditReasonGroup').style.display = isEdit ? 'block' : 'none';
+      document.getElementById('pwEditReason').required = isEdit;
+      document.getElementById('pwCompanyId').value = comp.CompanyID;
+
+      if (isEdit) {
+        const pt = STATE.partnerTransactions.find(t => t.PTxID === ptxId);
+        if (!pt) return;
+        const prevPaid = Number(pt.PaidAmount) || 0;
+        STATE.partnerPayCurrentRemaining = st.remaining + prevPaid;
+        document.getElementById('pwPayId').value = pt.PTxID;
+        document.getElementById('pwAmount').value = prevPaid || '';
+        document.getElementById('pwDate').value = pt.Date || todayISO();
+        document.getElementById('pwTime').value = pt.Time || nowTimeHHMM();
+        document.getElementById('pwAccountPaidFrom').value = pt.AccountPaidFrom || '';
+        document.getElementById('pwCompanyAccount').value = pt.CompanyAccount || '';
+        document.getElementById('pwSlipNo').value = pt.SlipNo || '';
+        document.getElementById('pwDesc').value = pt.Description || '';
+        setSlipPreviewState('pw', pt.SlipData || '');
+      } else {
+        STATE.partnerPayCurrentRemaining = st.remaining;
+        document.getElementById('pwPayId').value = '';
+        document.getElementById('pwAmount').value = '';
+        document.getElementById('pwDate').value = todayISO();
+        document.getElementById('pwTime').value = nowTimeHHMM();
+        setSlipPreviewState('pw', '');
+      }
+
+      document.getElementById('pwFillFullBtn').style.display = STATE.partnerPayCurrentRemaining > 0 ? 'inline-flex' : 'none';
+      document.getElementById('pwSummaryBox').innerHTML = `
+        <strong>Company:</strong> ${esc(comp.Name)} &nbsp;|&nbsp;
+        <strong>Total Billed (+):</strong> ${money(st.total)} &nbsp;|&nbsp;
+        <strong>Already Paid (-):</strong> <span style="color:var(--success);font-weight:700;">${money(st.paid)}</span> &nbsp;|&nbsp;
+        <strong>Current Remaining Payable:</strong> <span style="color:${STATE.partnerPayCurrentRemaining > 0 ? 'var(--danger)' : 'var(--success)'};font-weight:700;">${money(STATE.partnerPayCurrentRemaining)}</span>
       `;
-      document.getElementById('ppayAmount').value = grp.groupRemaining > 0 ? grp.groupRemaining : '';
-      document.getElementById('ppayDate').value = todayISO();
-      document.getElementById('ppayTime').value = nowTimeHHMM();
-      updatePartnerPayPreview();
-      openModal('partnerPayModal');
+      updateWeeklyPayPreview();
+      openModal('partnerWeeklyPayModal');
     }
 
-    function updatePartnerPayPreview() {
-      const pay = Number(document.getElementById('ppayAmount').value) || 0;
-      document.getElementById('ppayRemainingAfter').textContent = money(STATE.partnerPayRemaining - pay);
+    function fillFullCompanyDue() {
+      if (STATE.partnerPayCurrentRemaining > 0) {
+        document.getElementById('pwAmount').value = STATE.partnerPayCurrentRemaining;
+        updateWeeklyPayPreview();
+      }
     }
 
-    document.getElementById('partnerPayForm').addEventListener('submit', async (e) => {
+    function updateWeeklyPayPreview() {
+      const pay = Number(document.getElementById('pwAmount').value) || 0;
+      const after = STATE.partnerPayCurrentRemaining - pay;
+      const el = document.getElementById('pwRemainingAfter');
+      el.textContent = after < 0 ? ('Advance: ' + money(Math.abs(after))) : money(after);
+    }
+
+    document.getElementById('partnerWeeklyPayForm').addEventListener('submit', async (e) => {
       e.preventDefault();
-      const btn = document.getElementById('ppaySubmitBtn');
+      const id = document.getElementById('pwPayId').value;
+      const companyId = document.getElementById('pwCompanyId').value;
+      const btn = document.getElementById('pwSubmitBtn');
+      const st = getPartnerStats(companyId);
+      const existingPt = id ? STATE.partnerTransactions.find(t => t.PTxID === id) : null;
+
       const payload = {
-        ParentTxID: document.getElementById('ppayParentId').value,
-        PaidAmount: Number(document.getElementById('ppayAmount').value) || 0,
-        Date: document.getElementById('ppayDate').value,
-        Time: document.getElementById('ppayTime').value,
-        AccountPaidFrom: document.getElementById('ppayAccountPaidFrom').value.trim(),
-        CompanyAccount: document.getElementById('ppayCompanyAccount').value.trim(),
-        SlipNo: document.getElementById('ppaySlipNo').value.trim(),
-        SlipData: STATE.slipDrafts.ppay || '',
-        Description: document.getElementById('ppayDesc').value.trim()
+        PTxID: id,
+        SrNo: existingPt ? existingPt.SrNo : String(st.count + 1),
+        CompanyID: companyId,
+        Section: 'Payment',
+        EntryType: 'PAYMENT',
+        SubType: 'Weekly / Lump-Sum Settlement',
+        PassengerName: 'Payment Settlement',
+        Country: '',
+        RefNo: document.getElementById('pwSlipNo').value.trim() || 'WEEKLY-PAY',
+        Details: document.getElementById('pwAccountPaidFrom').value.trim(),
+        Date: document.getElementById('pwDate').value,
+        Time: document.getElementById('pwTime').value,
+        TotalAmount: 0,
+        PaidAmount: Number(document.getElementById('pwAmount').value) || 0,
+        AccountPaidFrom: document.getElementById('pwAccountPaidFrom').value.trim(),
+        CompanyAccount: document.getElementById('pwCompanyAccount').value.trim(),
+        SlipNo: document.getElementById('pwSlipNo').value.trim(),
+        SlipData: STATE.slipDrafts.pw !== undefined ? STATE.slipDrafts.pw : undefined,
+        Description: document.getElementById('pwDesc').value.trim(),
+        EditReason: document.getElementById('pwEditReason').value.trim()
       };
+
       btn.disabled = true;
       btn.textContent = 'Saving...';
       setBusy(true);
       try {
-        const res = await apiCall('addPartnerPayment', { token: STATE.token, payload });
+        const res = await apiCall(id ? 'updatePartnerTx' : 'addPartnerTx', { token: STATE.token, payload });
         if (res.transaction) {
-          STATE.partnerTransactions.push(res.transaction);
+          if (id) {
+            const idx = STATE.partnerTransactions.findIndex(t => t.PTxID === id);
+            if (idx !== -1) STATE.partnerTransactions[idx] = res.transaction;
+          } else {
+            STATE.partnerTransactions.push(res.transaction);
+          }
           rebuildIndexes();
           saveLocalCache();
           renderCurrentView();
         }
-        closeModal('partnerPayModal');
-        toast('Company payment saved! Remaining payable updated.');
+        closeModal('partnerWeeklyPayModal');
+        toast(id ? 'Company payment updated!' : 'Payment & Slip saved (-)! Remaining balance updated.');
       } catch (err) { toast('Error: ' + err.message); }
       finally {
         btn.disabled = false;
-        btn.textContent = 'Save Company Payment';
+        btn.textContent = 'Save Payment & Slip (-)';
         setBusy(false);
       }
     });
@@ -4231,7 +4449,9 @@ document.getElementById('ptxDate').value = todayISO();
       const pt = STATE.partnerTransactions.find(t => t.PTxID === ptxId);
       if (!pt) return;
       const comp = getPartnerCompany(pt.CompanyID) || { Name: pt.CompanyID, ContactPerson: '-', Phone: '-', Email: '-' };
-      const grp = getPartnerGroupStats(pt);
+      const st = getPartnerStats(pt.CompanyID);
+      const enriched = st.txs.find(x => x.PTxID === pt.PTxID) || pt;
+      const isPay = isPartnerPaymentRow(pt);
       const meta = getPartnerSectionMeta(pt.Section);
       const logoHtml = STATE.settings.LOGO_DATA
         ? `<img src="${STATE.settings.LOGO_DATA}" style="width:54px;height:54px;border-radius:8px;border:1.5px solid #C9A227;object-fit:cover;" />`
@@ -4256,7 +4476,7 @@ document.getElementById('ptxDate').value = todayISO();
           <div style="display:flex;align-items:center;gap:14px;">
             ${logoHtml}
             <div>
-              <div style="font-size:10px;letter-spacing:2px;color:#E5C158;">B2B PARTNER / SUPPLIER PAYMENT VOUCHER</div>
+              <div style="font-size:10px;letter-spacing:2px;color:#E5C158;">${isPay ? 'COMPANY WEEKLY PAYMENT &amp; SLIP VOUCHER' : 'B2B PARTNER / SUPPLIER BILL VOUCHER'}</div>
               <div style="font-size:19px;font-weight:bold;margin-top:2px;">${esc(STATE.agencyName)}</div>
               <div style="font-size:11px;color:#CBD5E1;margin-top:2px;">${esc(STATE.agencyEmail)} ${STATE.settings.OFFICE_PHONE ? '| ' + esc(STATE.settings.OFFICE_PHONE) : ''}</div>
             </div>
@@ -4272,12 +4492,12 @@ document.getElementById('ptxDate').value = todayISO();
             <div style="font-size:10px;color:#64748B;text-transform:uppercase;">Partner Company / Agent</div>
             <div style="font-size:16px;font-weight:bold;margin-top:2px;">${esc(comp.Name)}</div>
             <div style="font-size:12px;margin-top:3px;">Contact: <strong>${esc(comp.ContactPerson || '-')}</strong> &bull; Phone: ${esc(comp.Phone || '-')}</div>
-            ${pt.PassengerName ? `<div style="font-size:12px;margin-top:2px;">Passenger: <strong>${esc(pt.PassengerName)}</strong></div>` : ''}
+            ${!isPay && pt.PassengerName ? `<div style="font-size:12px;margin-top:2px;">Passenger: <strong>${esc(pt.PassengerName)}</strong></div>` : ''}
           </div>
           <div style="font-size:12.5px;">
-            <div><strong>Section:</strong> ${esc(pt.Section)} ${pt.SubType ? '(' + esc(pt.SubType) + ')' : ''}</div>
-            <div style="margin-top:4px;"><strong>${esc(meta.refLabel)}:</strong> ${esc(pt.RefNo || '-')} ${pt.Country ? '&bull; ' + esc(pt.Country) : ''}</div>
-            <div style="margin-top:4px;"><strong>${esc(meta.detailLabel)}:</strong> ${esc(pt.Details || '-')}</div>
+            <div><strong>Entry Type:</strong> ${isPay ? 'Payment Settlement (-)' : esc(pt.Section) + (pt.SubType ? ' (' + esc(pt.SubType) + ')' : '')}</div>
+            ${!isPay ? `<div style="margin-top:4px;"><strong>${esc(meta.refLabel)}:</strong> ${esc(pt.RefNo || '-')} ${pt.Country ? '&bull; ' + esc(pt.Country) : ''}</div>` : ''}
+            ${!isPay ? `<div style="margin-top:4px;"><strong>${esc(meta.detailLabel)}:</strong> ${esc(pt.Details || '-')}</div>` : ''}
             ${pt.SlipNo ? `<div style="margin-top:4px;"><strong>Slip #:</strong> ${esc(pt.SlipNo)}</div>` : ''}
             <div style="margin-top:4px;"><strong>Date &amp; Time:</strong> ${esc(pt.Date)} &bull; ${esc(formatTime12(pt.Time))}</div>
           </div>
@@ -4291,10 +4511,11 @@ document.getElementById('ptxDate').value = todayISO();
           </tr></tbody>
         </table>
         <div class="sum">
-          <div class="sc"><div class="sl">Deal Total Cost</div><div class="sv">${money(grp.groupTotal)}</div></div>
-          <div class="sc"><div class="sl">Total Paid</div><div class="sv" style="color:#065F46;">${money(grp.groupPaid)}</div></div>
-          <div class="sc"><div class="sl">Remaining Payable</div><div class="sv" style="color:${grp.groupRemaining > 0 ? '#991B1B' : '#065F46'};">${money(grp.groupRemaining)}</div></div>
+          <div class="sc"><div class="sl">This Entry Amount</div><div class="sv" style="color:${isPay ? '#065F46' : '#991B1B'};">${isPay ? '- ' + money(pt.PaidAmount) : '+ ' + money(pt.TotalAmount)}</div></div>
+          <div class="sc"><div class="sl">Running Balance After Entry</div><div class="sv">${money(enriched.runningBalance)}</div></div>
+          <div class="sc"><div class="sl">Company Overall Remaining</div><div class="sv" style="color:${st.remaining > 0 ? '#991B1B' : '#065F46'};">${money(st.remaining)}</div></div>
         </div>
+        ${pt.SlipData ? `<div style="margin-top:18px;text-align:center;"><div style="font-size:11px;color:#64748B;margin-bottom:6px;font-weight:bold;">ATTACHED PAYMENT SLIP</div><img src="${pt.SlipData}" style="max-width:100%;max-height:360px;border:1px solid #CBD5E1;border-radius:8px;" /></div>` : ''}
         </body></html>
       `;
       const frame = document.getElementById('printFrame');
@@ -4308,8 +4529,11 @@ document.getElementById('ptxDate').value = todayISO();
       if (!comp) return;
       const st = getPartnerStats(companyId);
       const sec = STATE.selectedPartnerSection;
-      const rows = st.txs.filter(pt => sec === 'ALL' || pt.Section === sec);
-      const activeKpi = sec === 'ALL' ? st : (st.sections[sec] || st);
+      const rows = st.txs.filter(pt => {
+        if (sec === 'ALL') return true;
+        if (sec === 'PAYMENTS') return pt.isPayment;
+        return !pt.isPayment && pt.Section === sec;
+      });
 
       const html = `
         <!DOCTYPE html><html><head><title>${esc(comp.Name)} Ledger</title>
@@ -4324,29 +4548,29 @@ document.getElementById('ptxDate').value = todayISO();
         </style></head><body>
         <div class="hdr">
           <div>
-            <div style="font-size:10px;letter-spacing:2px;color:#E5C158;">PARTNER COMPANY / AGENT LEDGER STATEMENT</div>
+            <div style="font-size:10px;letter-spacing:2px;color:#E5C158;">AUTO + / - PARTNER COMPANY LEDGER STATEMENT</div>
             <div style="font-size:18px;font-weight:bold;margin-top:2px;">${esc(STATE.agencyName)}</div>
-            <div style="font-size:12px;color:#CBD5E1;margin-top:3px;">Partner: <strong>${esc(comp.Name)}</strong> (${esc(comp.CompanyType || 'Company')}) &bull; Section: <strong>${esc(sec)}</strong></div>
+            <div style="font-size:12px;color:#CBD5E1;margin-top:3px;">Partner: <strong>${esc(comp.Name)}</strong> (${esc(comp.CompanyType || 'Company')}) &bull; View: <strong>${esc(sec)}</strong></div>
           </div>
           <div style="text-align:right;font-size:12px;">
-            <div>Total Cost: <strong>${money(activeKpi.total)}</strong></div>
-            <div>Total Paid: <strong style="color:#6EE7B7;">${money(activeKpi.paid)}</strong></div>
-            <div>Remaining: <strong style="color:#FCA5A5;">${money(activeKpi.remaining)}</strong></div>
+            <div>+ Total Billed: <strong>${money(st.total)}</strong></div>
+            <div>- Total Paid: <strong style="color:#6EE7B7;">${money(st.paid)}</strong></div>
+            <div>= Remaining Payable: <strong style="color:#FCA5A5;">${money(st.remaining)}</strong></div>
           </div>
         </div>
         <table>
-          <thead><tr><th>SR#</th><th>Date</th><th>Section / Type</th><th>Passenger</th><th>Ref / Details</th><th>Account</th><th class="num">Total</th><th class="num">Paid</th></tr></thead>
+          <thead><tr><th>SR#</th><th>Date</th><th>Type / Section</th><th>Passenger / Account</th><th>Ref / Slip #</th><th class="num">+ Bill</th><th class="num">- Paid</th><th class="num">Running Bal</th></tr></thead>
           <tbody>
             ${rows.map((pt, i) => `
               <tr>
                 <td>${esc(pt.SrNo || (i + 1))}</td>
                 <td>${esc(pt.Date)}</td>
-                <td>${esc(pt.Section)}${pt.SubType ? ' (' + esc(pt.SubType) + ')' : ''}</td>
-                <td>${esc(pt.PassengerName || '-')}</td>
-                <td>${esc(pt.RefNo || '-')} ${pt.Details ? '&bull; ' + esc(pt.Details) : ''}</td>
-                <td>${esc(pt.AccountPaidFrom || '-')}</td>
-                <td class="num">${money(pt.TotalAmount)}</td>
-                <td class="num">${money(pt.PaidAmount)}</td>
+                <td>${pt.isPayment ? 'Payment (-)' : esc(pt.Section) + (pt.SubType ? ' (' + esc(pt.SubType) + ')' : '')}</td>
+                <td>${pt.isPayment ? esc(pt.AccountPaidFrom || 'Payment') : esc(pt.PassengerName || '-')}</td>
+                <td>${esc(pt.RefNo || '-')} ${pt.SlipNo ? '(Slip: ' + esc(pt.SlipNo) + ')' : ''}</td>
+                <td class="num" style="color:#991B1B;">${pt.TotalAmount > 0 ? '+ ' + money(pt.TotalAmount) : '-'}</td>
+                <td class="num" style="color:#065F46;">${pt.PaidAmount > 0 ? '- ' + money(pt.PaidAmount) : '-'}</td>
+                <td class="num"><strong>${money(pt.runningBalance)}</strong></td>
               </tr>
             `).join('')}
           </tbody>
