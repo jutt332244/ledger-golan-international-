@@ -4090,16 +4090,7 @@
       openModal('slipModal');
     }
 
-    function printSlipImage(tx, partyName) {
-      const cName = partyName || ((getCustomer(tx.CustomerID) || {}).Name) || tx.CustomerID || '';
-      const frame = document.getElementById('printFrame');
-      const doc = frame.contentWindow.document;
-      doc.open();
-      doc.write(`
-        <!DOCTYPE html><html><head><title>Slip SR #${esc(tx.SrNo)}</title></head>
-        <body style="font-family:Arial,sans-serif;padding:24px;text-align:center;">
-          <h2 style="margin-bottom:4px;">${esc(STATE.agencyName)}</h2>
-          <p style="color:#475569;font-size:13px;margin-top:0;">
+    
  function printSlipImage(tx, partyName) {
       const cName = partyName || ((getCustomer(tx.CustomerID) || {}).Name) || tx.CustomerID || '';
       const frame = document.getElementById('printFrame');
