@@ -904,7 +904,7 @@
       <form id="partnerTxForm">
         <input type="hidden" id="ptxId" />
         <div class="audit-banner" style="margin-bottom:12px;">
-          Yeh entry company ke ledger mein <strong>+ (Bill / Payable)</strong> ke taur par auto add hogi. Haftay ke end par payment &amp; slip lagane ke liye company folder ke top box se <strong>"+ Add Payment &amp; Slip"</strong> use karein.
+          This entry will be automatically added to the company ledger as <strong>+ (Bill / Payable)</strong>. To record a weekly payment and attach a slip, please use <strong>"+ Add Payment &amp; Slip"</strong> in the top summary box of the company folder.
         </div>
         <div id="ptxAuditBanner" class="audit-banner" style="display:none;">
           Previous values will remain permanently saved in Audit History.
@@ -2788,7 +2788,7 @@
             <div>
               <div class="wallet-eyebrow">AUTO + / - COMPANY ACCOUNT SUMMARY &amp; WEEKLY SLIP CENTER</div>
               <h3 class="wallet-title">${esc(comp.Name)} &mdash; Payment &amp; Balance Overview</h3>
-              <p class="wallet-sub">Har ticket / visa / package bill balance mein <strong>+ (Plus)</strong> hota hai, aur har payment / slip <strong>- (Minus)</strong> ho kar baqi hisaab auto update karti hai.</p>
+              <p class="wallet-sub">Every ticket, visa, or package bill is automatically added <strong>(+ Plus)</strong> to the balance, and every payment or slip is deducted <strong>(- Minus)</strong> to update the remaining payable automatically.</p>
             </div>
             <div class="toolbar">
               <span class="verify-pill ${st.remaining > 0 ? 'warn' : 'pass'}" style="font-size:11px;">${balLabel}</span>
@@ -2798,17 +2798,17 @@
 
           <div class="wallet-stats-grid">
             <div class="wallet-stat-card">
-              <div class="wallet-stat-lbl">+ Total Bill / Kaam (${st.billsCount} Bills)</div>
+              <div class="wallet-stat-lbl">+ Total Billed (${st.billsCount} Bills)</div>
               <div class="wallet-stat-val">${money(st.total)}</div>
               <div class="wallet-stat-note">Tickets: ${money(st.sections['Tickets'].total)} &bull; Umrah: ${money(st.sections['Umrah Packages'].total)} &bull; Visas: ${money(st.sections['Visas'].total)}</div>
             </div>
             <div class="wallet-stat-card paid-card">
-              <div class="wallet-stat-lbl">- Total Payment De Di (${st.paymentsCount} Payments)</div>
+              <div class="wallet-stat-lbl">- Total Paid (${st.paymentsCount} Payments)</div>
               <div class="wallet-stat-val" style="color:#6EE7B7;">${money(st.paid)}</div>
               <div class="wallet-stat-note">Uploaded Slips: <strong>${st.slips.length}</strong> &bull; Automatically subtracted from total bill</div>
             </div>
             <div class="wallet-stat-card due-card">
-              <div class="wallet-stat-lbl">= Abhi Kitni Payment Deni Hai</div>
+              <div class="wallet-stat-lbl">= Remaining Payable Balance</div>
               <div class="wallet-stat-val" style="color:${st.remaining > 0 ? '#FCA5A5' : '#6EE7B7'};">${money(st.remaining)}</div>
               <div class="wallet-stat-note">${st.remaining > 0 ? 'Net payable remaining to ' + esc(comp.Name) : (st.remaining < 0 ? 'Advance credit lying with company' : 'All bills 100% cleared')}</div>
             </div>
@@ -2841,7 +2841,7 @@
               </div>
             ` : `
               <div style="background:rgba(255,255,255,0.05);border:1px dashed rgba(229,193,88,0.35);border-radius:9px;padding:11px 14px;font-size:12px;color:#CBD5E1;">
-                Abhi koi payment slip upload nahi hui. Haftay ke end par jab payment karein to <strong>"+ Add Payment &amp; Slip"</strong> par click karke slip lagayein — wo yahan foran show ho jayegi.
+                No payment slips have been uploaded yet. When making a weekly or lump-sum payment, click <strong>"+ Add Payment &amp; Slip"</strong> to attach a slip &mdash; it will appear here immediately.
               </div>
             `}
           </div>
@@ -4091,6 +4091,16 @@
     }
 
     function printSlipImage(tx, partyName) {
+      const cName = partyName || ((getCustomer(tx.CustomerID) || {}).Name) || tx.CustomerID || '';
+      const frame = document.getElementById('printFrame');
+      const doc = frame.contentWindow.document;
+      doc.open();
+      doc.write(`
+        <!DOCTYPE html><html><head><title>Slip SR #${esc(tx.SrNo)}</title></head>
+        <body style="font-family:Arial,sans-serif;padding:24px;text-align:center;">
+          <h2 style="margin-bottom:4px;">${esc(STATE.agencyName)}</h2>
+          <p style="color:#475569;font-size:13px;margin-top:0;">
+ function printSlipImage(tx, partyName) {
       const cName = partyName || ((getCustomer(tx.CustomerID) || {}).Name) || tx.CustomerID || '';
       const frame = document.getElementById('printFrame');
       const doc = frame.contentWindow.document;
