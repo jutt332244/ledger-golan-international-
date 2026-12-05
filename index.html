@@ -1,3 +1,32 @@
+Bilkul! Maine aapki index.html mein teeno changes kar di hain:
+
+1.  Partner Company Page ke Extra Buttons Remove:
+      - Top header se + Add Bill (Ticket/Visa), blue box ke upar se + Add
+        Payment & Slip, aur neeche table toolbar se green + Payment & Slip
+        button hata diya hai.
+      - Blue box ke andar View All Payments & Slips aur + Upload New Payment
+        Slip waise hi rakhe hain (aur bill add karne ke liye + Ticket, + Umrah,
+        \+ Visa buttons maujood hain).
+2.  Partner Companies & Agents mein Refund Option:
+      - Har company entry ke sath Refund button add kar diya hai (Refund | Print
+        | Edit | Del).
+      - Naya Company Refund Modal banaya hai jismein 3 modes hain:
+        1.  Ticket / Visa Cancelled (Reduces Bill + & Payable Due)
+        2.  Company Returned Cash / Bank Refund to Us (Reduces Paid -)
+        3.  Full Cancellation + Cash Refunded to Us (Reduces Both Bill & Paid)
+      - Sath mein Slip # aur Refund Slip photo attach karne ka option bhi hai.
+3.  10 Entries Per Page Pagination (Sab Folders & Registers mein):
+      - Har page par 10 entries show hongi, aur neeche automatic Prev | 1 | 2
+        | 3 | 4... | Next page numbers aayenge jaise-jaise data barhega.
+      - Ye pagination sabhi 7 Travel Service Folders, Partner Company Ledger
+        (All / Tickets / Umrah / Visas / Payments), All Register Entries,
+        Customers Directory, Single Customer Ledger, aur Statement Passbook sab
+        mein add kar di hai.
+
+Neeche aapki poori updated index.html hai — isay copy karke apni index.html mein
+paste kar dein. Uske baad apni code.js bhej dein taake hum backend mein bhi
+Company Refund ko verify/update kar dein:
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -516,6 +545,44 @@
       flex-shrink: 0; margin-top: 1px;
     }
 
+    /* PAGINATION BAR (10 PER PAGE) */
+    .pagination-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; flex-wrap: wrap;
+      padding: 12px 18px;
+      background: #FCFBF8;
+      border-top: 1px solid var(--border);
+    }
+    .pagination-info {
+      font-size: 12px; color: var(--muted); font-weight: 600;
+    }
+    .pagination-info strong { color: var(--navy); }
+    .pagination-btns {
+      display: flex; align-items: center; gap: 5px; flex-wrap: wrap;
+    }
+    .page-btn {
+      min-width: 32px; height: 32px; padding: 0 10px;
+      border-radius: 7px; border: 1.5px solid var(--border);
+      background: var(--white); color: var(--navy);
+      font-family: inherit; font-size: 12px; font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+      transition: all 0.14s ease;
+    }
+    .page-btn:hover:not(:disabled):not(.active) {
+      border-color: var(--gold); background: var(--gold-bg);
+    }
+    .page-btn.active {
+      background: linear-gradient(135deg, #0B132B, #162347);
+      color: var(--gold-soft); border-color: var(--gold);
+      box-shadow: 0 3px 8px rgba(11, 19, 43, 0.18);
+    }
+    .page-btn:disabled {
+      opacity: 0.45; cursor: not-allowed;
+    }
+    .page-dots {
+      padding: 0 4px; color: var(--muted); font-weight: 700; font-size: 12px;
+    }
+
     /* STATEMENT & ACCURACY AUDIT STYLES */
     .verify-banner {
       display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
@@ -904,7 +971,7 @@
       <form id="partnerTxForm">
         <input type="hidden" id="ptxId" />
         <div class="audit-banner" style="margin-bottom:12px;">
-          This entry will be automatically added to the company ledger as <strong>+ (Bill / Payable)</strong>. To record a weekly payment and attach a slip, please use <strong>"+ Add Payment &amp; Slip"</strong> in the top summary box of the company folder.
+          This entry will be automatically added to the company ledger as <strong>+ (Bill / Payable)</strong>. To record a weekly payment and attach a slip, please use <strong>"+ Upload New Payment Slip"</strong> in the top summary box.
         </div>
         <div id="ptxAuditBanner" class="audit-banner" style="display:none;">
           Previous values will remain permanently saved in Audit History.
@@ -992,7 +1059,7 @@
   <div id="partnerWeeklyPayModal" class="modal-backdrop">
     <div class="modal">
       <div class="modal-head">
-        <h3 id="pwModalTitle">+ Add Company Payment &amp; Slip</h3>
+        <h3 id="pwModalTitle">+ Upload New Payment Slip</h3>
         <button class="close-x" onclick="closeModal('partnerWeeklyPayModal')">&times;</button>
       </div>
       <form id="partnerWeeklyPayForm">
@@ -1063,6 +1130,88 @@
         <div style="display:flex;justify-content:flex-end;gap:10px;">
           <button type="button" class="btn btn-outline" onclick="closeModal('partnerWeeklyPayModal')">Cancel</button>
           <button type="submit" id="pwSubmitBtn" class="btn btn-gold">Save Payment &amp; Slip (-)</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: PARTNER COMPANY REFUND PAYMENT -->
+  <div id="partnerRefundModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 style="color:var(--refund);">Company Refund Payment / Cancellation</h3>
+        <button class="close-x" onclick="closeModal('partnerRefundModal')">&times;</button>
+      </div>
+      <form id="partnerRefundForm">
+        <input type="hidden" id="prParentId" />
+        <input type="hidden" id="prCompanyId" />
+        <div id="prSummaryBox" class="audit-banner"></div>
+
+        <div class="form-group">
+          <label>Company Refund Mode *</label>
+          <select id="prMode" onchange="updatePartnerRefundPreview()">
+            <option value="BILL_CANCEL">Ticket / Visa Cancelled &mdash; Credit Note (Reduces + Bill &amp; Payable Due)</option>
+            <option value="CASH_RETURN">Company Returned Cash / Bank Refund to Us (Reduces - Paid Amount)</option>
+            <option value="BOTH_CANCEL_CASH">Full Cancellation + Cash Refunded to Us (Reduces Both + Bill &amp; - Paid)</option>
+          </select>
+        </div>
+
+        <div class="grid-3">
+          <div class="form-group">
+            <label>Refund Amount *</label>
+            <input type="number" id="prAmount" step="0.01" min="0.01" required oninput="updatePartnerRefundPreview()" />
+          </div>
+          <div class="form-group">
+            <label>Refund Date *</label>
+            <input type="date" id="prDate" required />
+          </div>
+          <div class="form-group">
+            <label>Refund Time *</label>
+            <input type="time" id="prTime" required />
+          </div>
+        </div>
+
+        <div class="remaining-preview" style="background:linear-gradient(135deg,#4C0519,#881337);color:#FFE4E6;flex-wrap:wrap;gap:8px;">
+          <span>New Billed: <strong id="prBilledAfter">PKR 0.00</strong></span>
+          <span>New Paid: <strong id="prPaidAfter">PKR 0.00</strong></span>
+          <span>Remaining Payable: <strong id="prRemainingAfter">PKR 0.00</strong></span>
+        </div>
+
+        <div class="grid-3">
+          <div class="form-group">
+            <label>Received In (Our Account / Cash)</label>
+            <input type="text" id="prAccountReceive" list="accountReceiveList" placeholder="e.g. Meezan Bank / Credit Note" />
+          </div>
+          <div class="form-group">
+            <label>From (Company Account)</label>
+            <input type="text" id="prCompanyAccount" placeholder="e.g. Company HBL / Portal" />
+          </div>
+          <div class="form-group">
+            <label>Refund Slip / Credit Note #</label>
+            <input type="text" id="prSlipNo" placeholder="e.g. RF-201" />
+          </div>
+        </div>
+
+        <div class="slip-box">
+          <label style="margin-bottom:6px;">Attach Refund / Cancellation Proof Image (Optional)</label>
+          <input type="file" id="prSlipFile" accept="image/*" style="padding:6px;font-size:12px;" onchange="handleSlipUpload(event, 'pr')" />
+          <div id="prSlipPreviewBox" class="slip-preview-wrap" style="display:none;">
+            <img id="prSlipPreviewImg" class="slip-thumb" alt="Refund Slip Preview" />
+            <div>
+              <div style="font-size:11.5px;font-weight:700;color:var(--success);">Refund slip ready</div>
+              <button type="button" class="btn btn-danger btn-sm" style="margin-top:4px;" onclick="clearSlipUpload('pr')">Remove Slip</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Refund Reason / Notes *</label>
+          <textarea id="prDesc" rows="2" required placeholder="e.g. Ticket cancelled by passenger, company issued refund / credit note"></textarea>
+        </div>
+
+        <div style="display:flex;justify-content:flex-end;gap:10px;">
+          <button type="button" class="btn btn-outline" onclick="closeModal('partnerRefundModal')">Cancel</button>
+          <button type="submit" id="prSubmitBtn" class="btn btn-danger" style="background:var(--refund);color:#fff;border-color:var(--refund);">Confirm &amp; Save Company Refund</button>
         </div>
       </form>
     </div>
@@ -1475,6 +1624,7 @@
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbyokWPvbTTxA1GfR-DYpQOZDFXbSTnfbL5y9S7qgOkoIXVe1Rtlj03xqQ0tBccxOMCY/exec';
     const CACHE_KEY = 'golan_app_cache_v2';
+    const PAGE_SIZE = 10;
 
     const FOLDERS = [
       { id: 'Airline Ticket', label: 'Airline Ticket', desc: 'Domestic & International Air Tickets' },
@@ -1648,10 +1798,19 @@
       stmtAccount: '',
       stmtFolder: '',
       stmtPreset: 'ALL',
+      pages: {
+        folder: 1,
+        company: 1,
+        transactions: 1,
+        customers: 1,
+        customerDetail: 1,
+        statement: 1
+      },
       pendingLogoData: undefined,
-      slipDrafts: { tx: undefined, inst: '', refund: '', pw: undefined },
+      slipDrafts: { tx: undefined, inst: '', refund: '', pw: undefined, pr: '' },
       instCurrentRemaining: 0,
       partnerPayCurrentRemaining: 0,
+      partnerRefundContext: null,
       editingPartnerLegacy: null,
       refundGroupStats: { groupTotal: 0, groupReceived: 0, groupRefunded: 0, groupRemaining: 0 },
       idx: {
@@ -1667,13 +1826,81 @@
       }
     };
 
-    function isPartnerPaymentRow(pt) {
+    function isPartnerRefundRow(pt) {
       return Boolean(
-        pt &&
-        (pt.Section === 'Payment' ||
-         pt.EntryType === 'PAYMENT' ||
-         (Number(pt.TotalAmount) === 0 && Number(pt.PaidAmount) > 0))
+        pt && (
+          pt.EntryType === 'REFUND' ||
+          pt.Section === 'Refund' ||
+          (Number(pt.RefundAmount) || 0) > 0 ||
+          Number(pt.TotalAmount) < 0 ||
+          Number(pt.PaidAmount) < 0
+        )
       );
+    }
+
+    function isPartnerPaymentRow(pt) {
+      if (!pt || isPartnerRefundRow(pt)) return false;
+      return Boolean(
+        pt.Section === 'Payment' ||
+        pt.EntryType === 'PAYMENT' ||
+        (Number(pt.TotalAmount) === 0 && Number(pt.PaidAmount) > 0)
+      );
+    }
+
+    /* ==================== PAGINATION HELPER (10 ROWS PER PAGE) ==================== */
+    function paginateRows(rows, pageKey) {
+      const total = rows.length;
+      const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+      let page = Number(STATE.pages[pageKey]) || 1;
+      if (page > totalPages) page = totalPages;
+      if (page < 1) page = 1;
+      STATE.pages[pageKey] = page;
+      const start = (page - 1) * PAGE_SIZE;
+      const end = Math.min(start + PAGE_SIZE, total);
+      return {
+        pageRows: rows.slice(start, end),
+        page,
+        totalPages,
+        total,
+        start,
+        end
+      };
+    }
+
+    function buildPaginationHtml(pg, handlerFnName) {
+      if (pg.total <= 0) return '';
+      const { page, totalPages, total, start, end } = pg;
+
+      let pagesToRender = [];
+      if (totalPages <= 10) {
+        for (let i = 1; i <= totalPages; i++) pagesToRender.push(i);
+      } else {
+        pagesToRender.push(1);
+        const left = Math.max(2, page - 2);
+        const right = Math.min(totalPages - 1, page + 2);
+        if (left > 2) pagesToRender.push('...');
+        for (let i = left; i <= right; i++) pagesToRender.push(i);
+        if (right < totalPages - 1) pagesToRender.push('...');
+        pagesToRender.push(totalPages);
+      }
+
+      return `
+        <div class="pagination-bar">
+          <div class="pagination-info">
+            Showing <strong>${start + 1}&ndash;${end}</strong> of <strong>${total}</strong> entries &bull; Page <strong>${page}</strong> of <strong>${totalPages}</strong>
+          </div>
+          ${totalPages > 1 ? `
+            <div class="pagination-btns">
+              <button type="button" class="page-btn" ${page <= 1 ? 'disabled' : ''} onclick="${handlerFnName}(${page - 1})">&laquo; Prev</button>
+              ${pagesToRender.map(p => p === '...'
+                ? `<span class="page-dots">...</span>`
+                : `<button type="button" class="page-btn ${p === page ? 'active' : ''}" onclick="${handlerFnName}(${p})">${p}</button>`
+              ).join('')}
+              <button type="button" class="page-btn" ${page >= totalPages ? 'disabled' : ''} onclick="${handlerFnName}(${page + 1})">Next &raquo;</button>
+            </div>
+          ` : ''}
+        </div>
+      `;
     }
 
     function toggleSidebar() {
@@ -1845,7 +2072,7 @@
         custStats.set(cid, { txs: enriched, totalDebit: d, totalCredit: cr, totalRefunded: rf, balance: d - cr });
       });
 
-      /* PARTNER COMPANIES / AGENTS INDEXING (AUTO + / - LEDGER) */
+      /* PARTNER COMPANIES / AGENTS INDEXING (AUTO + / - LEDGER + REFUNDS) */
       const partnerMap = new Map();
       STATE.partnerCompanies.forEach(p => partnerMap.set(p.CompanyID, p));
 
@@ -1890,7 +2117,7 @@
           if (ca !== cb) return ca < cb ? -1 : 1;
           return (Number(a.SrNo) || 0) - (Number(b.SrNo) || 0);
         });
-        let tSum = 0, pSum = 0, billsCount = 0, paymentsCount = 0;
+        let tSum = 0, pSum = 0, billsCount = 0, paymentsCount = 0, refundsCount = 0, refundedTotal = 0;
         const slips = [];
         const secMap = {
           'Tickets': { count: 0, total: 0, paid: 0, remaining: 0 },
@@ -1900,8 +2127,19 @@
         const enriched = rawTxs.map(pt => {
           tSum += pt.TotalAmount;
           pSum += pt.PaidAmount;
+          const isRef = isPartnerRefundRow(pt);
           const isPay = isPartnerPaymentRow(pt);
-          if (isPay) {
+          if (isRef) {
+            refundsCount++;
+            refundedTotal += (Number(pt.RefundAmount) || Math.max(Math.abs(pt.TotalAmount), Math.abs(pt.PaidAmount)));
+            const sec = secMap[pt.Section];
+            if (sec) {
+              sec.count++;
+              sec.total += pt.TotalAmount;
+              sec.paid += pt.PaidAmount;
+              sec.remaining = sec.total - sec.paid;
+            }
+          } else if (isPay) {
             paymentsCount++;
           } else {
             billsCount++;
@@ -1916,7 +2154,7 @@
           if (pt.SlipData || pt.SlipNo) {
             slips.push(pt);
           }
-          return { ...pt, isPayment: isPay, runningBalance: tSum - pSum };
+          return { ...pt, isPayment: isPay, isRefund: isRef, runningBalance: tSum - pSum };
         });
         slips.sort((a, b) => (b.Date || '').localeCompare(a.Date || '') || (b.CreatedAt || '').localeCompare(a.CreatedAt || ''));
 
@@ -1925,6 +2163,8 @@
           count: enriched.length,
           billsCount,
           paymentsCount,
+          refundsCount,
+          refundedTotal,
           slips,
           total: tSum,
           paid: pSum,
@@ -2008,6 +2248,8 @@
         count: 0,
         billsCount: 0,
         paymentsCount: 0,
+        refundsCount: 0,
+        refundedTotal: 0,
         slips: [],
         total: 0,
         paid: 0,
@@ -2154,9 +2396,18 @@
     /* ==================== NAVIGATION ==================== */
     function switchView(view, customerId = null, folderId = null, companyId = null) {
       STATE.activeView = view;
-      if (customerId) STATE.selectedCustomerId = customerId;
-      if (folderId) STATE.selectedFolder = folderId;
-      if (companyId) STATE.selectedCompanyId = companyId;
+      if (customerId) {
+        if (STATE.selectedCustomerId !== customerId) STATE.pages.customerDetail = 1;
+        STATE.selectedCustomerId = customerId;
+      }
+      if (folderId) {
+        if (STATE.selectedFolder !== folderId) STATE.pages.folder = 1;
+        STATE.selectedFolder = folderId;
+      }
+      if (companyId) {
+        if (STATE.selectedCompanyId !== companyId) STATE.pages.company = 1;
+        STATE.selectedCompanyId = companyId;
+      }
 
       const navMap = view === 'folder-detail' ? 'folders'
         : (view === 'customer-detail' ? 'customers'
@@ -2176,6 +2427,7 @@
     function openFolder(folderId) {
       STATE.folderSearch = '';
       STATE.folderCountryFilter = '';
+      STATE.pages.folder = 1;
       switchView('folder-detail', null, folderId);
     }
 
@@ -2184,6 +2436,7 @@
       STATE.selectedPartnerSection = section;
       STATE.companyDetailSearch = '';
       STATE.companySubTypeFilter = '';
+      STATE.pages.company = 1;
       switchView('company-detail', null, null, companyId);
     }
 
@@ -2268,18 +2521,19 @@
         const comp = getPartnerCompany(pt.CompanyID);
         const st = getPartnerStats(pt.CompanyID);
         const enriched = st.txs.find(x => x.PTxID === pt.PTxID) || pt;
+        const isRef = isPartnerRefundRow(pt);
         const isPay = isPartnerPaymentRow(pt);
         const meta = getPartnerSectionMeta(pt.Section);
         const lines = parseDescriptionLines(pt.Description || '');
 
-        document.getElementById('descModalTitle').textContent = (isPay ? 'Company Payment Particulars' : 'Company Bill Particulars') + ' • SR #' + (pt.SrNo || '-');
+        document.getElementById('descModalTitle').textContent = (isRef ? 'Company Refund Particulars' : (isPay ? 'Company Payment Particulars' : 'Company Bill Particulars')) + ' • SR #' + (pt.SrNo || '-');
         document.getElementById('descModalMeta').innerHTML = `
           <strong>Company / Agent:</strong> ${esc(comp ? comp.Name : pt.CompanyID)} &bull;
-          <strong>Type:</strong> ${isPay ? 'Weekly / Lump-Sum Payment (-)' : esc(pt.Section) + (pt.SubType ? ' (' + esc(pt.SubType) + ')' : '')}<br>
+          <strong>Type:</strong> ${isRef ? 'Company Refund' : (isPay ? 'Weekly / Lump-Sum Payment (-)' : esc(pt.Section) + (pt.SubType ? ' (' + esc(pt.SubType) + ')' : ''))}<br>
           ${!isPay && pt.PassengerName ? `<strong>Passenger:</strong> ${esc(pt.PassengerName)} &bull; ` : ''}
           ${!isPay ? `<strong>${esc(meta.refLabel)}:</strong> ${esc(pt.RefNo || '-')} &bull; <strong>${esc(meta.detailLabel)}:</strong> ${esc(pt.Details || '-')}<br>` : ''}
           <strong>Date &amp; Time:</strong> ${esc(pt.Date)} ${esc(formatTime12(pt.Time))}
-          ${pt.AccountPaidFrom ? ` &bull; <strong>Paid From:</strong> ${esc(pt.AccountPaidFrom)}` : ''}
+          ${pt.AccountPaidFrom ? ` &bull; <strong>Account:</strong> ${esc(pt.AccountPaidFrom)}` : ''}
           ${pt.CompanyAccount ? ` &rarr; ${esc(pt.CompanyAccount)}` : ''}
           ${pt.SlipNo ? ` &bull; <strong>Slip #:</strong> ${esc(pt.SlipNo)}` : ''}
         `;
@@ -2294,8 +2548,8 @@
           : '<div style="color:var(--muted);font-size:13px;">No description entered.</div>';
 
         document.getElementById('descModalSummary').innerHTML = `
-          <span>Entry Bill (+): <strong>${money(pt.TotalAmount)}</strong></span>
-          <span>Entry Paid (-): <strong style="color:#6EE7B7;">${money(pt.PaidAmount)}</strong></span>
+          <span>Bill Adj (+): <strong>${money(pt.TotalAmount)}</strong></span>
+          <span>Paid Adj (-): <strong style="color:#6EE7B7;">${money(pt.PaidAmount)}</strong></span>
           <span>Ledger Running Bal: <strong style="color:${enriched.runningBalance > 0 ? '#FCA5A5' : '#6EE7B7'};">${money(enriched.runningBalance)}</strong></span>
         `;
 
@@ -2587,6 +2841,7 @@
                   <span class="badge badge-gold">Umrah: ${st.sections['Umrah Packages'].count}</span>
                   <span class="badge badge-country">Visas: ${st.sections['Visas'].count}</span>
                   <span class="badge badge-paid">Payments: ${st.paymentsCount}</span>
+                  ${st.refundsCount > 0 ? `<span class="badge badge-refund">Refunds: ${st.refundsCount}</span>` : ''}
                 </div>
 
                 <div class="folder-stats">
@@ -2654,17 +2909,18 @@
       `;
     }
 
-    /* ==================== VIEW: INSIDE A PARTNER COMPANY FOLDER (AUTO + / - LEDGER + LUXURY WALLET BOX) ==================== */
-    function buildCompanyRowsHtml(companyId) {
+    /* ==================== VIEW: INSIDE A PARTNER COMPANY FOLDER (AUTO + / - LEDGER + REFUND + 10/PAGE) ==================== */
+    function getFilteredCompanyRows(companyId) {
       const st = getPartnerStats(companyId);
       const sec = STATE.selectedPartnerSection;
       const q = STATE.companyDetailSearch.trim().toLowerCase();
       const subF = STATE.companySubTypeFilter;
 
-      const rows = st.txs
+      return st.txs
         .filter(pt => {
           if (sec === 'ALL') return true;
           if (sec === 'PAYMENTS') return pt.isPayment;
+          if (sec === 'REFUNDS') return pt.isRefund;
           return !pt.isPayment && pt.Section === sec;
         })
         .filter(pt => !subF || (pt.SubType || '') === subF)
@@ -2680,42 +2936,62 @@
             (pt.Description || '').toLowerCase().includes(q) ||
             (pt.SrNo || '').toLowerCase().includes(q);
         });
+    }
 
-      return rows.length ? rows.map((pt, idx) => {
+    function buildCompanyRowsHtml(companyId) {
+      const allRows = getFilteredCompanyRows(companyId);
+      const pg = paginateRows(allRows, 'company');
+      const rows = pg.pageRows;
+
+      const rowsHtml = rows.length ? rows.map((pt, idx) => {
+        const globalIdx = pg.start + idx + 1;
+        const isRef = pt.isRefund;
         const isPay = pt.isPayment;
         const hasSlip = Boolean(pt.SlipData || pt.SlipNo);
         const editClick = isPay
           ? `openPartnerWeeklyPayModal('${esc(pt.CompanyID)}','${esc(pt.PTxID)}')`
           : `openPartnerTxModal('${esc(pt.PTxID)}')`;
+        const rowStyle = isRef ? 'background:#FFF5F6;' : (isPay ? 'background:#F1FBF6;' : '');
+
+        const billCell = pt.TotalAmount > 0
+          ? '+ ' + money(pt.TotalAmount)
+          : (pt.TotalAmount < 0 ? '- ' + money(Math.abs(pt.TotalAmount)) : '-');
+        const paidCell = pt.PaidAmount > 0
+          ? '- ' + money(pt.PaidAmount)
+          : (pt.PaidAmount < 0 ? '+ ' + money(Math.abs(pt.PaidAmount)) : '-');
 
         return `
-          <tr style="${isPay ? 'background:#F1FBF6;' : ''}">
+          <tr style="${rowStyle}">
             <td>
-              <strong>${esc(pt.SrNo || (idx + 1))}</strong>
+              <strong>${esc(pt.SrNo || globalIdx)}</strong>
               <br>
-              ${isPay
-                ? '<span class="badge badge-paid" style="font-size:9px;margin-top:3px;">- PAID</span>'
-                : '<span class="badge badge-bill" style="font-size:9px;margin-top:3px;">+ BILL</span>'}
+              ${isRef
+                ? '<span class="badge badge-refund" style="font-size:9px;margin-top:3px;">REFUND</span>'
+                : (isPay
+                  ? '<span class="badge badge-paid" style="font-size:9px;margin-top:3px;">- PAID</span>'
+                  : '<span class="badge badge-bill" style="font-size:9px;margin-top:3px;">+ BILL</span>')}
             </td>
             <td>
-              ${isPay
-                ? `<span class="badge badge-paid">Weekly / Lump-Sum Payment</span>`
-                : `<span class="badge badge-gold">${esc(pt.Section)}</span>${pt.SubType ? `<br><span class="badge badge-country" style="font-size:9.5px;margin-top:3px;">${esc(pt.SubType)}</span>` : ''}`}
+              ${isRef
+                ? `<span class="badge badge-refund">Company Refund</span>${pt.Section && pt.Section !== 'Refund' ? `<br><span class="badge badge-gold" style="font-size:9.5px;margin-top:3px;">${esc(pt.Section)}</span>` : ''}${pt.SubType ? `<br><span class="badge badge-country" style="font-size:9px;margin-top:3px;">${esc(pt.SubType)}</span>` : ''}`
+                : (isPay
+                  ? `<span class="badge badge-paid">Weekly / Lump-Sum Payment</span>`
+                  : `<span class="badge badge-gold">${esc(pt.Section)}</span>${pt.SubType ? `<br><span class="badge badge-country" style="font-size:9.5px;margin-top:3px;">${esc(pt.SubType)}</span>` : ''}`)}
             </td>
             <td>
               ${isPay
                 ? `<strong style="color:var(--success);">Payment Settlement</strong>${pt.AccountPaidFrom ? `<br><span style="font-size:10.5px;color:var(--muted);">From: ${esc(pt.AccountPaidFrom)}${pt.CompanyAccount ? ' &rarr; ' + esc(pt.CompanyAccount) : ''}</span>` : ''}`
-                : `<strong>${esc(pt.PassengerName || '-')}</strong>${pt.Country ? `<br><span style="font-size:10.5px;color:var(--muted);">Country: <strong>${esc(pt.Country)}</strong></span>` : ''}${(pt.RefNo || pt.Details) ? `<br><span style="font-size:10.5px;color:var(--muted);">${esc(pt.RefNo || '')}${pt.RefNo && pt.Details ? ' &bull; ' : ''}${esc(pt.Details || '')}</span>` : ''}`}
+                : `<strong style="${isRef ? 'color:var(--refund);' : ''}">${esc(pt.PassengerName || (isRef ? 'Company Refund' : '-'))}</strong>${pt.Country ? `<br><span style="font-size:10.5px;color:var(--muted);">Country: <strong>${esc(pt.Country)}</strong></span>` : ''}${(pt.RefNo || pt.Details) ? `<br><span style="font-size:10.5px;color:var(--muted);">${esc(pt.RefNo || '')}${pt.RefNo && pt.Details ? ' &bull; ' : ''}${esc(pt.Details || '')}</span>` : ''}${isRef && pt.AccountPaidFrom ? `<br><span style="font-size:10.5px;color:var(--muted);">Account: ${esc(pt.AccountPaidFrom)}${pt.CompanyAccount ? ' &larr; ' + esc(pt.CompanyAccount) : ''}</span>` : ''}`}
             </td>
             <td style="white-space:nowrap;">
               <strong>${esc(pt.Date)}</strong><br>
               <span style="font-size:10.5px;color:var(--muted);">${esc(formatTime12(pt.Time))}</span>
             </td>
-            <td class="num" style="color:var(--danger);font-weight:700;">
-              ${pt.TotalAmount > 0 ? '+ ' + money(pt.TotalAmount) : '-'}
+            <td class="num" style="color:${pt.TotalAmount < 0 ? 'var(--refund)' : 'var(--danger)'};font-weight:700;">
+              ${billCell}
             </td>
-            <td class="num" style="color:var(--success);font-weight:700;">
-              ${pt.PaidAmount > 0 ? '- ' + money(pt.PaidAmount) : '-'}
+            <td class="num" style="color:${pt.PaidAmount < 0 ? 'var(--refund)' : 'var(--success)'};font-weight:700;">
+              ${paidCell}
             </td>
             <td class="num">
               <span class="badge ${pt.runningBalance > 0 ? 'badge-due' : (pt.runningBalance < 0 ? 'badge-adv' : 'badge-paid')}">
@@ -2734,20 +3010,34 @@
             <td>${renderDescriptionCellHtml(pt, true)}</td>
             <td>
               <div class="action-stack">
+                ${!isRef ? `<button class="btn btn-refund btn-sm" onclick="openPartnerRefundModal('${esc(pt.PTxID)}')">Refund</button>` : ''}
                 ${hasSlip ? `<button class="btn btn-slip btn-sm" onclick="openSlipModal('${esc(pt.PTxID)}', true)">Slip</button>` : ''}
                 <button class="btn btn-outline btn-sm" onclick="printSinglePartnerEntry('${esc(pt.PTxID)}')">Print</button>
                 <button class="btn btn-outline btn-sm" onclick="${editClick}">Edit</button>
-                <button class="btn btn-danger btn-sm" onclick="openDeleteModal('PARTNER_TX','${esc(pt.PTxID)}','SR #${esc(pt.SrNo)} (${isPay ? 'Payment' : esc(pt.Section)})')">Del</button>
+                <button class="btn btn-danger btn-sm" onclick="openDeleteModal('PARTNER_TX','${esc(pt.PTxID)}','SR #${esc(pt.SrNo)} (${isRef ? 'Refund' : (isPay ? 'Payment' : esc(pt.Section))})')">Del</button>
               </div>
             </td>
           </tr>
         `;
-      }).join('') : `<tr><td colspan="10" style="text-align:center;color:var(--muted);padding:32px;">No entries in this view yet. Add a Bill (+ Tickets / Umrah / Visas) or add a Payment &amp; Slip from the top box.</td></tr>`;
+      }).join('') : `<tr><td colspan="10" style="text-align:center;color:var(--muted);padding:32px;">No entries in this view yet. Add a Bill (+ Ticket / Umrah / Visa) or click <strong>"+ Upload New Payment Slip"</strong> in the top box.</td></tr>`;
+
+      return {
+        rowsHtml,
+        paginationHtml: buildPaginationHtml(pg, 'goCompanyPage')
+      };
+    }
+
+    function goCompanyPage(page) {
+      STATE.pages.company = page;
+      updateCompanyRowsOnly(STATE.selectedCompanyId);
     }
 
     function updateCompanyRowsOnly(companyId) {
       const tbody = document.getElementById('companyRowsBody');
-      if (tbody) tbody.innerHTML = buildCompanyRowsHtml(companyId);
+      const pgBox = document.getElementById('companyPagination');
+      const built = buildCompanyRowsHtml(companyId);
+      if (tbody) tbody.innerHTML = built.rowsHtml;
+      if (pgBox) pgBox.innerHTML = built.paginationHtml;
     }
 
     function renderCompanyDetail() {
@@ -2758,6 +3048,7 @@
       const isSectionTab = (sec === 'Tickets' || sec === 'Umrah Packages' || sec === 'Visas');
       const subTypeOptions = isSectionTab ? getPartnerSectionMeta(sec).subTypes : [];
       const balLabel = st.remaining > 0 ? 'PAYABLE DUE' : (st.remaining < 0 ? 'ADVANCE PAID' : 'ACCOUNT CLEARED');
+      const built = buildCompanyRowsHtml(comp.CompanyID);
 
       document.getElementById('view-company-detail').innerHTML = `
         <div class="page-header">
@@ -2777,7 +3068,6 @@
           <div class="toolbar">
             <button class="btn btn-outline btn-sm" onclick="openPartnerCompanyModal('${esc(comp.CompanyID)}')">Edit Company</button>
             <button class="btn btn-primary btn-sm" onclick="printCompanyLedger('${esc(comp.CompanyID)}')">Print Ledger</button>
-            <button class="btn btn-gold btn-sm" onclick="openPartnerTxModal(null,'${esc(comp.CompanyID)}','${esc(isSectionTab ? sec : 'Tickets')}')">+ Add Bill (${isSectionTab ? esc(sec) : 'Ticket/Visa'})</button>
             <button class="btn btn-danger btn-sm" onclick="openDeleteModal('PARTNER_COMPANY','${esc(comp.CompanyID)}','${esc(comp.Name)}')">Delete Company</button>
           </div>
         </div>
@@ -2792,7 +3082,6 @@
             </div>
             <div class="toolbar">
               <span class="verify-pill ${st.remaining > 0 ? 'warn' : 'pass'}" style="font-size:11px;">${balLabel}</span>
-              <button type="button" class="btn btn-gold" onclick="openPartnerWeeklyPayModal('${esc(comp.CompanyID)}')">+ Add Payment &amp; Slip</button>
             </div>
           </div>
 
@@ -2805,7 +3094,7 @@
             <div class="wallet-stat-card paid-card">
               <div class="wallet-stat-lbl">- Total Paid (${st.paymentsCount} Payments)</div>
               <div class="wallet-stat-val" style="color:#6EE7B7;">${money(st.paid)}</div>
-              <div class="wallet-stat-note">Uploaded Slips: <strong>${st.slips.length}</strong> &bull; Automatically subtracted from total bill</div>
+              <div class="wallet-stat-note">Uploaded Slips: <strong>${st.slips.length}</strong>${st.refundsCount > 0 ? ` &bull; Refunds: <strong style="color:#FDA4AF;">${st.refundsCount}</strong>` : ' &bull; Automatically subtracted from total bill'}</div>
             </div>
             <div class="wallet-stat-card due-card">
               <div class="wallet-stat-lbl">= Remaining Payable Balance</div>
@@ -2818,7 +3107,7 @@
             <div class="wallet-slips-head">
               <span class="wallet-slips-title">Uploaded Payment Slips &amp; Proofs (${st.slips.length})</span>
               <div class="toolbar">
-                ${st.slips.length ? `<button type="button" class="btn btn-topbar btn-sm" onclick="STATE.selectedPartnerSection='PAYMENTS';renderCompanyDetail();">View All Payments &amp; Slips</button>` : ''}
+                ${(st.slips.length || st.paymentsCount) ? `<button type="button" class="btn btn-topbar btn-sm" onclick="STATE.selectedPartnerSection='PAYMENTS';STATE.pages.company=1;renderCompanyDetail();">View All Payments &amp; Slips</button>` : ''}
                 <button type="button" class="btn btn-gold btn-sm" onclick="openPartnerWeeklyPayModal('${esc(comp.CompanyID)}')">+ Upload New Payment Slip</button>
               </div>
             </div>
@@ -2830,7 +3119,7 @@
                       ? `<img src="${slp.SlipData}" class="wallet-slip-thumb" alt="Slip" />`
                       : `<div class="wallet-slip-thumb" style="display:flex;align-items:center;justify-content:center;font-weight:700;font-size:11px;color:#8A6B11;">SLIP</div>`}
                     <div style="min-width:0;">
-                      <div style="font-size:12.5px;font-weight:700;color:var(--success);">${slp.PaidAmount > 0 ? money(slp.PaidAmount) : 'Slip Proof'}</div>
+                      <div style="font-size:12.5px;font-weight:700;color:${isPartnerRefundRow(slp) ? 'var(--refund)' : 'var(--success)'};">${isPartnerRefundRow(slp) ? 'Refund: ' + money(slp.RefundAmount || Math.abs(slp.TotalAmount || slp.PaidAmount)) : (slp.PaidAmount > 0 ? money(slp.PaidAmount) : 'Slip Proof')}</div>
                       <div style="font-size:10.5px;color:var(--navy);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
                         ${esc(slp.SlipNo ? 'Slip #' + slp.SlipNo : 'SR #' + (slp.SrNo || '-'))}
                       </div>
@@ -2841,7 +3130,7 @@
               </div>
             ` : `
               <div style="background:rgba(255,255,255,0.05);border:1px dashed rgba(229,193,88,0.35);border-radius:9px;padding:11px 14px;font-size:12px;color:#CBD5E1;">
-                No payment slips have been uploaded yet. When making a weekly or lump-sum payment, click <strong>"+ Add Payment &amp; Slip"</strong> to attach a slip &mdash; it will appear here immediately.
+                No payment slips have been uploaded yet. When making a weekly or lump-sum payment, click <strong>"+ Upload New Payment Slip"</strong> to attach a slip &mdash; it will appear here immediately.
               </div>
             `}
           </div>
@@ -2849,28 +3138,33 @@
 
         <!-- SEPARATE SECTION FOLDERS INSIDE COMPANY -->
         <div class="section-tabs">
-          <button type="button" class="section-tab ${sec === 'ALL' ? 'active' : ''}" onclick="STATE.selectedPartnerSection='ALL';STATE.companySubTypeFilter='';renderCompanyDetail();">
+          <button type="button" class="section-tab ${sec === 'ALL' ? 'active' : ''}" onclick="STATE.selectedPartnerSection='ALL';STATE.companySubTypeFilter='';STATE.pages.company=1;renderCompanyDetail();">
             All Auto + / - Ledger <span class="tab-cnt">${st.count}</span>
           </button>
           ${PARTNER_SECTIONS.map(s => `
-            <button type="button" class="section-tab ${sec === s.id ? 'active' : ''}" onclick="STATE.selectedPartnerSection='${esc(s.id)}';STATE.companySubTypeFilter='';renderCompanyDetail();">
+            <button type="button" class="section-tab ${sec === s.id ? 'active' : ''}" onclick="STATE.selectedPartnerSection='${esc(s.id)}';STATE.companySubTypeFilter='';STATE.pages.company=1;renderCompanyDetail();">
               ${esc(s.label)} <span class="tab-cnt">${st.sections[s.id].count}</span>
             </button>
           `).join('')}
-          <button type="button" class="section-tab ${sec === 'PAYMENTS' ? 'active' : ''}" onclick="STATE.selectedPartnerSection='PAYMENTS';STATE.companySubTypeFilter='';renderCompanyDetail();">
+          <button type="button" class="section-tab ${sec === 'PAYMENTS' ? 'active' : ''}" onclick="STATE.selectedPartnerSection='PAYMENTS';STATE.companySubTypeFilter='';STATE.pages.company=1;renderCompanyDetail();">
             Payments &amp; Slips <span class="tab-cnt">${st.paymentsCount}</span>
           </button>
+          ${st.refundsCount > 0 ? `
+            <button type="button" class="section-tab ${sec === 'REFUNDS' ? 'active' : ''}" onclick="STATE.selectedPartnerSection='REFUNDS';STATE.companySubTypeFilter='';STATE.pages.company=1;renderCompanyDetail();">
+              Refunds <span class="tab-cnt">${st.refundsCount}</span>
+            </button>
+          ` : ''}
         </div>
 
         <div class="card">
           <div class="card-head">
-            <h3>${esc(comp.Name)} &mdash; ${sec === 'ALL' ? 'Auto + / - Running Ledger' : (sec === 'PAYMENTS' ? 'Weekly Payments & Slips History' : esc(sec) + ' Bills')}</h3>
+            <h3>${esc(comp.Name)} &mdash; ${sec === 'ALL' ? 'Auto + / - Running Ledger' : (sec === 'PAYMENTS' ? 'Weekly Payments & Slips History' : (sec === 'REFUNDS' ? 'Company Refunds History' : esc(sec) + ' Bills'))}</h3>
             <div class="toolbar">
               <input type="text" placeholder="Search Passenger, PNR, Visa #, Country, Slip..."
                 value="${esc(STATE.companyDetailSearch)}"
-                oninput="STATE.companyDetailSearch=this.value;updateCompanyRowsOnly('${esc(comp.CompanyID)}');" />
+                oninput="STATE.companyDetailSearch=this.value;STATE.pages.company=1;updateCompanyRowsOnly('${esc(comp.CompanyID)}');" />
               ${subTypeOptions.length ? `
-                <select onchange="STATE.companySubTypeFilter=this.value;updateCompanyRowsOnly('${esc(comp.CompanyID)}');">
+                <select onchange="STATE.companySubTypeFilter=this.value;STATE.pages.company=1;updateCompanyRowsOnly('${esc(comp.CompanyID)}');">
                   <option value="">All ${esc(sec)} Types</option>
                   ${subTypeOptions.map(stOpt => `<option value="${esc(stOpt)}" ${STATE.companySubTypeFilter === stOpt ? 'selected' : ''}>${esc(stOpt)}</option>`).join('')}
                 </select>
@@ -2878,7 +3172,6 @@
               <button class="btn btn-gold btn-sm" onclick="openPartnerTxModal(null,'${esc(comp.CompanyID)}','Tickets')">+ Ticket</button>
               <button class="btn btn-gold btn-sm" onclick="openPartnerTxModal(null,'${esc(comp.CompanyID)}','Umrah Packages')">+ Umrah</button>
               <button class="btn btn-gold btn-sm" onclick="openPartnerTxModal(null,'${esc(comp.CompanyID)}','Visas')">+ Visa</button>
-              <button class="btn btn-success btn-sm" onclick="openPartnerWeeklyPayModal('${esc(comp.CompanyID)}')">+ Payment &amp; Slip</button>
             </div>
           </div>
           <div class="table-wrap">
@@ -2897,18 +3190,19 @@
                   <th>Actions</th>
                 </tr>
               </thead>
-              <tbody id="companyRowsBody">${buildCompanyRowsHtml(comp.CompanyID)}</tbody>
+              <tbody id="companyRowsBody">${built.rowsHtml}</tbody>
             </table>
           </div>
+          <div id="companyPagination">${built.paginationHtml}</div>
         </div>
       `;
     }
 
-    /* ==================== VIEW: INSIDE FOLDER REGISTER ==================== */
+    /* ==================== VIEW: INSIDE FOLDER REGISTER (10 PER PAGE PAGINATION) ==================== */
     function buildFolderRowsHtml(folderId) {
       const q = STATE.folderSearch.trim().toLowerCase();
       const cf = STATE.folderCountryFilter.trim().toLowerCase();
-      const rows = STATE.transactions
+      const allRows = STATE.transactions
         .filter(t => t.ServiceType === folderId)
         .sort((a, b) => (Number(a.SrNo) || 0) - (Number(b.SrNo) || 0) || a.Date.localeCompare(b.Date))
         .filter(t => {
@@ -2924,7 +3218,11 @@
             (t.SrNo || '').toLowerCase().includes(q);
         });
 
-      return rows.length ? rows.map((t, idx) => {
+      const pg = paginateRows(allRows, 'folder');
+      const rows = pg.pageRows;
+
+      const rowsHtml = rows.length ? rows.map((t, idx) => {
+        const globalIdx = pg.start + idx + 1;
         const c = getCustomer(t.CustomerID);
         const grp = getBookingGroupStats(t);
         const isInstallment = Boolean(t.ParentTxID) && t.EntryType !== 'REFUND';
@@ -2934,7 +3232,7 @@
         return `
           <tr style="${rowBg}">
             <td>
-              <strong>${esc(t.SrNo || (idx + 1))}</strong>
+              <strong>${esc(t.SrNo || globalIdx)}</strong>
               ${isRefund ? '<br><span class="badge badge-refund" style="font-size:9px;margin-top:2px;">Refund</span>' : (isInstallment ? '<br><span class="badge badge-paid" style="font-size:9px;margin-top:2px;">Next Pay</span>' : '')}
             </td>
             <td style="min-width:165px;">${renderCustomerCellHtml(c, t.CustomerID, folderId)}</td>
@@ -2967,11 +3265,24 @@
           </tr>
         `;
       }).join('') : `<tr><td colspan="11" style="text-align:center;color:var(--muted);padding:32px;">No entries in this folder yet. Click "+ Add Entry" to create one.</td></tr>`;
+
+      return {
+        rowsHtml,
+        paginationHtml: buildPaginationHtml(pg, 'goFolderPage')
+      };
+    }
+
+    function goFolderPage(page) {
+      STATE.pages.folder = page;
+      updateFolderRowsOnly(STATE.selectedFolder);
     }
 
     function updateFolderRowsOnly(folderId) {
       const tbody = document.getElementById('folderRowsBody');
-      if (tbody) tbody.innerHTML = buildFolderRowsHtml(folderId);
+      const pgBox = document.getElementById('folderPagination');
+      const built = buildFolderRowsHtml(folderId);
+      if (tbody) tbody.innerHTML = built.rowsHtml;
+      if (pgBox) pgBox.innerHTML = built.paginationHtml;
     }
 
     function renderFolderDetail() {
@@ -2985,6 +3296,8 @@
           .map(t => t.Country.trim())
       )).sort();
 
+      const built = buildFolderRowsHtml(folder.id);
+
       document.getElementById('view-folder-detail').innerHTML = `
         <div class="page-header">
           <div>
@@ -2994,9 +3307,9 @@
           </div>
           <div class="toolbar">
             <input type="text" id="folderSearchInput" placeholder="Search Name, Passport #, Phone, Gmail, Ref..."
-              value="${esc(STATE.folderSearch)}" oninput="STATE.folderSearch=this.value;updateFolderRowsOnly('${esc(folder.id)}');" />
+              value="${esc(STATE.folderSearch)}" oninput="STATE.folderSearch=this.value;STATE.pages.folder=1;updateFolderRowsOnly('${esc(folder.id)}');" />
             ${(folder.id === 'Visit Visa' || usedCountries.length > 0) ? `
-              <select id="folderCountryFilter" onchange="STATE.folderCountryFilter=this.value;updateFolderRowsOnly('${esc(folder.id)}');">
+              <select id="folderCountryFilter" onchange="STATE.folderCountryFilter=this.value;STATE.pages.folder=1;updateFolderRowsOnly('${esc(folder.id)}');">
                 <option value="">All Countries</option>
                 ${usedCountries.map(cn => `<option value="${esc(cn)}" ${STATE.folderCountryFilter===cn?'selected':''}>${esc(cn)}</option>`).join('')}
               </select>
@@ -3031,9 +3344,10 @@
                   <th>Actions</th>
                 </tr>
               </thead>
-              <tbody id="folderRowsBody">${buildFolderRowsHtml(folder.id)}</tbody>
+              <tbody id="folderRowsBody">${built.rowsHtml}</tbody>
             </table>
           </div>
+          <div id="folderPagination">${built.paginationHtml}</div>
         </div>
       `;
     }
@@ -3152,7 +3466,7 @@
       `;
     }
 
-    /* ==================== VIEW: STATEMENT & LEDGER ACCURACY ==================== */
+    /* ==================== VIEW: STATEMENT & LEDGER ACCURACY (10 PER PAGE PASSBOOK) ==================== */
     function computeClientAccuracyAndStatement() {
       let masterDebit = 0, masterCredit = 0, masterRefunded = 0;
       let orphanCount = 0, negativeErrors = 0, slipCount = 0;
@@ -3259,6 +3573,7 @@
       const now = new Date();
       const fmt = d => d.toISOString().slice(0, 10);
       STATE.stmtPreset = preset;
+      STATE.pages.statement = 1;
       if (preset === 'ALL') {
         STATE.stmtFrom = ''; STATE.stmtTo = '';
       } else if (preset === 'TODAY') {
@@ -3278,11 +3593,17 @@
       renderStatement();
     }
 
+    function goStatementPage(page) {
+      STATE.pages.statement = page;
+      renderStatement();
+    }
+
     function renderStatement() {
       const data = computeClientAccuracyAndStatement();
       const totalAccNet = data.accountRows.reduce((s, a) => s + Math.max(0, a.netCredit), 0);
       const curFreq = (STATE.settings && STATE.settings.AUTO_REPORT_FREQ) || 'OFF';
       const lastAuto = (STATE.settings && STATE.settings.LAST_AUTO_REPORT) || 'Not sent yet';
+      const pg = paginateRows(data.passbook, 'statement');
 
       document.getElementById('view-statement').innerHTML = `
         <div class="page-header">
@@ -3377,17 +3698,17 @@
           </div>
 
           <div class="toolbar">
-            <input type="date" value="${esc(STATE.stmtFrom)}" onchange="STATE.stmtFrom=this.value;STATE.stmtPreset='CUSTOM';renderStatement();" title="From Date" />
-            <input type="date" value="${esc(STATE.stmtTo)}" onchange="STATE.stmtTo=this.value;STATE.stmtPreset='CUSTOM';renderStatement();" title="To Date" />
-            <select onchange="STATE.stmtAccount=this.value;renderStatement();">
+            <input type="date" value="${esc(STATE.stmtFrom)}" onchange="STATE.stmtFrom=this.value;STATE.stmtPreset='CUSTOM';STATE.pages.statement=1;renderStatement();" title="From Date" />
+            <input type="date" value="${esc(STATE.stmtTo)}" onchange="STATE.stmtTo=this.value;STATE.stmtPreset='CUSTOM';STATE.pages.statement=1;renderStatement();" title="To Date" />
+            <select onchange="STATE.stmtAccount=this.value;STATE.pages.statement=1;renderStatement();">
               <option value="">All Accounts / Wallets (Easypaisa, JazzCash, Banks)</option>
               ${data.allAccounts.map(a => `<option value="${esc(a)}" ${STATE.stmtAccount === a ? 'selected' : ''}>${esc(a)}</option>`).join('')}
             </select>
-            <select onchange="STATE.stmtFolder=this.value;renderStatement();">
+            <select onchange="STATE.stmtFolder=this.value;STATE.pages.statement=1;renderStatement();">
               <option value="">All 7 Service Folders</option>
               ${FOLDERS.map(f => `<option value="${esc(f.id)}" ${STATE.stmtFolder === f.id ? 'selected' : ''}>${esc(f.label)}</option>`).join('')}
             </select>
-            <button type="button" class="btn btn-outline btn-sm" onclick="STATE.stmtFrom='';STATE.stmtTo='';STATE.stmtAccount='';STATE.stmtFolder='';STATE.stmtPreset='ALL';renderStatement();">Reset Filters</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="STATE.stmtFrom='';STATE.stmtTo='';STATE.stmtAccount='';STATE.stmtFolder='';STATE.stmtPreset='ALL';STATE.pages.statement=1;renderStatement();">Reset Filters</button>
           </div>
         </div>
 
@@ -3439,7 +3760,7 @@
               </thead>
               <tbody>
                 ${STATE.stmtFrom ? `<tr style="background:var(--gold-bg);font-weight:700;"><td colspan="7">Opening Balance Brought Forward</td><td class="num">${money(data.openingBal)}</td></tr>` : ''}
-                ${data.passbook.length ? data.passbook.map(item => {
+                ${pg.pageRows.length ? pg.pageRows.map(item => {
                   const t = item.tx;
                   const c = getCustomer(t.CustomerID);
                   return `
@@ -3461,18 +3782,22 @@
               </tbody>
             </table>
           </div>
+          ${buildPaginationHtml(pg, 'goStatementPage')}
         </div>
       `;
     }
 
-    /* ==================== VIEW: CUSTOMERS ==================== */
+    /* ==================== VIEW: CUSTOMERS (10 PER PAGE PAGINATION) ==================== */
     function buildCustomersRowsHtml() {
       const q = STATE.custSearch.trim().toLowerCase();
-      const rows = STATE.customers
+      const allRows = STATE.customers
         .map(c => ({ ...c, ...getCustomerStats(c.CustomerID) }))
         .filter(c => !q || c.Name.toLowerCase().includes(q) || c.PassportOrCNIC.toLowerCase().includes(q) || c.Phone.toLowerCase().includes(q) || (c.Email || '').toLowerCase().includes(q) || c.CustomerID.toLowerCase().includes(q));
 
-      return rows.length ? rows.map(c => {
+      const pg = paginateRows(allRows, 'customers');
+      const rows = pg.pageRows;
+
+      const rowsHtml = rows.length ? rows.map(c => {
         const badge = c.balance > 0 ? `<span class="badge badge-due">Due: ${money(c.balance)}</span>`
           : (c.balance < 0 ? `<span class="badge badge-adv">Adv: ${money(Math.abs(c.balance))}</span>` : `<span class="badge badge-paid">Settled</span>`);
         return `
@@ -3492,19 +3817,33 @@
             </td>
           </tr>`;
       }).join('') : '<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:28px;">No matching customers found.</td></tr>';
+
+      return {
+        rowsHtml,
+        paginationHtml: buildPaginationHtml(pg, 'goCustomersPage')
+      };
+    }
+
+    function goCustomersPage(page) {
+      STATE.pages.customers = page;
+      updateCustomersRowsOnly();
     }
 
     function updateCustomersRowsOnly() {
       const tbody = document.getElementById('customersRowsBody');
-      if (tbody) tbody.innerHTML = buildCustomersRowsHtml();
+      const pgBox = document.getElementById('customersPagination');
+      const built = buildCustomersRowsHtml();
+      if (tbody) tbody.innerHTML = built.rowsHtml;
+      if (pgBox) pgBox.innerHTML = built.paginationHtml;
     }
 
     function renderCustomers() {
+      const built = buildCustomersRowsHtml();
       document.getElementById('view-customers').innerHTML = `
         <div class="page-header">
           <h2>Customers &amp; Passports Directory</h2>
           <div class="toolbar">
-            <input type="text" id="custSearch" placeholder="Search Name, Passport #, Phone, Gmail..." value="${esc(STATE.custSearch)}" oninput="STATE.custSearch=this.value;updateCustomersRowsOnly();" />
+            <input type="text" id="custSearch" placeholder="Search Name, Passport #, Phone, Gmail..." value="${esc(STATE.custSearch)}" oninput="STATE.custSearch=this.value;STATE.pages.customers=1;updateCustomersRowsOnly();" />
             <button class="btn btn-primary" onclick="openCustomerModal()">+ New Customer</button>
           </div>
         </div>
@@ -3514,14 +3853,20 @@
               <thead>
                 <tr><th>Customer</th><th>Passport / CNIC</th><th>Phone &amp; Gmail</th><th class="num">Total Amount</th><th class="num">Receive Amount</th><th class="num">Remaining</th><th>Actions</th></tr>
               </thead>
-              <tbody id="customersRowsBody">${buildCustomersRowsHtml()}</tbody>
+              <tbody id="customersRowsBody">${built.rowsHtml}</tbody>
             </table>
           </div>
+          <div id="customersPagination">${built.paginationHtml}</div>
         </div>
       `;
     }
 
-    /* ==================== VIEW: SINGLE CUSTOMER LEDGER & PDF ==================== */
+    /* ==================== VIEW: SINGLE CUSTOMER LEDGER & PDF (10 PER PAGE PAGINATION) ==================== */
+    function goCustomerDetailPage(page) {
+      STATE.pages.customerDetail = page;
+      renderCustomerDetail();
+    }
+
     function renderCustomerDetail() {
       const cust = getCustomer(STATE.selectedCustomerId);
       if (!cust) { switchView('customers'); return; }
@@ -3531,6 +3876,7 @@
       const from = STATE.ledgerFrom;
       const to = STATE.ledgerTo;
       const filtered = stats.txs.filter(t => (!from || t.Date >= from) && (!to || t.Date <= to));
+      const pg = paginateRows(filtered, 'customerDetail');
 
       document.getElementById('view-customer-detail').innerHTML = `
         <div class="page-header">
@@ -3562,13 +3908,13 @@
           <div class="card-head">
             <h3>Customer Ledger Statement</h3>
             <div class="toolbar">
-              <select id="custFolderFilter" onchange="renderCustomerDetail()">
+              <select id="custFolderFilter" onchange="STATE.pages.customerDetail=1;renderCustomerDetail()">
                 <option value="">All Folders</option>
                 ${FOLDERS.map(f => `<option value="${esc(f.id)}" ${folderFilter===f.id?'selected':''}>${esc(f.label)}</option>`).join('')}
               </select>
-              <input type="date" value="${esc(from)}" onchange="STATE.ledgerFrom=this.value;renderCustomerDetail();" />
-              <input type="date" value="${esc(to)}" onchange="STATE.ledgerTo=this.value;renderCustomerDetail();" />
-              <button class="btn btn-outline btn-sm" onclick="STATE.ledgerFrom='';STATE.ledgerTo='';renderCustomerDetail();">Clear</button>
+              <input type="date" value="${esc(from)}" onchange="STATE.ledgerFrom=this.value;STATE.pages.customerDetail=1;renderCustomerDetail();" />
+              <input type="date" value="${esc(to)}" onchange="STATE.ledgerTo=this.value;STATE.pages.customerDetail=1;renderCustomerDetail();" />
+              <button class="btn btn-outline btn-sm" onclick="STATE.ledgerFrom='';STATE.ledgerTo='';STATE.pages.customerDetail=1;renderCustomerDetail();">Clear</button>
             </div>
           </div>
           <div class="table-wrap">
@@ -3580,12 +3926,13 @@
                 </tr>
               </thead>
               <tbody>
-                ${filtered.length ? filtered.map((t, idx) => {
+                ${pg.pageRows.length ? pg.pageRows.map((t, idx) => {
+                  const globalIdx = pg.start + idx + 1;
                   const grp = getBookingGroupStats(t);
                   const isRef = t.EntryType === 'REFUND' || (Number(t.RefundAmount) || 0) > 0;
                   return `
                     <tr style="${isRef ? 'background:#FFF5F6;' : ''}">
-                      <td><strong>${esc(t.SrNo || (idx + 1))}</strong>${isRef ? '<br><span class="badge badge-refund" style="font-size:9px;">Refund</span>' : ''}</td>
+                      <td><strong>${esc(t.SrNo || globalIdx)}</strong>${isRef ? '<br><span class="badge badge-refund" style="font-size:9px;">Refund</span>' : ''}</td>
                       <td style="white-space:nowrap;">${esc(t.Date)}<br><span style="font-size:10.5px;color:var(--muted);">${esc(formatTime12(t.Time))}</span></td>
                       <td>
                         <span class="badge badge-gold">${esc(t.ServiceType)}</span>
@@ -3601,21 +3948,26 @@
                       <td class="num" style="color:var(--danger);">${t.Debit !== 0 ? money(t.Debit) : '-'}</td>
                       <td class="num" style="color:${isRef ? 'var(--refund)' : 'var(--success)'};">${t.Credit !== 0 ? money(t.Credit) : '-'}</td>
                       <td class="num"><strong>${money(t.runningBalance)}</strong></td>
+Bilkul, jahan line 3950 khatam hui thi (<td
+class="num"><strong>${money(t.runningBalance)}</strong></td>), bilkul uske baad
+line 3951 se neeche wala poora code paste kar dein:
+
                       <td>${renderTxActionButtons(t, grp)}</td>
                     </tr>`;
                 }).join('') : '<tr><td colspan="9" style="text-align:center;color:var(--muted);padding:28px;">No transactions recorded for this customer yet.</td></tr>'}
               </tbody>
             </table>
           </div>
+          ${buildPaginationHtml(pg, 'goCustomerDetailPage')}
         </div>
       `;
     }
 
-    /* ==================== VIEW: ALL TRANSACTIONS ==================== */
+    /* ==================== VIEW: ALL TRANSACTIONS (10 PER PAGE PAGINATION) ==================== */
     function buildAllTxRowsHtml() {
       const q = STATE.txSearch.trim().toLowerCase();
       const srv = STATE.txServiceFilter;
-      const rows = [...STATE.transactions]
+      const allRows = [...STATE.transactions]
         .sort((a, b) => b.Date.localeCompare(a.Date) || b.CreatedAt.localeCompare(a.CreatedAt))
         .filter(t => {
           const c = getCustomer(t.CustomerID);
@@ -3628,13 +3980,17 @@
               (t.Description || '').toLowerCase().includes(q));
         });
 
-      return rows.length ? rows.map((t, idx) => {
+      const pg = paginateRows(allRows, 'transactions');
+      const rows = pg.pageRows;
+
+      const rowsHtml = rows.length ? rows.map((t, idx) => {
+        const globalIdx = pg.start + idx + 1;
         const c = getCustomer(t.CustomerID);
         const grp = getBookingGroupStats(t);
         const isRef = t.EntryType === 'REFUND' || (Number(t.RefundAmount) || 0) > 0;
         return `
           <tr style="${isRef ? 'background:#FFF5F6;' : ''}">
-            <td>${esc(t.SrNo || (idx + 1))}${isRef ? '<br><span class="badge badge-refund" style="font-size:9px;">Refund</span>' : ''}</td>
+            <td>${esc(t.SrNo || globalIdx)}${isRef ? '<br><span class="badge badge-refund" style="font-size:9px;">Refund</span>' : ''}</td>
             <td><span class="badge badge-gold">${esc(t.ServiceType)}</span>${t.Country ? `<br><span class="badge badge-country" style="font-size:9px;margin-top:2px;">${esc(t.Country)}</span>` : ''}</td>
             <td style="min-width:165px;">${renderCustomerCellHtml(c, t.CustomerID)}</td>
             <td><strong>${esc(t.PNR || '-')}</strong><br><span style="font-size:10.5px;color:var(--muted);">${esc(t.FlightName || '-')}</span>${t.SlipNo ? `<br><span style="font-size:10px;color:#8A6B11;">Slip: ${esc(t.SlipNo)}</span>` : ''}</td>
@@ -3647,20 +4003,34 @@
             <td>${renderTxActionButtons(t, grp)}</td>
           </tr>`;
       }).join('') : '<tr><td colspan="11" style="text-align:center;color:var(--muted);padding:26px;">No matching entries found.</td></tr>';
+
+      return {
+        rowsHtml,
+        paginationHtml: buildPaginationHtml(pg, 'goAllTxPage')
+      };
+    }
+
+    function goAllTxPage(page) {
+      STATE.pages.transactions = page;
+      updateAllTxRowsOnly();
     }
 
     function updateAllTxRowsOnly() {
       const tbody = document.getElementById('allTxRowsBody');
-      if (tbody) tbody.innerHTML = buildAllTxRowsHtml();
+      const pgBox = document.getElementById('allTxPagination');
+      const built = buildAllTxRowsHtml();
+      if (tbody) tbody.innerHTML = built.rowsHtml;
+      if (pgBox) pgBox.innerHTML = built.paginationHtml;
     }
 
     function renderAllTransactions() {
+      const built = buildAllTxRowsHtml();
       document.getElementById('view-transactions').innerHTML = `
         <div class="page-header">
           <h2>All Register Entries</h2>
           <div class="toolbar">
-            <input type="text" id="txSearch" placeholder="Search Name, Passport #, Phone, Gmail, Country..." value="${esc(STATE.txSearch)}" oninput="STATE.txSearch=this.value;updateAllTxRowsOnly();" />
-            <select id="txServiceFilter" onchange="STATE.txServiceFilter=this.value;updateAllTxRowsOnly();">
+            <input type="text" id="txSearch" placeholder="Search Name, Passport #, Phone, Gmail, Country..." value="${esc(STATE.txSearch)}" oninput="STATE.txSearch=this.value;STATE.pages.transactions=1;updateAllTxRowsOnly();" />
+            <select id="txServiceFilter" onchange="STATE.txServiceFilter=this.value;STATE.pages.transactions=1;updateAllTxRowsOnly();">
               <option value="">All Folders</option>
               ${FOLDERS.map(f => `<option value="${esc(f.id)}" ${STATE.txServiceFilter===f.id?'selected':''}>${esc(f.label)}</option>`).join('')}
             </select>
@@ -3673,9 +4043,10 @@
               <thead>
                 <tr><th>SR#</th><th>Folder / Country</th><th>Customer / Passport / Contact</th><th>Ref / Details / Slip</th><th>Date &amp; Time</th><th class="num">Total Amount</th><th class="num">Receive Amount</th><th class="num">Remaining</th><th>Account / From</th><th>Description</th><th>Actions</th></tr>
               </thead>
-              <tbody id="allTxRowsBody">${buildAllTxRowsHtml()}</tbody>
+              <tbody id="allTxRowsBody">${built.rowsHtml}</tbody>
             </table>
           </div>
+          <div id="allTxPagination">${built.paginationHtml}</div>
         </div>
       `;
     }
@@ -3802,7 +4173,7 @@
                 <input type="text" id="setTagline" value="${esc(cleanTagline(STATE.settings.TAGLINE))}" />
               </div>
               <div class="grid-2">
-              <div class="form-group">
+                <div class="form-group">
                   <label>Currency</label>
                   <select id="setCurrency">
                     ${['PKR','SAR','AED','USD','GBP','EUR'].map(c => `<option value="${c}" ${STATE.currency===c?'selected':''}>${c}</option>`).join('')}
@@ -4027,14 +4398,15 @@
         const pt = STATE.partnerTransactions.find(t => t.PTxID === txId);
         if (!pt) return;
         const comp = getPartnerCompany(pt.CompanyID);
-        document.getElementById('slipModalTitle').textContent = 'Company Payment Slip • SR #' + (pt.SrNo || '-');
+        const isRef = isPartnerRefundRow(pt);
+        document.getElementById('slipModalTitle').textContent = (isRef ? 'Company Refund Slip' : 'Company Payment Slip') + ' • SR #' + (pt.SrNo || '-');
         document.getElementById('slipModalMeta').innerHTML = `
           <strong>Company:</strong> ${esc(comp ? comp.Name : pt.CompanyID)} &bull;
-          <strong>Paid Amount:</strong> <strong style="color:var(--success);">${money(pt.PaidAmount)}</strong><br>
+          <strong>${isRef ? 'Refund Amount:' : 'Paid Amount:'}</strong> <strong style="color:${isRef ? 'var(--refund)' : 'var(--success)'};">${money(isRef ? (pt.RefundAmount || Math.max(Math.abs(pt.TotalAmount), Math.abs(pt.PaidAmount))) : pt.PaidAmount)}</strong><br>
           <strong>Slip #:</strong> ${esc(pt.SlipNo || 'Not numbered')} &bull;
           <strong>Date:</strong> ${esc(pt.Date)} ${esc(formatTime12(pt.Time))} &bull;
-          <strong>Paid From:</strong> ${esc(pt.AccountPaidFrom || '-')}
-          ${pt.CompanyAccount ? ` &rarr; <strong>To:</strong> ${esc(pt.CompanyAccount)}` : ''}
+          <strong>Account:</strong> ${esc(pt.AccountPaidFrom || '-')}
+          ${pt.CompanyAccount ? ` &rarr; <strong>Company:</strong> ${esc(pt.CompanyAccount)}` : ''}
         `;
         const body = document.getElementById('slipModalBody');
         const printBtn = document.getElementById('slipPrintBtn');
@@ -4090,8 +4462,7 @@
       openModal('slipModal');
     }
 
-    
- function printSlipImage(tx, partyName) {
+    function printSlipImage(tx, partyName) {
       const cName = partyName || ((getCustomer(tx.CustomerID) || {}).Name) || tx.CustomerID || '';
       const frame = document.getElementById('printFrame');
       const doc = frame.contentWindow.document;
@@ -4225,7 +4596,7 @@
       ).join('');
 
       const isEdit = Boolean(ptxId);
-      document.getElementById('ptxModalTitle').textContent = isEdit ? 'Edit Company Bill Entry' : 'Add Company Bill Entry (+)';
+      document.getElementById('ptxModalTitle').textContent = isEdit ? 'Edit Company Entry' : 'Add Company Bill Entry (+)';
       document.getElementById('ptxAuditBanner').style.display = isEdit ? 'block' : 'none';
       document.getElementById('ptxEditReasonGroup').style.display = isEdit ? 'block' : 'none';
       document.getElementById('ptxEditReason').required = isEdit;
@@ -4233,7 +4604,14 @@
 
       if (isEdit) {
         const pt = STATE.partnerTransactions.find(x => x.PTxID === ptxId);
+        const isRef = isPartnerRefundRow(pt);
+        if (isRef) document.getElementById('ptxTotal').removeAttribute('min');
+        else document.getElementById('ptxTotal').setAttribute('min', '0');
+
         STATE.editingPartnerLegacy = {
+          EntryType: pt.EntryType || (isRef ? 'REFUND' : 'BILL'),
+          ParentTxID: pt.ParentTxID || '',
+          RefundAmount: Number(pt.RefundAmount) || 0,
           PaidAmount: Number(pt.PaidAmount) || 0,
           AccountPaidFrom: pt.AccountPaidFrom || '',
           CompanyAccount: pt.CompanyAccount || '',
@@ -4243,7 +4621,7 @@
         document.getElementById('ptxId').value = pt.PTxID;
         document.getElementById('ptxSrNo').value = pt.SrNo || '';
         compSelect.value = pt.CompanyID;
-        document.getElementById('ptxSection').value = (pt.Section && pt.Section !== 'Payment') ? pt.Section : 'Tickets';
+        document.getElementById('ptxSection').value = (pt.Section && pt.Section !== 'Payment' && pt.Section !== 'Refund') ? pt.Section : 'Tickets';
         applyPartnerSectionLabels();
         if (pt.SubType) document.getElementById('ptxSubType').value = pt.SubType;
         document.getElementById('ptxPassenger').value = pt.PassengerName || '';
@@ -4252,18 +4630,19 @@
         document.getElementById('ptxDetails').value = pt.Details || '';
         document.getElementById('ptxDate').value = pt.Date || todayISO();
         document.getElementById('ptxTime').value = pt.Time || nowTimeHHMM();
-        document.getElementById('ptxTotal').value = pt.TotalAmount || '';
+        document.getElementById('ptxTotal').value = pt.TotalAmount !== undefined ? pt.TotalAmount : '';
         document.getElementById('ptxDesc').value = pt.Description || '';
         document.getElementById('ptxEditReason').value = '';
       } else {
+        document.getElementById('ptxTotal').setAttribute('min', '0');
         STATE.editingPartnerLegacy = null;
         document.getElementById('partnerTxForm').reset();
         document.getElementById('ptxId').value = '';
         const compIdToUse = preCompanyId || STATE.selectedCompanyId || STATE.partnerCompanies[0].CompanyID;
         compSelect.value = compIdToUse;
-        const secToUse = (preSection && preSection !== 'ALL' && preSection !== 'PAYMENTS')
+        const secToUse = (preSection && preSection !== 'ALL' && preSection !== 'PAYMENTS' && preSection !== 'REFUNDS')
           ? preSection
-          : ((STATE.selectedPartnerSection !== 'ALL' && STATE.selectedPartnerSection !== 'PAYMENTS') ? STATE.selectedPartnerSection : 'Tickets');
+          : ((STATE.selectedPartnerSection !== 'ALL' && STATE.selectedPartnerSection !== 'PAYMENTS' && STATE.selectedPartnerSection !== 'REFUNDS') ? STATE.selectedPartnerSection : 'Tickets');
         document.getElementById('ptxSection').value = secToUse;
         const compStats = getPartnerStats(compIdToUse);
         document.getElementById('ptxSrNo').value = compStats.count + 1;
@@ -4283,10 +4662,11 @@
 
       const payload = {
         PTxID: id,
+        ParentTxID: legacy ? legacy.ParentTxID : '',
         SrNo: document.getElementById('ptxSrNo').value.trim(),
         CompanyID: document.getElementById('ptxCompanyId').value,
         Section: document.getElementById('ptxSection').value,
-        EntryType: 'BILL',
+        EntryType: legacy ? legacy.EntryType : 'BILL',
         SubType: document.getElementById('ptxSubType').value,
         PassengerName: document.getElementById('ptxPassenger').value.trim(),
         Country: document.getElementById('ptxCountry').value.trim(),
@@ -4296,6 +4676,7 @@
         Time: document.getElementById('ptxTime').value,
         TotalAmount: Number(document.getElementById('ptxTotal').value) || 0,
         PaidAmount: legacy ? legacy.PaidAmount : 0,
+        RefundAmount: legacy ? legacy.RefundAmount : 0,
         AccountPaidFrom: legacy ? legacy.AccountPaidFrom : '',
         CompanyAccount: legacy ? legacy.CompanyAccount : '',
         SlipNo: legacy ? legacy.SlipNo : '',
@@ -4320,7 +4701,7 @@
           renderCurrentView();
         }
         closeModal('partnerTxModal');
-        toast(id ? 'Company bill updated!' : 'Bill added (+). Ledger balance auto-updated!');
+        toast(id ? 'Company entry updated!' : 'Bill added (+). Ledger balance auto-updated!');
       } catch (err) { toast('Error: ' + err.message); }
       finally {
         btn.disabled = false;
@@ -4336,7 +4717,7 @@
       const isEdit = Boolean(ptxId);
 
       document.getElementById('partnerWeeklyPayForm').reset();
-      document.getElementById('pwModalTitle').textContent = isEdit ? 'Edit Company Payment & Slip' : '+ Add Company Payment & Slip';
+      document.getElementById('pwModalTitle').textContent = isEdit ? 'Edit Company Payment & Slip' : '+ Upload New Payment Slip';
       document.getElementById('pwEditReasonGroup').style.display = isEdit ? 'block' : 'none';
       document.getElementById('pwEditReason').required = isEdit;
       document.getElementById('pwCompanyId').value = comp.CompanyID;
@@ -4446,17 +4827,165 @@
       }
     });
 
+    /* ==================== PARTNER COMPANY REFUND PAYMENT ==================== */
+    function openPartnerRefundModal(ptxId) {
+      const pt = STATE.partnerTransactions.find(t => t.PTxID === ptxId);
+      if (!pt) return;
+      const comp = getPartnerCompany(pt.CompanyID);
+      if (!comp) return;
+      const st = getPartnerStats(pt.CompanyID);
+      const pg = getPartnerGroupStats(pt);
+      const isPay = isPartnerPaymentRow(pt);
+
+      STATE.partnerRefundContext = { pt, st, pg };
+      document.getElementById('partnerRefundForm').reset();
+      setSlipPreviewState('pr', '');
+      document.getElementById('prParentId').value = pg.rootId;
+      document.getElementById('prCompanyId').value = pt.CompanyID;
+
+      const entryLabel = isPay ? 'Payment Entry' : (pt.Section + (pt.SubType ? ' - ' + pt.SubType : ''));
+      const entryAmt = isPay ? pt.PaidAmount : pt.TotalAmount;
+
+      document.getElementById('prSummaryBox').innerHTML = `
+        <strong>Company:</strong> ${esc(comp.Name)} &bull;
+        <strong>SR #${esc(pt.SrNo || '-')}:</strong> ${esc(entryLabel)}<br>
+        ${!isPay && pt.PassengerName ? `<strong>Passenger:</strong> ${esc(pt.PassengerName)} &bull; ` : ''}
+        ${pt.RefNo ? `<strong>Ref / PNR:</strong> ${esc(pt.RefNo)} &bull; ` : ''}
+        <strong>Entry Amount:</strong> ${money(entryAmt)}<br>
+        <strong>Company Billed (+):</strong> ${money(st.total)} &nbsp;|&nbsp;
+        <strong>Company Paid (-):</strong> ${money(st.paid)} &nbsp;|&nbsp;
+        <strong>Current Remaining Payable:</strong> ${money(st.remaining)}
+      `;
+
+      document.getElementById('prMode').value = isPay ? 'CASH_RETURN' : 'BILL_CANCEL';
+      document.getElementById('prAmount').value = entryAmt > 0 ? entryAmt : '';
+      document.getElementById('prDate').value = todayISO();
+      document.getElementById('prTime').value = nowTimeHHMM();
+      updatePartnerRefundPreview();
+      openModal('partnerRefundModal');
+    }
+
+    function updatePartnerRefundPreview() {
+      if (!STATE.partnerRefundContext) return;
+      const { st } = STATE.partnerRefundContext;
+      const amt = Number(document.getElementById('prAmount').value) || 0;
+      const mode = document.getElementById('prMode').value;
+
+      let billDelta = 0, paidDelta = 0;
+      if (mode === 'BILL_CANCEL') {
+        billDelta = -amt;
+      } else if (mode === 'CASH_RETURN') {
+        paidDelta = -amt;
+      } else {
+        billDelta = -amt;
+        paidDelta = -amt;
+      }
+
+      const newBilled = st.total + billDelta;
+      const newPaid = st.paid + paidDelta;
+      const newRem = newBilled - newPaid;
+
+      document.getElementById('prBilledAfter').textContent = money(newBilled);
+      document.getElementById('prPaidAfter').textContent = money(newPaid);
+      document.getElementById('prRemainingAfter').textContent = newRem < 0 ? ('Adv: ' + money(Math.abs(newRem))) : money(newRem);
+    }
+
+    document.getElementById('partnerRefundForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!STATE.partnerRefundContext) return;
+      const { pt, st } = STATE.partnerRefundContext;
+      const btn = document.getElementById('prSubmitBtn');
+      const amt = Number(document.getElementById('prAmount').value) || 0;
+      if (amt <= 0) {
+        toast('Please enter a valid refund amount.');
+        return;
+      }
+      const mode = document.getElementById('prMode').value;
+      const isPay = isPartnerPaymentRow(pt);
+
+      let totalAdj = 0, paidAdj = 0, modeLabel = 'Bill Cancelled';
+      if (mode === 'BILL_CANCEL') {
+        totalAdj = -amt;
+        modeLabel = 'Bill Cancelled / Credit Note';
+      } else if (mode === 'CASH_RETURN') {
+        paidAdj = -amt;
+        modeLabel = 'Cash / Bank Refunded to Us';
+      } else {
+        totalAdj = -amt;
+        paidAdj = -amt;
+        modeLabel = 'Full Cancellation + Cash Refund';
+      }
+
+      const payload = {
+        PTxID: '',
+        ParentTxID: document.getElementById('prParentId').value,
+        SrNo: String(st.count + 1),
+        CompanyID: document.getElementById('prCompanyId').value,
+        Section: isPay ? 'Refund' : (pt.Section || 'Tickets'),
+        EntryType: 'REFUND',
+        SubType: 'Refund: ' + modeLabel,
+        PassengerName: pt.PassengerName || 'Company Refund',
+        Country: pt.Country || '',
+        RefNo: pt.RefNo || document.getElementById('prSlipNo').value.trim() || 'REFUND',
+        Details: pt.Details || modeLabel,
+        Date: document.getElementById('prDate').value,
+        Time: document.getElementById('prTime').value,
+        TotalAmount: totalAdj,
+        PaidAmount: paidAdj,
+        RefundAmount: amt,
+        AccountPaidFrom: document.getElementById('prAccountReceive').value.trim(),
+        CompanyAccount: document.getElementById('prCompanyAccount').value.trim(),
+        SlipNo: document.getElementById('prSlipNo').value.trim(),
+        SlipData: STATE.slipDrafts.pr || '',
+        Description: document.getElementById('prDesc').value.trim()
+      };
+
+      btn.disabled = true;
+      btn.textContent = 'Saving Refund...';
+      setBusy(true);
+      try {
+        const res = await apiCall('addPartnerTx', { token: STATE.token, payload });
+        if (res.transaction) {
+          const savedTx = {
+            ...res.transaction,
+            EntryType: res.transaction.EntryType || 'REFUND',
+            ParentTxID: res.transaction.ParentTxID || payload.ParentTxID,
+            RefundAmount: Number(res.transaction.RefundAmount) || amt
+          };
+          STATE.partnerTransactions.push(savedTx);
+          rebuildIndexes();
+          saveLocalCache();
+          renderCurrentView();
+        }
+        closeModal('partnerRefundModal');
+        toast('Company refund recorded and ledger updated!');
+      } catch (err) {
+        toast('Refund Error: ' + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Confirm & Save Company Refund';
+        setBusy(false);
+      }
+    });
+
     function printSinglePartnerEntry(ptxId) {
       const pt = STATE.partnerTransactions.find(t => t.PTxID === ptxId);
       if (!pt) return;
       const comp = getPartnerCompany(pt.CompanyID) || { Name: pt.CompanyID, ContactPerson: '-', Phone: '-', Email: '-' };
       const st = getPartnerStats(pt.CompanyID);
       const enriched = st.txs.find(x => x.PTxID === pt.PTxID) || pt;
+      const isRef = isPartnerRefundRow(pt);
       const isPay = isPartnerPaymentRow(pt);
       const meta = getPartnerSectionMeta(pt.Section);
       const logoHtml = STATE.settings.LOGO_DATA
         ? `<img src="${STATE.settings.LOGO_DATA}" style="width:54px;height:54px;border-radius:8px;border:1.5px solid #C9A227;object-fit:cover;" />`
         : `<div style="width:48px;height:48px;border-radius:50%;border:2px solid #C9A227;background:#1C2541;color:#C9A227;text-align:center;line-height:48px;font-weight:bold;font-size:16px;">GI</div>`;
+
+      const entryAmtHtml = isRef
+        ? `<span style="color:#9F1239;">Refund: ${money(pt.RefundAmount || Math.max(Math.abs(pt.TotalAmount), Math.abs(pt.PaidAmount)))}</span>`
+        : (isPay
+          ? `<span style="color:#065F46;">- ${money(pt.PaidAmount)}</span>`
+          : `<span style="color:#991B1B;">+ ${money(pt.TotalAmount)}</span>`);
 
       const html = `
         <!DOCTYPE html><html><head><title>Company Voucher SR #${esc(pt.SrNo)}</title>
@@ -4477,7 +5006,7 @@
           <div style="display:flex;align-items:center;gap:14px;">
             ${logoHtml}
             <div>
-              <div style="font-size:10px;letter-spacing:2px;color:#E5C158;">${isPay ? 'COMPANY WEEKLY PAYMENT &amp; SLIP VOUCHER' : 'B2B PARTNER / SUPPLIER BILL VOUCHER'}</div>
+              <div style="font-size:10px;letter-spacing:2px;color:#E5C158;">${isRef ? 'COMPANY REFUND &amp; CANCELLATION VOUCHER' : (isPay ? 'COMPANY WEEKLY PAYMENT &amp; SLIP VOUCHER' : 'B2B PARTNER / SUPPLIER BILL VOUCHER')}</div>
               <div style="font-size:19px;font-weight:bold;margin-top:2px;">${esc(STATE.agencyName)}</div>
               <div style="font-size:11px;color:#CBD5E1;margin-top:2px;">${esc(STATE.agencyEmail)} ${STATE.settings.OFFICE_PHONE ? '| ' + esc(STATE.settings.OFFICE_PHONE) : ''}</div>
             </div>
@@ -4496,7 +5025,7 @@
             ${!isPay && pt.PassengerName ? `<div style="font-size:12px;margin-top:2px;">Passenger: <strong>${esc(pt.PassengerName)}</strong></div>` : ''}
           </div>
           <div style="font-size:12.5px;">
-            <div><strong>Entry Type:</strong> ${isPay ? 'Payment Settlement (-)' : esc(pt.Section) + (pt.SubType ? ' (' + esc(pt.SubType) + ')' : '')}</div>
+            <div><strong>Entry Type:</strong> ${isRef ? 'Company Refund' + (pt.SubType ? ' (' + esc(pt.SubType) + ')' : '') : (isPay ? 'Payment Settlement (-)' : esc(pt.Section) + (pt.SubType ? ' (' + esc(pt.SubType) + ')' : ''))}</div>
             ${!isPay ? `<div style="margin-top:4px;"><strong>${esc(meta.refLabel)}:</strong> ${esc(pt.RefNo || '-')} ${pt.Country ? '&bull; ' + esc(pt.Country) : ''}</div>` : ''}
             ${!isPay ? `<div style="margin-top:4px;"><strong>${esc(meta.detailLabel)}:</strong> ${esc(pt.Details || '-')}</div>` : ''}
             ${pt.SlipNo ? `<div style="margin-top:4px;"><strong>Slip #:</strong> ${esc(pt.SlipNo)}</div>` : ''}
@@ -4504,7 +5033,7 @@
           </div>
         </div>
         <table>
-          <thead><tr><th>Paid From (Our Account)</th><th>To (Company Account)</th><th>Description / Particulars</th></tr></thead>
+          <thead><tr><th>Our Account</th><th>Company Account</th><th>Description / Particulars</th></tr></thead>
           <tbody><tr>
             <td>${esc(pt.AccountPaidFrom || '-')}</td>
             <td>${esc(pt.CompanyAccount || '-')}</td>
@@ -4512,11 +5041,11 @@
           </tr></tbody>
         </table>
         <div class="sum">
-          <div class="sc"><div class="sl">This Entry Amount</div><div class="sv" style="color:${isPay ? '#065F46' : '#991B1B'};">${isPay ? '- ' + money(pt.PaidAmount) : '+ ' + money(pt.TotalAmount)}</div></div>
+          <div class="sc"><div class="sl">This Entry Amount</div><div class="sv">${entryAmtHtml}</div></div>
           <div class="sc"><div class="sl">Running Balance After Entry</div><div class="sv">${money(enriched.runningBalance)}</div></div>
           <div class="sc"><div class="sl">Company Overall Remaining</div><div class="sv" style="color:${st.remaining > 0 ? '#991B1B' : '#065F46'};">${money(st.remaining)}</div></div>
         </div>
-        ${pt.SlipData ? `<div style="margin-top:18px;text-align:center;"><div style="font-size:11px;color:#64748B;margin-bottom:6px;font-weight:bold;">ATTACHED PAYMENT SLIP</div><img src="${pt.SlipData}" style="max-width:100%;max-height:360px;border:1px solid #CBD5E1;border-radius:8px;" /></div>` : ''}
+        ${pt.SlipData ? `<div style="margin-top:18px;text-align:center;"><div style="font-size:11px;color:#64748B;margin-bottom:6px;font-weight:bold;">ATTACHED PAYMENT / REFUND SLIP</div><img src="${pt.SlipData}" style="max-width:100%;max-height:360px;border:1px solid #CBD5E1;border-radius:8px;" /></div>` : ''}
         </body></html>
       `;
       const frame = document.getElementById('printFrame');
@@ -4530,11 +5059,7 @@
       if (!comp) return;
       const st = getPartnerStats(companyId);
       const sec = STATE.selectedPartnerSection;
-      const rows = st.txs.filter(pt => {
-        if (sec === 'ALL') return true;
-        if (sec === 'PAYMENTS') return pt.isPayment;
-        return !pt.isPayment && pt.Section === sec;
-      });
+      const rows = getFilteredCompanyRows(companyId);
 
       const html = `
         <!DOCTYPE html><html><head><title>${esc(comp.Name)} Ledger</title>
@@ -4566,11 +5091,11 @@
               <tr>
                 <td>${esc(pt.SrNo || (i + 1))}</td>
                 <td>${esc(pt.Date)}</td>
-                <td>${pt.isPayment ? 'Payment (-)' : esc(pt.Section) + (pt.SubType ? ' (' + esc(pt.SubType) + ')' : '')}</td>
-                <td>${pt.isPayment ? esc(pt.AccountPaidFrom || 'Payment') : esc(pt.PassengerName || '-')}</td>
+                <td>${pt.isRefund ? 'Refund (' + esc(pt.Section) + ')' : (pt.isPayment ? 'Payment (-)' : esc(pt.Section) + (pt.SubType ? ' (' + esc(pt.SubType) + ')' : ''))}</td>
+                <td>${pt.isPayment ? esc(pt.AccountPaidFrom || 'Payment') : esc(pt.PassengerName || (pt.isRefund ? 'Company Refund' : '-'))}</td>
                 <td>${esc(pt.RefNo || '-')} ${pt.SlipNo ? '(Slip: ' + esc(pt.SlipNo) + ')' : ''}</td>
-                <td class="num" style="color:#991B1B;">${pt.TotalAmount > 0 ? '+ ' + money(pt.TotalAmount) : '-'}</td>
-                <td class="num" style="color:#065F46;">${pt.PaidAmount > 0 ? '- ' + money(pt.PaidAmount) : '-'}</td>
+                <td class="num" style="color:${pt.TotalAmount < 0 ? '#9F1239' : '#991B1B'};">${pt.TotalAmount > 0 ? '+ ' + money(pt.TotalAmount) : (pt.TotalAmount < 0 ? '- ' + money(Math.abs(pt.TotalAmount)) : '-')}</td>
+                <td class="num" style="color:${pt.PaidAmount < 0 ? '#9F1239' : '#065F46'};">${pt.PaidAmount > 0 ? '- ' + money(pt.PaidAmount) : (pt.PaidAmount < 0 ? '+ ' + money(Math.abs(pt.PaidAmount)) : '-')}</td>
                 <td class="num"><strong>${money(pt.runningBalance)}</strong></td>
               </tr>
             `).join('')}
@@ -5438,3 +5963,5 @@
   </script>
 </body>
 </html>
+
+ 
